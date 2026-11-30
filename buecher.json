@@ -158,5 +158,29 @@
   "pages": 112,
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783784031675-1796054478112.jpg"
+ },
+ {
+  "id": "179605453772955xs",
+  "c": 1796054537729,
+  "u": 1796054558895,
+  "isbn": "9783865460417",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Schmetterlinge im Bauch – wenn Jugendliche sich verlieben ...",
+  "authors": "",
+  "kw": [
+   "Liebe",
+   "Jugendbuch",
+   "Jugendsachbuch"
+  ],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Tilsner",
+  "year": "2007",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783865460417-1796054556816.jpg"
  }
 ]
