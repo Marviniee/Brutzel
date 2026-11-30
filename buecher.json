@@ -117,5 +117,23 @@
   "desc": "",
   "cover": "",
   "deleted": true
+ },
+ {
+  "id": "1796053660772c8vl",
+  "c": 1796053660772,
+  "u": 1796053687524,
+  "isbn": "9783784031675",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Holy fire",
+  "authors": "Klaus Depta",
+  "kw": [],
+  "touched": {},
+  "publisher": "Lahn-Verl.",
+  "year": "1999",
+  "pages": 112,
+  "desc": "",
+  "cover": ""
  }
 ]
