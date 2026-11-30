@@ -163,7 +163,7 @@ body.lock{overflow:hidden}
       <div class="controls"><button class="ok">Verbinden &amp; speichern</button><span class="note" id="ghState"></span></div>
     </form>
   </details>
-  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 9</p>
+  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 10</p>
 </section>
 <div id="sheet" class="sheet" hidden>
   <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Scan prüfen">
@@ -196,7 +196,6 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const KEY = 'buchscanner-v1';
 let list = [];
 try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { list = []; }
-list.forEach(x => { if (x.title && /[\u0080-\u009F\uFFFD]/.test(x.title)) { x.title = tidy(x.title); x.u = Date.now(); } });
 const vis = () => list.filter(x => !x.deleted);
 let selected = vis().length ? vis()[vis().length - 1].id : null;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} schedule(); };
@@ -1078,6 +1077,8 @@ $('cropOk').onclick = () => {
   closeCrop(); render(); toast('Cover gespeichert');
 };
 
+// alte Titel mit Steuerzeichen reparieren (erst hier, wenn tidy() existiert)
+list.forEach(x => { if (x.title && /[\u0080-\u009F\uFFFD]/.test(x.title)) { x.title = tidy(x.title); x.u = Date.now(); } });
 render();
 sync();
 }
