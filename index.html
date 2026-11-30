@@ -120,16 +120,14 @@ details.gh summary{cursor:pointer;font-weight:600;min-height:28px}
     </table>
   </div>
   <details class="gh">
-    <summary>Speichern in GitHub (Handy &amp; Laptop teilen eine Liste)</summary>
+    <summary>Speichern in GitHub – Token eintragen</summary>
     <form id="ghForm">
-      <label class="small" for="ghRepo">Daten-Repo (privat)</label>
-      <input id="ghRepo" style="width:100%" placeholder="Marviniee/buchscanner-daten">
       <label class="small" for="ghToken">Zugriffs-Token (bleibt nur auf diesem Gerät)</label>
       <input id="ghToken" type="password" style="width:100%" placeholder="github_pat_…" autocomplete="off">
       <div class="controls"><button class="primary">Verbinden &amp; speichern</button><span class="note" id="ghState"></span></div>
     </form>
   </details>
-  <p class="note">Ohne Token bleibt die Liste nur in diesem Browser. Mit Token wird jede Änderung nach ein paar Sekunden im privaten Repo gespeichert. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek.</p>
+  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek.</p>
 </section>
 <div id="toast"></div>
 
@@ -152,19 +150,19 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); } ca
 const touch = e => { e.u = Date.now(); };
 
 /* ---------- GitHub-Speicher ---------- */
-const CFG = KEY + '-gh';
-let cfg = { repo: 'Marviniee/buchscanner-daten', path: 'buecher.json', token: '' };
+const CFG = KEY + '-gh2';
+let cfg = { repo: 'Marviniee/Brutzel', branch: 'daten', path: 'buecher.json', token: '' };
 try { Object.assign(cfg, JSON.parse(localStorage.getItem(CFG) || '{}')); } catch (e) {}
 const b64e = s => { let bin = ''; new TextEncoder().encode(s).forEach(c => bin += String.fromCharCode(c)); return btoa(bin); };
 const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
-const ghUrl = () => 'https://api.github.com/repos/' + cfg.repo + '/contents/' + cfg.path;
-const ghHead = accept => ({ Authorization: 'Bearer ' + cfg.token, Accept: accept || 'application/vnd.github+json' });
+const ghUrl = get => 'https://api.github.com/repos/' + cfg.repo + '/contents/' + cfg.path + (get ? '?ref=' + cfg.branch : '');
+const ghHead = accept => Object.assign({ Accept: accept || 'application/vnd.github+json' }, cfg.token ? { Authorization: 'Bearer ' + cfg.token } : {});
 const slim = x => { const { raw, state, ...rest } = x; return rest; };
 let syncing = false, again = false, timer = null;
 
 function setStatus(s, msg) {
   const el = $('sync');
-  const txt = { off: 'Nur auf diesem Gerät', wait: 'Änderungen …', busy: 'Speichere in GitHub …', ok: 'In GitHub gespeichert ✓', err: 'GitHub-Fehler: ' + (msg || '') }[s];
+  const txt = { off: 'Nur lesen – zum Speichern Token eintragen', read: 'Liste geladen (nur lesen)', wait: 'Änderungen …', busy: 'Speichere in GitHub …', ok: 'In GitHub gespeichert ✓', err: 'GitHub-Fehler: ' + (msg || '') }[s];
   el.textContent = txt; el.className = 'sync ' + s;
   if ($('ghState')) $('ghState').textContent = txt;
 }
@@ -173,12 +171,12 @@ function schedule() {
   clearTimeout(timer); setStatus('wait'); timer = setTimeout(sync, 1500);
 }
 async function pull() {
-  const r = await fetch(ghUrl(), { headers: ghHead(), cache: 'no-store' });
+  const r = await fetch(ghUrl(true), { headers: ghHead(), cache: 'no-store' });
   if (r.status === 404) return { sha: null, items: [] };
   if (!r.ok) throw new Error(r.status === 401 ? 'Token ungültig' : 'HTTP ' + r.status);
   const j = await r.json();
   let txt = j.content ? b64d(j.content) : '';
-  if (!txt && j.size) txt = await (await fetch(ghUrl(), { headers: ghHead('application/vnd.github.raw+json'), cache: 'no-store' })).text();
+  if (!txt && j.size) txt = await (await fetch(ghUrl(true), { headers: ghHead('application/vnd.github.raw+json'), cache: 'no-store' })).text();
   return { sha: j.sha, items: txt ? JSON.parse(txt) : [] };
 }
 function mergeRemote(items) {
@@ -187,7 +185,10 @@ function mergeRemote(items) {
   list = [...map.values()].sort((a, b) => (a.c || 0) - (b.c || 0));
 }
 async function sync() {
-  if (!cfg.token) return;
+  if (!cfg.token) {
+    try { mergeRemote((await pull()).items); localStorage.setItem(KEY, JSON.stringify(list)); setStatus('off'); } catch (e) { setStatus('err', e.message); }
+    render(); return;
+  }
   if (syncing) { again = true; return; }
   syncing = true; setStatus('busy');
   try {
@@ -197,12 +198,12 @@ async function sync() {
       try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
       const out = JSON.stringify(list.map(slim), null, 1);
       if (sha && out === JSON.stringify(items, null, 1)) { setStatus('ok'); break; }
-      const body = { message: 'Buchliste: ' + vis().length + ' Titel', content: b64e(out) };
+      const body = { message: 'Buchliste: ' + vis().length + ' Titel', content: b64e(out), branch: cfg.branch };
       if (sha) body.sha = sha;
       const r = await fetch(ghUrl(), { method: 'PUT', headers: ghHead(), body: JSON.stringify(body) });
       if (r.ok) { setStatus('ok'); break; }
       if (r.status === 409 || r.status === 422) continue;
-      throw new Error(r.status === 404 ? 'Repo nicht gefunden oder Token ohne Zugriff' : r.status === 401 ? 'Token ungültig' : 'HTTP ' + r.status);
+      throw new Error(r.status === 404 || r.status === 403 ? 'Token hat keinen Schreibzugriff auf Brutzel' : r.status === 401 ? 'Token ungültig' : 'HTTP ' + r.status);
     }
   } catch (e) { setStatus('err', e.message); }
   finally { syncing = false; if (!document.activeElement || !document.activeElement.closest('#rows')) render(); if (again) { again = false; schedule(); } }
@@ -457,17 +458,16 @@ function stopCam() { if (reader) reader.reset(); running = false; $('hint').hidd
 $('startBtn').onclick = () => { running ? stopCam() : startCam(); };
 $('camSel').onchange = () => startCam($('camSel').value);
 
-$('ghRepo').value = cfg.repo; $('ghToken').value = cfg.token;
+$('ghToken').value = cfg.token;
 $('ghForm').onsubmit = ev => {
   ev.preventDefault();
-  cfg.repo = $('ghRepo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '');
   cfg.token = $('ghToken').value.trim();
   try { localStorage.setItem(CFG, JSON.stringify(cfg)); } catch (e) {}
-  cfg.token ? sync() : setStatus('off');
+  sync();
 };
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cfg.token) sync(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
 render();
-cfg.token ? sync() : setStatus('off');
+sync();
 }
 </script>
 </body>
