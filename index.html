@@ -104,6 +104,8 @@ body.lock{overflow:hidden}
     <div class="controls">
       <button class="primary" id="startBtn">Kamera starten</button>
       <label class="btn" for="photo">Foto aufnehmen</label>
+      <label class="btn" for="isbnPhoto" id="ocrLbl">ISBN-Text fotografieren</label>
+      <input id="isbnPhoto" type="file" accept="image/*" capture="environment" hidden>
       <input id="photo" type="file" accept="image/*" capture="environment" hidden>
       <select id="camSel" aria-label="Kamera wählen" hidden></select>
     </div>
@@ -145,7 +147,7 @@ body.lock{overflow:hidden}
       <div class="controls"><button class="primary">Verbinden &amp; speichern</button><span class="note" id="ghState"></span></div>
     </form>
   </details>
-  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 5</p>
+  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 6</p>
 </section>
 <div id="sheet" class="sheet" hidden>
   <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Scan prüfen">
@@ -266,6 +268,9 @@ function beep(ok = true) {
 function toIsbn13(raw) {
   let s = String(raw).toUpperCase().replace(/[^0-9X]/g, '');
   if (s.length === 10) {
+    if (!/^\d{9}[\dX]$/.test(s)) return null;
+    let t = 0; for (let i = 0; i < 10; i++) t += (s[i] === 'X' ? 10 : +s[i]) * (10 - i);
+    if (t % 11) return null;
     s = '978' + s.slice(0, 9);
     let sum = 0; for (let i = 0; i < 12; i++) sum += +s[i] * (i % 2 ? 3 : 1);
     s += (10 - sum % 10) % 10;
@@ -273,6 +278,17 @@ function toIsbn13(raw) {
   if (!/^\d{13}$/.test(s)) return null;
   let sum = 0; for (let i = 0; i < 12; i++) sum += +s[i] * (i % 2 ? 3 : 1);
   return (10 - sum % 10) % 10 === +s[12] ? s : null;
+}
+// ISBN in erkanntem Text suchen (nur Nummern mit gültiger Prüfziffer)
+function findIsbn(text) {
+  const t = text.replace(/[Oo]/g, '0').replace(/[l|]/g, '1');
+  const cands = t.match(/[0-9][0-9\-–—\s.]{8,22}[0-9Xx]/g) || [];
+  for (const c of cands) {
+    const d = c.replace(/[^0-9Xx]/g, '').toUpperCase();
+    for (let i = 0; i + 13 <= d.length; i++) { const w = d.slice(i, i + 13); if (/^97[89]/.test(w) && toIsbn13(w)) return w; }
+    for (let i = 0; i + 10 <= d.length; i++) { const r = toIsbn13(d.slice(i, i + 10)); if (r) return r; }
+  }
+  return null;
 }
 
 /* ---------- Datenquellen ---------- */
@@ -587,6 +603,53 @@ $('ghForm').onsubmit = ev => {
   sync();
 };
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
+/* ---------- ISBN per Texterkennung ---------- */
+let ocrWorker = null;
+const loadScript = src => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = () => rej(new Error('Laden fehlgeschlagen')); document.head.appendChild(sc); });
+async function getOcr() {
+  if (ocrWorker) return ocrWorker;
+  say('Lade Texterkennung – beim ersten Mal ein paar MB, kurz warten …');
+  if (typeof Tesseract === 'undefined') await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  ocrWorker = await Tesseract.createWorker('eng', 1);
+  await ocrWorker.setParameters({ tessedit_char_whitelist: '0123456789-ISBNX: ' });
+  return ocrWorker;
+}
+function rotated(img, deg, maxSide) {
+  const k = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+  const c = document.createElement('canvas'), side = deg % 180 !== 0;
+  c.width = side ? h : w; c.height = side ? w : h;
+  const g = c.getContext('2d');
+  g.translate(c.width / 2, c.height / 2); g.rotate(deg * Math.PI / 180); g.drawImage(img, -w / 2, -h / 2, w, h);
+  return c;
+}
+$('isbnPhoto').onchange = async ev => {
+  const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
+  if (!f || pending) return;
+  const lbl = $('ocrLbl'); lbl.textContent = 'Erkenne …'; lbl.style.pointerEvents = 'none';
+  try {
+    const url = URL.createObjectURL(f), img = new Image();
+    await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error('Foto nicht lesbar')); img.src = url; });
+    const w = await getOcr();
+    let found = null, text = '';
+    const angles = [0, 90, 270, 180];
+    for (let n = 0; n < angles.length && !found; n++) {
+      say('Suche ISBN im Text' + (n ? ' – drehe das Bild (' + (n + 1) + '/4) …' : ' …'));
+      const r = await w.recognize(rotated(img, angles[n], 1800));
+      text += r.data.text + '\n';
+      found = findIsbn(r.data.text);
+    }
+    URL.revokeObjectURL(url);
+    if (found) { say('ISBN erkannt: ' + found); addIsbn(found); }
+    else {
+      beep(false);
+      const digits = (text.match(/\d[\d\- ]{6,}\d/g) || []).slice(0, 3).join(' · ');
+      say('Keine gültige ISBN gefunden' + (digits ? ' (gelesen: ' + digits + ')' : '') + '. Näher ran, gerade und scharf fotografieren – oder eintippen.');
+    }
+  } catch (e) { say('Texterkennung fehlgeschlagen: ' + e.message + '. Internet prüfen.'); }
+  finally { lbl.textContent = 'ISBN-Text fotografieren'; lbl.style.pointerEvents = ''; }
+};
+
 $('noBtn').onclick = () => { closeSheet(); toast('Verworfen'); };
 $('yesBtn').onclick = acceptPending;
 
