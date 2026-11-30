@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "id": "1796053267071pqu1",
+  "c": 1796053267071,
+  "u": 1796053268918,
+  "isbn": "9783879395460",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Das Liederbuch",
+  "authors": "Cornelius Kuttler",
+  "kw": [],
+  "touched": {},
+  "publisher": "buch+musik, ejw-Service",
+  "year": "2021",
+  "pages": "",
+  "desc": "",
+  "cover": ""
+ }
+]
