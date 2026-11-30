@@ -23,11 +23,11 @@ header.band{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-co
 header p{margin:6px 0 0;color:var(--mute)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
-.cam{background:#000;border-radius:14px;overflow:hidden;position:relative;min-height:240px}
-#reader{width:100%}#reader video{width:100%!important;display:block}
+.cam{background:#000;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3}
+.cam video{width:100%;height:100%;object-fit:contain;display:block}
 .btn{display:inline-flex;align-items:center;font-weight:600;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 14px;cursor:pointer}
 .cam .hint{position:absolute;inset:0;display:grid;place-items:center;color:#ddd;text-align:center;padding:20px}
-.cam .frame{position:absolute;left:12%;right:12%;top:35%;bottom:35%;border:3px solid rgba(255,255,255,.85);border-radius:10px;pointer-events:none}
+.cam .frame{position:absolute;left:8%;right:8%;top:30%;bottom:30%;border:3px solid rgba(255,255,255,.85);border-radius:10px;pointer-events:none}
 .cam .frame::after{content:"";position:absolute;left:4%;right:4%;top:50%;height:2px;background:var(--red);box-shadow:0 0 12px var(--red);animation:scan 1.6s ease-in-out infinite alternate}
 @keyframes scan{from{top:15%}to{top:85%}}
 @media(prefers-reduced-motion:reduce){.cam .frame::after{animation:none}}
@@ -83,8 +83,9 @@ details.gh summary{cursor:pointer;font-weight:600;min-height:28px}
 <section class="band top">
   <div>
     <div class="cam" id="cam">
-      <div id="reader"></div>
+      <video id="video" muted playsinline autoplay></video>
       <div class="hint" id="hint">Kamera ist aus.<br>Auf „Kamera starten“ tippen.</div>
+      <div class="frame" id="frame" hidden></div>
     </div>
     <div class="controls">
       <button class="primary" id="startBtn">Kamera starten</button>
@@ -93,7 +94,6 @@ details.gh summary{cursor:pointer;font-weight:600;min-height:28px}
       <select id="camSel" aria-label="Kamera wählen" hidden></select>
     </div>
     <p class="note" id="camMsg" aria-live="polite"></p>
-    <div id="filereader" hidden></div>
     <form class="manual" id="manual">
       <input id="isbnIn" inputmode="numeric" placeholder="ISBN eintippen oder USB-Scanner" aria-label="ISBN">
       <button>Hinzufügen</button>
@@ -140,7 +140,7 @@ details.gh summary{cursor:pointer;font-weight:600;min-height:28px}
 if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
 if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 </script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -428,11 +428,28 @@ try { $('ortIn').value = localStorage.getItem(KEY + '-ort') || ''; } catch (e) {
 $('ortIn').oninput = () => { try { localStorage.setItem(KEY + '-ort', $('ortIn').value); } catch (e) {} };
 
 /* ---------- Kamera ---------- */
-let qr = null, running = false, last = '', lastAt = 0;
-const qrCfg = () => ({
-  formatsToSupport: [Html5QrcodeSupportedFormats.EAN_13, Html5QrcodeSupportedFormats.EAN_8, Html5QrcodeSupportedFormats.UPC_A],
-  useBarCodeDetectorIfSupported: true, experimentalFeatures: { useBarCodeDetectorIfSupported: true }, verbose: false
-});
+let stream = null, running = false, last = '', lastAt = 0, loopT = 0;
+const video = $('video');
+const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+let zx = null;
+function zxReader() {
+  if (zx) return zx;
+  const hints = new Map();
+  hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.EAN_13, ZXing.BarcodeFormat.EAN_8, ZXing.BarcodeFormat.UPC_A]);
+  hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
+  zx = new ZXing.MultiFormatReader(); zx.setHints(hints);
+  return zx;
+}
+// Ausschnitt (sx,sy,sw,sh) der Quelle verkleinert auf die Leinwand zeichnen und dekodieren
+function decodeRegion(src, sx, sy, sw, sh, maxW) {
+  const k = Math.min(1, maxW / sw);
+  cv.width = Math.max(1, Math.round(sw * k)); cv.height = Math.max(1, Math.round(sh * k));
+  cx.drawImage(src, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+  try {
+    const bmp = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv)));
+    return zxReader().decode(bmp).getText();
+  } catch (e) { return null; } finally { try { zx.reset(); } catch (e) {} }
+}
 const say = t => { $('camMsg').textContent = t; };
 function onCode(code) {
   const now = Date.now();
@@ -442,45 +459,66 @@ function onCode(code) {
   say('Erkannt: ' + code);
   addIsbn(code);
 }
+function loop() {
+  if (!running) return;
+  const now = performance.now();
+  if (now - loopT > 150 && video.readyState >= 2 && video.videoWidth) {
+    loopT = now;
+    const W = video.videoWidth, H = video.videoHeight;
+    const sw = W * 0.9, sh = H * 0.5;
+    const code = decodeRegion(video, (W - sw) / 2, (H - sh) / 2, sw, sh, 900);
+    if (code) onCode(code);
+  }
+  requestAnimationFrame(loop);
+}
 async function startCam(deviceId) {
-  if (typeof Html5Qrcode === 'undefined') { say('Scanner-Bibliothek nicht geladen – Internet prüfen und Seite neu laden.'); return; }
-  try { if (qr && running) await qr.stop(); } catch (e) {}
-  qr = qr || new Html5Qrcode('reader', qrCfg());
-  const box = (w, h) => ({ width: Math.max(150, Math.floor(Math.min(w * 0.85, 440))), height: Math.max(80, Math.floor(Math.min(h * 0.4, 200))) });
+  if (typeof ZXing === 'undefined') { say('Scanner-Bibliothek nicht geladen – Internet prüfen und Seite neu laden.'); return; }
+  stopStream();
   try {
-    await qr.start(deviceId ? { deviceId: { exact: deviceId } } : { facingMode: 'environment' }, { fps: 12, qrbox: box }, onCode, () => {});
-    running = true; $('hint').hidden = true; $('startBtn').textContent = 'Kamera stoppen';
-    say('Kamera läuft – Barcode quer in den hellen Rahmen halten, ca. 15–25 cm Abstand.');
+    stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: deviceId ? { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } } : { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    video.setAttribute('playsinline', ''); video.muted = true; video.srcObject = stream;
+    await video.play();
+    try { const tr = stream.getVideoTracks()[0], cap = tr.getCapabilities ? tr.getCapabilities() : {}; if (cap.focusMode && cap.focusMode.includes('continuous')) await tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) {}
+    running = true; $('hint').hidden = true; $('frame').hidden = false; $('startBtn').textContent = 'Kamera stoppen';
+    say('Kamera läuft – Barcode quer in den Rahmen halten, ca. 15–25 cm Abstand.');
+    requestAnimationFrame(loop);
     try {
-      const cams = await Html5Qrcode.getCameras();
-      if (cams.length > 1) {
-        const sel = $('camSel');
-        sel.innerHTML = cams.map((c, i) => '<option value="' + esc(c.id) + '"' + (c.id === deviceId ? ' selected' : '') + '>' + esc(c.label || 'Kamera ' + (i + 1)) + '</option>').join('');
+      const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+      if (devs.length > 1) {
+        const cur = stream.getVideoTracks()[0].getSettings().deviceId, sel = $('camSel');
+        sel.innerHTML = devs.map((d, i) => '<option value="' + esc(d.deviceId) + '"' + (d.deviceId === cur ? ' selected' : '') + '>' + esc(d.label || 'Kamera ' + (i + 1)) + '</option>').join('');
         sel.hidden = false;
       }
     } catch (e) {}
   } catch (err) {
     running = false; $('hint').hidden = false;
-    $('hint').textContent = 'Kamera nicht verfügbar: ' + (err && (err.message || err.name) || err) + '. Nutze „Foto aufnehmen“ oder tippe die ISBN ein.';
+    $('hint').textContent = 'Kamera nicht verfügbar (' + (err && (err.name || err.message)) + '). Kamera-Zugriff für die Seite erlauben, oder „Foto aufnehmen“ nutzen.';
   }
 }
-async function stopCam() {
-  try { if (qr && running) await qr.stop(); } catch (e) {}
-  running = false; $('hint').hidden = false; $('hint').innerHTML = 'Kamera ist aus.<br>Auf „Kamera starten“ tippen.'; $('startBtn').textContent = 'Kamera starten'; say('');
+function stopStream() { running = false; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; }
+function stopCam() {
+  stopStream(); video.srcObject = null;
+  $('hint').hidden = false; $('hint').innerHTML = 'Kamera ist aus.<br>Auf „Kamera starten“ tippen.'; $('frame').hidden = true; $('startBtn').textContent = 'Kamera starten'; say('');
 }
 $('startBtn').onclick = () => { running ? stopCam() : startCam(); };
 $('camSel').onchange = () => startCam($('camSel').value);
 $('photo').onchange = async ev => {
   const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
   if (!f) return;
-  if (typeof Html5Qrcode === 'undefined') { say('Scanner-Bibliothek nicht geladen.'); return; }
-  if (running) await stopCam();
+  if (typeof ZXing === 'undefined') { say('Scanner-Bibliothek nicht geladen.'); return; }
   say('Lese Barcode aus dem Foto …');
-  try {
-    const fq = new Html5Qrcode('filereader', qrCfg());
-    const code = await fq.scanFile(f, false);
-    onCode(code);
-  } catch (e) { beep(false); say('Im Foto keinen Barcode gefunden – näher ran und scharf fotografieren.'); }
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => {
+    const W = img.naturalWidth, H = img.naturalHeight;
+    // erst ganzes Bild, dann mittlere Streifen in verschiedenen Größen
+    const tries = [[0, 0, W, H, 1400], [0, H * 0.25, W, H * 0.5, 1400], [W * 0.1, H * 0.35, W * 0.8, H * 0.3, 1200], [0, 0, W, H, 900]];
+    let code = null;
+    for (const t of tries) { code = decodeRegion(img, ...t); if (code) break; }
+    URL.revokeObjectURL(url);
+    if (code) onCode(code); else { beep(false); say('Im Foto keinen Barcode gefunden – näher ran, gerade halten und scharf fotografieren.'); }
+  };
+  img.onerror = () => say('Foto konnte nicht gelesen werden.');
+  img.src = url;
 };
 
 $('ghToken').value = cfg.token;
