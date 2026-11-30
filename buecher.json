@@ -205,5 +205,30 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783866872592-1796054765938.jpg"
+ },
+ {
+  "id": "1796054772227s3ns",
+  "c": 1796054772227,
+  "u": 1796054797309,
+  "isbn": "9783866871793",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Tool Pool – 180 bewährte und neue Methoden für die Konfi- und Jugendarbeit",
+  "authors": "Thomas Ebinger, Judith Haller, Stephan Sohn",
+  "kw": [
+   "Konfirmandenarbeit",
+   "Jugendarbeit",
+   "Evangelische Kirche",
+   "Methode"
+  ],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Buch + Musik",
+  "year": "2019",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783866871793-1796054794982.jpg"
  }
 ]
