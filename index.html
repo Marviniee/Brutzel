@@ -27,10 +27,12 @@ header p{margin:6px 0 0;color:var(--mute)}
 .cam video{width:100%;height:100%;object-fit:contain;display:block}
 .btn{display:inline-flex;align-items:center;font-weight:600;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 14px;cursor:pointer}
 .cam .hint{position:absolute;inset:0;display:grid;place-items:center;color:#ddd;text-align:center;padding:20px}
+.cam .hint[hidden],.cam .frame[hidden]{display:none}
 .cam .frame{position:absolute;left:8%;right:8%;top:30%;bottom:30%;border:3px solid rgba(255,255,255,.85);border-radius:10px;pointer-events:none}
 .cam .frame::after{content:"";position:absolute;left:4%;right:4%;top:50%;height:2px;background:var(--red);box-shadow:0 0 12px var(--red);animation:scan 1.6s ease-in-out infinite alternate}
 @keyframes scan{from{top:15%}to{top:85%}}
 @media(prefers-reduced-motion:reduce){.cam .frame::after{animation:none}}
+.cam #ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cam.flash{outline:6px solid var(--ok);outline-offset:-6px}
 .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
@@ -42,7 +44,7 @@ label.small{display:block;font-size:14px;color:var(--mute);margin-top:14px}
 .card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px;display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;position:relative;min-height:100%}
 @media(max-width:520px){.card{grid-template-columns:minmax(0,1fr)}}
 .cover{width:140px;aspect-ratio:2/3;border-radius:6px;background:repeating-linear-gradient(135deg,var(--line) 0 8px,transparent 8px 16px);display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.cover img{width:100%;height:100%;object-fit:cover}
+.cover img{width:100%;height:100%;object-fit:contain}
 .meta{color:var(--mute);margin:6px 0 10px}
 .desc{max-height:200px;overflow:auto;font-size:15px;white-space:pre-line}
 .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -79,8 +81,11 @@ details.gh summary{cursor:pointer;font-weight:600;min-height:28px}
 body.lock{overflow:hidden}
 .cropBox{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;width:fit-content;max-width:100%;margin:0 auto;border-radius:8px;overflow:hidden}
 .cropBox img{display:block;max-width:100%;max-height:62vh;-webkit-user-drag:none}
-#cropRect{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.5);cursor:move}
-#cropHandle{position:absolute;right:-14px;bottom:-14px;width:32px;height:32px;border-radius:50%;background:var(--red);border:3px solid #fff}
+#cropSvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#cropSvg .shade{fill:rgba(0,0,0,.5);fill-rule:evenodd}
+#cropSvg .edge{fill:none;stroke:#ffd60a;stroke-width:2.5}
+#cropSvg .h{fill:rgba(255,214,10,.25);stroke:#ffd60a;stroke-width:3;cursor:grab;touch-action:none}
+.autoCol{display:flex;align-items:center;gap:8px;margin-top:10px}.autoCol input{min-height:0;width:20px;height:20px}
 #toast{z-index:30;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 </style>
@@ -100,6 +105,7 @@ body.lock{overflow:hidden}
       <video id="video" muted playsinline autoplay></video>
       <div class="hint" id="hint">Kamera ist aus.<br>Auf „Kamera starten“ tippen.</div>
       <div class="frame" id="frame" hidden></div>
+      <canvas id="ov"></canvas>
     </div>
     <div class="controls">
       <button class="primary" id="startBtn">Kamera starten</button>
@@ -147,7 +153,7 @@ body.lock{overflow:hidden}
       <div class="controls"><button class="primary">Verbinden &amp; speichern</button><span class="note" id="ghState"></span></div>
     </form>
   </details>
-  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 6</p>
+  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 7</p>
 </section>
 <div id="sheet" class="sheet" hidden>
   <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Scan prüfen">
@@ -157,8 +163,9 @@ body.lock{overflow:hidden}
 </div>
 <div id="crop" class="sheet" hidden>
   <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Cover zuschneiden">
-    <p class="ask">Rahmen aufs Cover schieben, an der Ecke unten rechts die Größe ändern.</p>
-    <div class="cropBox" id="cropBox"><img id="cropImg" alt=""><div id="cropRect"><span id="cropHandle"></span></div></div>
+    <p class="ask" id="cropAsk">Suche die Buchkanten …</p>
+    <div class="cropBox" id="cropBox"><img id="cropImg" alt=""><svg id="cropSvg"></svg></div>
+    <label class="note autoCol"><input type="checkbox" id="autoCol" checked> Farben &amp; Helligkeit automatisch verbessern</label>
     <div class="sheetBtns"><button id="rotBtn">Drehen ↻</button><button id="cropCancel">Abbrechen</button><button class="primary" id="cropOk">Als Cover übernehmen</button></div>
   </div>
 </div>
@@ -503,7 +510,7 @@ $('ortIn').oninput = () => { try { localStorage.setItem(KEY + '-ort', $('ortIn')
 /* ---------- Kamera ---------- */
 let stream = null, running = false, last = '', lastAt = 0, loopT = 0;
 const video = $('video');
-const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+const bcv = document.createElement('canvas'), cx = bcv.getContext('2d', { willReadFrequently: true });
 let zx = null;
 function zxReader() {
   if (zx) return zx;
@@ -513,37 +520,112 @@ function zxReader() {
   zx = new ZXing.MultiFormatReader(); zx.setHints(hints);
   return zx;
 }
-// Ausschnitt (sx,sy,sw,sh) der Quelle verkleinert auf die Leinwand zeichnen und dekodieren
+// Ausschnitt (sx,sy,sw,sh) der Quelle verkleinert dekodieren; liefert {text, pts} in Quell-Koordinaten
 function decodeRegion(src, sx, sy, sw, sh, maxW) {
   const k = Math.min(1, maxW / sw);
-  cv.width = Math.max(1, Math.round(sw * k)); cv.height = Math.max(1, Math.round(sh * k));
-  cx.drawImage(src, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+  bcv.width = Math.max(1, Math.round(sw * k)); bcv.height = Math.max(1, Math.round(sh * k));
+  cx.drawImage(src, sx, sy, sw, sh, 0, 0, bcv.width, bcv.height);
   try {
-    const bmp = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv)));
-    return zxReader().decode(bmp).getText();
+    const bmp = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(bcv)));
+    const r = zxReader().decode(bmp);
+    return { text: r.getText(), pts: (r.getResultPoints() || []).map(p => ({ x: p.getX() / k + sx, y: p.getY() / k + sy })) };
   } catch (e) { return null; } finally { try { zx.reset(); } catch (e) {} }
 }
 const say = t => { $('camMsg').textContent = t; };
-function onCode(code) {
-  if (pending) return;
+let locking = false;
+function onCode(code, rect) {
+  if (pending || locking) return;
   const now = Date.now();
-  if (code === last && now - lastAt < 4000) return;
+  if (code === last && now - lastAt < 8000) return;
   last = code; lastAt = now;
-  $('cam').classList.add('flash'); setTimeout(() => $('cam').classList.remove('flash'), 300);
-  say('Erkannt: ' + code);
-  addIsbn(code);
+  if (rect && running) celebrate(rect, code); else { say('Erkannt: ' + code); addIsbn(code); }
+}
+// Region im Video (x,y,w,h) -> Pixel im Kamera-Kasten (object-fit: contain)
+function toBox(r) {
+  const bw = $('cam').clientWidth, bh = $('cam').clientHeight, vw = video.videoWidth, vh = video.videoHeight;
+  const s = Math.min(bw / vw, bh / vh), ox = (bw - vw * s) / 2, oy = (bh - vh * s) / 2;
+  return { x: ox + r.x * s, y: oy + r.y * s, w: r.w * s, h: r.h * s };
+}
+function brackets(g, r, col, lw) {
+  const L = Math.min(r.w, r.h) * 0.28, R = Math.min(10, L / 2);
+  g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.shadowColor = col; g.shadowBlur = 14;
+  const c = [[r.x, r.y, 1, 1], [r.x + r.w, r.y, -1, 1], [r.x + r.w, r.y + r.h, -1, -1], [r.x, r.y + r.h, 1, -1]];
+  for (const [x, y, dx, dy] of c) {
+    g.beginPath(); g.moveTo(x, y + dy * L); g.lineTo(x, y + dy * R); g.quadraticCurveTo(x, y, x + dx * R, y); g.lineTo(x + dx * L, y); g.stroke();
+  }
+  g.shadowBlur = 0;
+}
+// Animation wie beim HomeKit-Code: Rahmen fliegt auf die erkannte Stelle, Nummer erscheint
+function celebrate(rect, code) {
+  locking = true; beep(true);
+  const ov = $('ov'), dpr = window.devicePixelRatio || 1, bw = $('cam').clientWidth, bh = $('cam').clientHeight;
+  ov.width = bw * dpr; ov.height = bh * dpr; const g = ov.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const t0 = toBox(rect), pad = 10, to = { x: t0.x - pad, y: t0.y - pad, w: t0.w + 2 * pad, h: t0.h + 2 * pad };
+  const from = { x: bw * 0.08, y: bh * 0.3, w: bw * 0.84, h: bh * 0.4 };
+  $('frame').hidden = true;
+  const isbnTxt = code.length === 13 ? code.replace(/^(\d{3})(\d)(\d{3})(\d{5})(\d)$/, '$1-$2-$3-$4-$5') : code;
+  const start = performance.now(), D = 380, HOLD = 750;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(now) {
+    const t = reduce ? 1 : Math.min(1, (now - start) / D), e = ease(t);
+    const r = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, w: from.w + (to.w - from.w) * e, h: from.h + (to.h - from.h) * e };
+    g.clearRect(0, 0, bw, bh);
+    if (t >= 1) { g.fillStyle = 'rgba(255,214,10,.16)'; g.beginPath(); g.roundRect ? g.roundRect(r.x, r.y, r.w, r.h, 10) : g.rect(r.x, r.y, r.w, r.h); g.fill(); }
+    brackets(g, r, t < 1 ? '#ffffff' : '#ffd60a', 4);
+    if (t >= 1) {
+      g.font = '600 16px "Source Sans 3", system-ui, sans-serif';
+      const label = 'ISBN ' + isbnTxt, tw = g.measureText(label).width + 24, lx = Math.min(Math.max(8, r.x + r.w / 2 - tw / 2), bw - tw - 8);
+      const ly = r.y - 40 > 4 ? r.y - 40 : r.y + r.h + 8;
+      g.fillStyle = '#ffd60a'; g.beginPath(); g.roundRect ? g.roundRect(lx, ly, tw, 32, 16) : g.rect(lx, ly, tw, 32); g.fill();
+      g.fillStyle = '#111'; g.textBaseline = 'middle'; g.fillText(label, lx + 12, ly + 16);
+    }
+    if (now - start < D + HOLD) requestAnimationFrame(frame);
+    else { g.clearRect(0, 0, bw, bh); if (running) $('frame').hidden = false; locking = false; say('Erkannt: ' + code); addIsbn(code); }
+  }
+  requestAnimationFrame(frame);
 }
 function loop() {
   if (!running) return;
   const now = performance.now();
-  if (now - loopT > 150 && video.readyState >= 2 && video.videoWidth) {
+  if (!pending && !locking && now - loopT > 150 && video.readyState >= 2 && video.videoWidth) {
     loopT = now;
     const W = video.videoWidth, H = video.videoHeight;
     const sw = W * 0.9, sh = H * 0.5;
-    const code = decodeRegion(video, (W - sw) / 2, (H - sh) / 2, sw, sh, 900);
-    if (code) onCode(code);
+    const r = decodeRegion(video, (W - sw) / 2, (H - sh) / 2, sw, sh, 900);
+    if (r) {
+      let rect = null;
+      if (r.pts.length >= 2) {
+        const xs = r.pts.map(p => p.x), y = r.pts.reduce((a, p) => a + p.y, 0) / r.pts.length;
+        const x0 = Math.min(...xs), x1 = Math.max(...xs), w = (x1 - x0) * 1.12;
+        rect = { x: (x0 + x1) / 2 - w / 2, y: y - w * 0.3, w, h: w * 0.6 };
+      }
+      onCode(r.text, rect);
+    }
   }
   requestAnimationFrame(loop);
+}
+// Texterkennung im Live-Bild: läuft parallel, sobald sie geladen ist
+const ocrCv = document.createElement('canvas');
+async function ocrLoop() {
+  try { await getOcr(true); } catch (e) { return; }
+  while (running) {
+    if (!pending && !locking && video.readyState >= 2 && video.videoWidth) {
+      const W = video.videoWidth, H = video.videoHeight, sw = W * 0.9, sh = H * 0.5, sx = (W - sw) / 2, sy = (H - sh) / 2;
+      const k = Math.min(1, 1100 / sw);
+      ocrCv.width = Math.round(sw * k); ocrCv.height = Math.round(sh * k);
+      ocrCv.getContext('2d').drawImage(video, sx, sy, sw, sh, 0, 0, ocrCv.width, ocrCv.height);
+      try {
+        const r = await ocrWorker.recognize(ocrCv);
+        for (const ln of (r.data.lines || [])) {
+          const isbn = findIsbn(ln.text);
+          if (isbn) { const b = ln.bbox; onCode(isbn, { x: b.x0 / k + sx, y: b.y0 / k + sy, w: (b.x1 - b.x0) / k, h: (b.y1 - b.y0) / k }); break; }
+        }
+      } catch (e) {}
+    }
+    await new Promise(r => setTimeout(r, 200));
+  }
 }
 async function startCam(deviceId) {
   if (typeof ZXing === 'undefined') { say('Scanner-Bibliothek nicht geladen – Internet prüfen und Seite neu laden.'); return; }
@@ -554,8 +636,9 @@ async function startCam(deviceId) {
     await video.play();
     try { const tr = stream.getVideoTracks()[0], cap = tr.getCapabilities ? tr.getCapabilities() : {}; if (cap.focusMode && cap.focusMode.includes('continuous')) await tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) {}
     running = true; $('hint').hidden = true; $('frame').hidden = false; $('startBtn').textContent = 'Kamera stoppen';
-    say('Kamera läuft – Barcode quer in den Rahmen halten, ca. 15–25 cm Abstand.');
+    say('Kamera läuft – Barcode oder ISBN-Zeile in den Rahmen halten, ca. 15–25 cm Abstand.');
     requestAnimationFrame(loop);
+    ocrLoop();
     try {
       const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
       if (devs.length > 1) {
@@ -587,7 +670,7 @@ $('photo').onchange = async ev => {
     // erst ganzes Bild, dann mittlere Streifen in verschiedenen Größen
     const tries = [[0, 0, W, H, 1400], [0, H * 0.25, W, H * 0.5, 1400], [W * 0.1, H * 0.35, W * 0.8, H * 0.3, 1200], [0, 0, W, H, 900]];
     let code = null;
-    for (const t of tries) { code = decodeRegion(img, ...t); if (code) break; }
+    for (const t of tries) { const r = decodeRegion(img, ...t); if (r) { code = r.text; break; } }
     URL.revokeObjectURL(url);
     if (code) onCode(code); else { beep(false); say('Im Foto keinen Barcode gefunden – näher ran, gerade halten und scharf fotografieren.'); }
   };
@@ -606,13 +689,19 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 /* ---------- ISBN per Texterkennung ---------- */
 let ocrWorker = null;
 const loadScript = src => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = () => rej(new Error('Laden fehlgeschlagen')); document.head.appendChild(sc); });
-async function getOcr() {
+let ocrLoading = null;
+async function getOcr(quiet) {
   if (ocrWorker) return ocrWorker;
-  say('Lade Texterkennung – beim ersten Mal ein paar MB, kurz warten …');
+  if (ocrLoading) return ocrLoading;
+  ocrLoading = (async () => {
+  if (!quiet) say('Lade Texterkennung – beim ersten Mal ein paar MB, kurz warten …');
   if (typeof Tesseract === 'undefined') await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
-  ocrWorker = await Tesseract.createWorker('eng', 1);
-  await ocrWorker.setParameters({ tessedit_char_whitelist: '0123456789-ISBNX: ' });
+  const w = await Tesseract.createWorker('eng', 1);
+  await w.setParameters({ tessedit_char_whitelist: '0123456789-ISBNX: ' });
+  ocrWorker = w;
   return ocrWorker;
+  })();
+  try { return await ocrLoading; } catch (e) { ocrLoading = null; ocrWorker = null; throw e; }
 }
 function rotated(img, deg, maxSide) {
   const k = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
@@ -653,8 +742,8 @@ $('isbnPhoto').onchange = async ev => {
 $('noBtn').onclick = () => { closeSheet(); toast('Verworfen'); };
 $('yesBtn').onclick = acceptPending;
 
-/* ---------- Cover fotografieren & zuschneiden ---------- */
-let coverTarget = null, crop = null;
+/* ---------- Cover fotografieren, Kanten finden, entzerren ---------- */
+let coverTarget = null, quad = null, srcCanvas = null;
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-cover]'); if (!b) return;
   coverTarget = b.dataset.cover; $('coverIn').click();
@@ -662,65 +751,193 @@ document.addEventListener('click', ev => {
 $('coverIn').onchange = ev => {
   const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
   if (!f) return;
-  const r = new FileReader(); r.onload = () => openCrop(r.result); r.readAsDataURL(f);
-};
-function openCrop(src) {
-  // Bild auf max. 1600 px verkleinern (schneller, iPhone-Fotos sind riesig)
-  const img = new Image();
+  const url = URL.createObjectURL(f), img = new Image();
   img.onload = () => {
-    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
-    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    showCrop(c.toDataURL('image/jpeg', 0.9));
+    const k = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
+    srcCanvas = document.createElement('canvas'); srcCanvas.width = Math.round(img.naturalWidth * k); srcCanvas.height = Math.round(img.naturalHeight * k);
+    srcCanvas.getContext('2d').drawImage(img, 0, 0, srcCanvas.width, srcCanvas.height);
+    URL.revokeObjectURL(url);
+    openEditor(true);
   };
-  img.src = src;
-}
-function showCrop(src) {
+  img.src = url;
+};
+function defaultQuad() { const W = srcCanvas.width, H = srcCanvas.height; return [{ x: W * .1, y: H * .08 }, { x: W * .9, y: H * .08 }, { x: W * .9, y: H * .92 }, { x: W * .1, y: H * .92 }]; }
+async function openEditor(detect) {
   $('crop').hidden = false; document.body.classList.add('lock');
-  const im = $('cropImg'); im.onload = () => initRect(); im.src = src;
+  const im = $('cropImg');
+  await new Promise(r => { im.onload = r; im.src = srcCanvas.toDataURL('image/jpeg', 0.85); });
+  quad = defaultQuad(); drawQuad();
+  if (!detect) return;
+  $('cropAsk').textContent = 'Suche die Buchkanten …';
+  try {
+    const q = await detectQuad(srcCanvas);
+    if (q) { quad = q; $('cropAsk').textContent = 'Kanten gefunden – passt es? Sonst die gelben Punkte auf die Ecken ziehen.'; }
+    else $('cropAsk').textContent = 'Keine Kanten gefunden – zieh die gelben Punkte auf die vier Ecken des Buchs.';
+  } catch (e) { $('cropAsk').textContent = 'Automatik nicht verfügbar – zieh die gelben Punkte auf die vier Ecken.'; }
+  drawQuad();
 }
-function initRect() {
-  const im = $('cropImg'), W = im.clientWidth, H = im.clientHeight;
-  let h = H * 0.9, w = h * 2 / 3; if (w > W * 0.9) { w = W * 0.9; h = w * 1.5; }
-  crop = { x: (W - w) / 2, y: (H - h) / 2, w, h }; drawRect();
+function drawQuad() {
+  const im = $('cropImg'), svg = $('cropSvg'), W = srcCanvas.width, H = srcCanvas.height;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('preserveAspectRatio', 'none');
+  const s = W / Math.max(1, im.clientWidth), r = 16 * s;
+  const pts = quad.map(p => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+  svg.innerHTML = '<path class="shade" d="M0,0H' + W + 'V' + H + 'H0Z M' + quad.map(p => p.x + ',' + p.y).join(' L') + 'Z"/>' +
+    '<polygon class="edge" points="' + pts + '" style="stroke-width:' + 2.5 * s + '"/>' +
+    quad.map((p, i) => '<circle class="h" data-i="' + i + '" cx="' + p.x + '" cy="' + p.y + '" r="' + r + '" style="stroke-width:' + 3 * s + '"/>').join('');
 }
-function drawRect() { const r = $('cropRect'); Object.assign(r.style, { left: crop.x + 'px', top: crop.y + 'px', width: crop.w + 'px', height: crop.h + 'px' }); }
-let drag = null;
-$('cropRect').addEventListener('pointerdown', ev => {
-  ev.preventDefault(); $('cropRect').setPointerCapture(ev.pointerId);
-  drag = { mode: ev.target.id === 'cropHandle' ? 'size' : 'move', sx: ev.clientX, sy: ev.clientY, c: Object.assign({}, crop) };
+let dragI = -1;
+$('cropSvg').addEventListener('pointerdown', ev => {
+  const c = ev.target.closest('.h'); if (!c) return;
+  ev.preventDefault(); dragI = +c.dataset.i; $('cropSvg').setPointerCapture(ev.pointerId);
 });
-$('cropRect').addEventListener('pointermove', ev => {
-  if (!drag) return;
-  const im = $('cropImg'), W = im.clientWidth, H = im.clientHeight, dx = ev.clientX - drag.sx, dy = ev.clientY - drag.sy;
-  if (drag.mode === 'move') {
-    crop.x = Math.min(Math.max(0, drag.c.x + dx), W - crop.w); crop.y = Math.min(Math.max(0, drag.c.y + dy), H - crop.h);
-  } else {
-    let w = Math.max(60, drag.c.w + Math.max(dx, dy * 2 / 3));
-    w = Math.min(w, W - crop.x, (H - crop.y) * 2 / 3);
-    crop.w = w; crop.h = w * 1.5;
-  }
-  drawRect();
+$('cropSvg').addEventListener('pointermove', ev => {
+  if (dragI < 0) return;
+  const b = $('cropSvg').getBoundingClientRect(), W = srcCanvas.width, H = srcCanvas.height;
+  quad[dragI] = { x: Math.min(W, Math.max(0, (ev.clientX - b.left) / b.width * W)), y: Math.min(H, Math.max(0, (ev.clientY - b.top) / b.height * H)) };
+  drawQuad();
 });
-['pointerup', 'pointercancel'].forEach(t => $('cropRect').addEventListener(t, () => { drag = null; }));
+['pointerup', 'pointercancel'].forEach(t => $('cropSvg').addEventListener(t, () => { dragI = -1; }));
 $('rotBtn').onclick = () => {
-  const im = $('cropImg'), c = document.createElement('canvas');
-  c.width = im.naturalHeight; c.height = im.naturalWidth;
-  const g = c.getContext('2d'); g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(im, 0, 0);
-  showCrop(c.toDataURL('image/jpeg', 0.9));
+  const W = srcCanvas.width, H = srcCanvas.height, c = document.createElement('canvas');
+  c.width = H; c.height = W;
+  const g = c.getContext('2d'); g.translate(H, 0); g.rotate(Math.PI / 2); g.drawImage(srcCanvas, 0, 0);
+  const q = quad.map(p => ({ x: H - p.y, y: p.x }));
+  srcCanvas = c;
+  openEditor(false).then(() => { quad = [q[3], q[0], q[1], q[2]]; drawQuad(); });
 };
 function closeCrop() { $('crop').hidden = true; if (!pending) document.body.classList.remove('lock'); }
 $('cropCancel').onclick = closeCrop;
+window.addEventListener('resize', () => { if (!$('crop').hidden && quad) drawQuad(); });
+
+// OpenCV nur laden, wenn ein Cover fotografiert wird
+let cvReady = null;
+function loadCv() {
+  if (cvReady) return cvReady;
+  cvReady = (async () => {
+    $('cropAsk').textContent = 'Lade Bilderkennung (einmalig einige MB) …';
+    await loadScript('https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js');
+    // Achtung: das OpenCV-Modul ist selbst „thenable“ – nie direkt awaiten, sondern warten bis es bereit ist
+    if (window.cv instanceof Promise) { const m = await window.cv; window.cv = m; }
+    for (let t = 0; !(window.cv && window.cv.Mat && window.cv.imread); t++) { if (t > 600) throw new Error('OpenCV lädt nicht'); await new Promise(r => setTimeout(r, 100)); }
+    return { cv: window.cv };
+  })();
+  cvReady.catch(() => { cvReady = null; });
+  return cvReady;
+}
+async function detectQuad(canvas) {
+  const { cv } = await loadCv();
+  const W = canvas.width, H = canvas.height, k = Math.min(1, 640 / Math.max(W, H));
+  const small = document.createElement('canvas'); small.width = Math.round(W * k); small.height = Math.round(H * k);
+  small.getContext('2d').drawImage(canvas, 0, 0, small.width, small.height);
+  const sm = cv.imread(small), w = sm.cols, h = sm.rows, a0 = w * h, del = [sm];
+  const mats = [];
+  // 1) Kanten
+  const gray = new cv.Mat(); del.push(gray); cv.cvtColor(sm, gray, cv.COLOR_RGBA2GRAY); cv.GaussianBlur(gray, gray, new cv.Size(5, 5), 0);
+  const k3 = cv.Mat.ones(3, 3, cv.CV_8U); del.push(k3);
+  for (const [lo, hi] of [[30, 90], [60, 180]]) { const e = new cv.Mat(); cv.Canny(gray, e, lo, hi); cv.dilate(e, e, k3, new cv.Point(-1, -1), 2); mats.push(e); del.push(e); }
+  // 2) Farbabstand zum Hintergrund (Bildrand)
+  const rgb = new cv.Mat(); del.push(rgb); cv.cvtColor(sm, rgb, cv.COLOR_RGBA2RGB); cv.GaussianBlur(rgb, rgb, new cv.Size(9, 9), 0);
+  const lab = new cv.Mat(); del.push(lab); cv.cvtColor(rgb, lab, cv.COLOR_RGB2Lab);
+  const L = lab.data, B = 8, bord = [[], [], []];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (x < B || y < B || x >= w - B || y >= h - B) { const o = (y * w + x) * 3; bord[0].push(L[o]); bord[1].push(L[o + 1]); bord[2].push(L[o + 2]); }
+  const med = bord.map(a => { a.sort((p, q) => p - q); return a[a.length >> 1]; });
+  const dist = new cv.Mat(h, w, cv.CV_8U); del.push(dist);
+  let mx = 1; const tmp = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) { const o = i * 3, d = Math.hypot(L[o] - med[0], L[o + 1] - med[1], L[o + 2] - med[2]); tmp[i] = d; if (d > mx) mx = d; }
+  for (let i = 0; i < w * h; i++) dist.data[i] = tmp[i] / mx * 255;
+  const th = new cv.Mat(); del.push(th); cv.threshold(dist, th, 0, 255, cv.THRESH_BINARY + cv.THRESH_OTSU);
+  const k9 = cv.Mat.ones(9, 9, cv.CV_8U); del.push(k9);
+  cv.morphologyEx(th, th, cv.MORPH_CLOSE, k9); cv.morphologyEx(th, th, cv.MORPH_OPEN, k9); mats.push(th);
+  let best = null, bs = 0;
+  for (const m of mats) {
+    const cs = new cv.MatVector(), hi = new cv.Mat();
+    cv.findContours(m, cs, hi, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE);
+    for (let i = 0; i < cs.size(); i++) {
+      const c = cs.get(i), hull = new cv.Mat(); cv.convexHull(c, hull, false, true);
+      const a = cv.contourArea(hull);
+      if (a > a0 * 0.12 && a < a0 * 0.97) {
+        const ap = new cv.Mat(); cv.approxPolyDP(hull, ap, 0.03 * cv.arcLength(hull, true), true);
+        let pts, score;
+        if (ap.rows === 4) { pts = []; for (let j = 0; j < 4; j++) pts.push({ x: ap.data32S[j * 2], y: ap.data32S[j * 2 + 1] }); score = a; }
+        else { pts = cv.RotatedRect.points(cv.minAreaRect(hull)).map(p => ({ x: p.x, y: p.y })); score = a * 0.6; }
+        if (score > bs) { bs = score; best = pts; }
+        ap.delete();
+      }
+      hull.delete(); c.delete();
+    }
+    cs.delete(); hi.delete();
+  }
+  del.forEach(m => m.delete());
+  if (!best) return null;
+  // minimal nach innen ziehen, damit kein Tischrand mitkommt
+  const q = orderQuad(best.map(p => ({ x: p.x / k, y: p.y / k }))), qx = q.reduce((a, p) => a + p.x, 0) / 4, qy = q.reduce((a, p) => a + p.y, 0) / 4;
+  return q.map(p => ({ x: p.x + (qx - p.x) * 0.012, y: p.y + (qy - p.y) * 0.012 }));
+}
+// Ecken sortieren: oben links, oben rechts, unten rechts, unten links
+function orderQuad(p) {
+  const s = p.slice().sort((a, b) => (a.x + a.y) - (b.x + b.y)), tl = s[0], br = s[3];
+  const rest = [s[1], s[2]].sort((a, b) => (a.y - a.x) - (b.y - b.x));
+  return [tl, rest[0], br, rest[1]];
+}
+// Perspektive entzerren (Homographie, bilinear)
+function homography(src, dst) {
+  const A = [], b = [];
+  for (let i = 0; i < 4; i++) {
+    const { x, y } = src[i], { x: u, y: v } = dst[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+  }
+  for (let c = 0; c < 8; c++) {
+    let piv = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+    [A[c], A[piv]] = [A[piv], A[c]]; [b[c], b[piv]] = [b[piv], b[c]];
+    for (let r = 0; r < 8; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]; b[r] -= f * b[c]; }
+  }
+  return b.map((v, i) => v / A[i][i]).concat(1);
+}
+function warp(canvas, q) {
+  const d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  let ow = (d(q[0], q[1]) + d(q[3], q[2])) / 2, oh = (d(q[0], q[3]) + d(q[1], q[2])) / 2;
+  const s = 1000 / Math.max(ow, oh); ow = Math.round(ow * s); oh = Math.round(oh * s);
+  const Hm = homography([{ x: 0, y: 0 }, { x: ow, y: 0 }, { x: ow, y: oh }, { x: 0, y: oh }], q);
+  const W = canvas.width, Hh = canvas.height, sd = canvas.getContext('2d').getImageData(0, 0, W, Hh).data;
+  const out = document.createElement('canvas'); out.width = ow; out.height = oh;
+  const og = out.getContext('2d'), od = og.createImageData(ow, oh), o = od.data;
+  for (let y = 0; y < oh; y++) for (let x = 0; x < ow; x++) {
+    const z = Hm[6] * x + Hm[7] * y + 1, sx = (Hm[0] * x + Hm[1] * y + Hm[2]) / z, sy = (Hm[3] * x + Hm[4] * y + Hm[5]) / z;
+    const x0 = Math.max(0, Math.min(W - 2, sx | 0)), y0 = Math.max(0, Math.min(Hh - 2, sy | 0)), fx = Math.min(1, Math.max(0, sx - x0)), fy = Math.min(1, Math.max(0, sy - y0));
+    const i00 = (y0 * W + x0) * 4, i10 = i00 + 4, i01 = i00 + W * 4, i11 = i01 + 4, p = (y * ow + x) * 4;
+    for (let c = 0; c < 3; c++) o[p + c] = (sd[i00 + c] * (1 - fx) + sd[i10 + c] * fx) * (1 - fy) + (sd[i01 + c] * (1 - fx) + sd[i11 + c] * fx) * fy;
+    o[p + 3] = 255;
+  }
+  og.putImageData(od, 0, 0);
+  return out;
+}
+// Farben: Weißabgleich über die hellsten Stellen (nur wenn sie fast neutral sind) + Tonwertkorrektur
+function autoColor(c) {
+  const g = c.getContext('2d'), im = g.getImageData(0, 0, c.width, c.height), d = im.data, n = d.length / 4;
+  const hist = new Uint32Array(256);
+  for (let i = 0; i < d.length; i += 4) hist[(d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0]++;
+  const pct = q => { let acc = 0; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= n * q) return v; } return 255; };
+  let lo = Math.min(pct(0.01), 50), hi = Math.max(pct(0.99), 190); const top = pct(0.97);
+  let r = 0, gg = 0, b = 0, m = 0;
+  for (let i = 0; i < d.length; i += 4) if ((d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) >= top) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; m++; }
+  let fr = 1, fg = 1, fb = 1;
+  if (m) { r /= m; gg /= m; b /= m; const avg = (r + gg + b) / 3; if (Math.max(r, gg, b) - Math.min(r, gg, b) < 45) { const cl = v => Math.min(1.25, Math.max(0.8, v)); fr = cl(avg / r); fg = cl(avg / gg); fb = cl(avg / b); } }
+  const sc = 255 / Math.max(1, hi - lo);
+  for (let i = 0; i < d.length; i += 4) { d[i] = (d[i] * fr - lo) * sc; d[i + 1] = (d[i + 1] * fg - lo) * sc; d[i + 2] = (d[i + 2] * fb - lo) * sc; }
+  g.putImageData(im, 0, 0);
+}
 $('cropOk').onclick = () => {
-  const im = $('cropImg'), k = im.naturalWidth / im.clientWidth;
-  const c = document.createElement('canvas'); c.width = 600; c.height = 900;
-  c.getContext('2d').drawImage(im, crop.x * k, crop.y * k, crop.w * k, crop.h * k, 0, 0, 600, 900);
-  const data = c.toDataURL('image/jpeg', 0.8);
+  const out = warp(srcCanvas, quad);
+  if ($('autoCol').checked) autoColor(out);
+  const k = Math.min(1, 900 / Math.max(out.width, out.height)), fin = document.createElement('canvas');
+  fin.width = Math.round(out.width * k); fin.height = Math.round(out.height * k);
+  fin.getContext('2d').drawImage(out, 0, 0, fin.width, fin.height);
+  const data = fin.toDataURL('image/jpeg', 0.82);
   const e = (pending && pending.id === coverTarget) ? pending : list.find(x => x.id === coverTarget);
   if (e) { e.coverData = data; e.touched = e.touched || {}; e.touched.cover = true; touch(e); if (!pending || pending !== e) save(); }
   closeCrop(); render(); toast('Cover gespeichert');
 };
-window.addEventListener('resize', () => { if (!$('crop').hidden) initRect(); });
 
 render();
 sync();
