@@ -89,6 +89,8 @@ body.lock{overflow:hidden}
 #cropSvg .shade{fill:rgba(0,0,0,.5);fill-rule:evenodd}
 #cropSvg .edge{fill:none;stroke:#ffd60a;stroke-width:2.5}
 #cropSvg .h{fill:rgba(255,214,10,.25);stroke:#ffd60a;stroke-width:3;cursor:grab;touch-action:none}
+#loupe{position:absolute;width:120px;height:120px;border-radius:50%;border:3px solid #ffd60a;box-shadow:0 4px 16px rgba(0,0,0,.5);pointer-events:none}
+.glareBtn{width:100%;margin-top:8px;font-size:15px}
 .autoCol{display:flex;align-items:center;gap:8px;margin-top:10px}.autoCol input{min-height:0;width:20px;height:20px}
 .themeSw{display:inline-flex;margin:8px 0 4px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .themeSw button{min-height:34px;border:0;border-radius:0;padding:4px 12px;font-size:14px;background:transparent}
@@ -161,7 +163,7 @@ body.lock{overflow:hidden}
       <div class="controls"><button class="ok">Verbinden &amp; speichern</button><span class="note" id="ghState"></span></div>
     </form>
   </details>
-  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 8</p>
+  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 9</p>
 </section>
 <div id="sheet" class="sheet" hidden>
   <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Scan prüfen">
@@ -172,8 +174,9 @@ body.lock{overflow:hidden}
 <div id="crop" class="sheet" hidden>
   <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Cover zuschneiden">
     <p class="ask" id="cropAsk">Suche die Buchkanten …</p>
-    <div class="cropBox" id="cropBox"><img id="cropImg" alt=""><svg id="cropSvg"></svg></div>
+    <div class="cropBox" id="cropBox"><img id="cropImg" alt=""><svg id="cropSvg"></svg><canvas id="loupe" hidden></canvas></div>
     <label class="note autoCol"><input type="checkbox" id="autoCol" checked> Farben &amp; Helligkeit automatisch verbessern</label>
+    <button id="glareBtn" class="glareBtn">Spiegelung entfernen: 2. Foto aus anderem Winkel</button>
     <div class="sheetBtns"><button id="rotBtn">Drehen ↻</button><button id="cropCancel">Abbrechen</button><button class="ok" id="cropOk">Als Cover übernehmen</button></div>
   </div>
 </div>
@@ -193,6 +196,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const KEY = 'buchscanner-v1';
 let list = [];
 try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { list = []; }
+list.forEach(x => { if (x.title && /[\u0080-\u009F\uFFFD]/.test(x.title)) { x.title = tidy(x.title); x.u = Date.now(); } });
 const vis = () => list.filter(x => !x.deleted);
 let selected = vis().length ? vis()[vis().length - 1].id : null;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} schedule(); };
@@ -307,7 +311,9 @@ function findIsbn(text) {
 }
 
 /* ---------- Datenquellen ---------- */
-const clean = s => String(s || '').replace(/\s*[\/:;,=]\s*$/, '').trim();
+// Steuerzeichen (z. B. DNB-Nichtsortierzeichen U+0098/U+009C) und Ersatzzeichen entfernen
+const tidy = s => String(s || '').normalize('NFC').replace(/[\u0000-\u001F\u007F-\u009F\uFFFD\u200B-\u200F\u2028\u2029\uFEFF]/g, '').replace(/\s{2,}/g, ' ').trim();
+const clean = s => tidy(s).replace(/\s*[\/:;,=]\s*$/, '').trim();
 const strip = html => { const d = new DOMParser().parseFromString('<div>' + (html || '') + '</div>', 'text/html'); return d.body.textContent.trim(); };
 
 async function fromGoogle(isbn) {
@@ -369,22 +375,34 @@ const SOURCES = [['d', 'DNB', fromDNB], ['g', 'Google Books', fromGoogle], ['o',
 function merge(e) {
   const R = e.raw, first = f => (['d', 'g', 'o'].map(k => R[k] && R[k][f]).find(v => v) || '');
   const t = e.touched || {};
-  if (!t.title) e.title = first('title') || e.title || '';
-  if (!t.authors) e.authors = R.g?.authors || R.d?.authors || R.o?.authors || '';
-  e.publisher = first('publisher'); e.year = first('year'); e.pages = first('pages');
-  e.desc = R.g?.desc || R.d?.desc || '';
+  if (!t.title) e.title = tidy(first('title') || e.title || '');
+  if (!t.authors) e.authors = tidy(R.g?.authors || R.d?.authors || R.o?.authors || '');
+  e.publisher = tidy(first('publisher')); e.year = first('year'); e.pages = first('pages');
+  e.desc = tidy(R.g?.desc || R.d?.desc || '');
   const seen = new Set();
-  e.kw = ['d', 'g', 'o'].flatMap(k => (R[k] && R[k].kw) || []).filter(k => { const l = k.toLowerCase(); if (!k || seen.has(l)) return false; seen.add(l); return true; }).slice(0, 12);
+  e.kw = ['d', 'g', 'o'].flatMap(k => (R[k] && R[k].kw) || []).map(tidy).filter(k => { const l = k.toLowerCase(); if (!k || seen.has(l)) return false; seen.add(l); return true; }).slice(0, 12);
 }
 
 function loadImg(src) {
-  return new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth > 20 ? src : null); i.onerror = () => res(null); i.src = src; });
+  return new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth > 80 && i.naturalHeight > 80 ? src : null); i.onerror = () => res(null); i.src = src; setTimeout(() => res(null), 8000); });
 }
-
+function isbn10(i13) {
+  if (!/^978\d{10}$/.test(i13)) return null;
+  const b = i13.slice(3, 12); let t = 0; for (let i = 0; i < 9; i++) t += +b[i] * (10 - i);
+  const c = (11 - t % 11) % 11; return b + (c === 10 ? 'X' : c);
+}
 async function findCover(e) {
-  const tries = [e.raw.g?.cover, 'https://covers.openlibrary.org/b/isbn/' + e.isbn + '-M.jpg?default=false', e.raw.o?.cover, 'https://portal.dnb.de/opac/mvb/cover?isbn=' + e.isbn].filter(Boolean);
-  for (const src of tries) { const ok = await loadImg(src); if (ok) { e.cover = ok; return; } }
-  e.cover = '';
+  const i = e.isbn, i10 = isbn10(i), g = e.raw.g?.cover;
+  const tries = [
+    'https://portal.dnb.de/opac/mvb/cover?isbn=' + i,                                   // Verlage DE (MVB/VLB)
+    i10 && 'https://images-na.ssl-images-amazon.com/images/P/' + i10 + '.01.LZZZZZZZ.jpg', // Amazon
+    'https://covers.openlibrary.org/b/isbn/' + i + '-L.jpg?default=false',
+    g && (g.replace(/&zoom=\d/, '') + '&fife=w600'),                                       // Google in groß
+    g, e.raw.o?.cover
+  ].filter(Boolean);
+  // parallel laden, dann die erste (beste) Quelle nehmen, die ein echtes Bild liefert
+  const res = await Promise.all(tries.map(loadImg));
+  e.cover = res.find(Boolean) || '';
 }
 
 async function lookup(e) {
@@ -808,7 +826,7 @@ async function openEditor(detect) {
   $('cropAsk').textContent = 'Suche die Buchkanten …';
   try {
     const q = await detectQuad(srcCanvas);
-    if (q) { quad = q; $('cropAsk').textContent = 'Kanten gefunden – passt es? Sonst die gelben Punkte auf die Ecken ziehen.'; }
+    if (q) { quad = q; $('cropAsk').textContent = glareBase ? '2. Foto: Ecken prüfen, dann übernehmen – die Spiegelung wird herausgerechnet.' : 'Kanten gefunden – passt es? Sonst die gelben Punkte auf die Ecken ziehen.'; }
     else $('cropAsk').textContent = 'Keine Kanten gefunden – zieh die gelben Punkte auf die vier Ecken des Buchs.';
   } catch (e) { $('cropAsk').textContent = 'Automatik nicht verfügbar – zieh die gelben Punkte auf die vier Ecken.'; }
   drawQuad();
@@ -831,9 +849,21 @@ $('cropSvg').addEventListener('pointermove', ev => {
   if (dragI < 0) return;
   const b = $('cropSvg').getBoundingClientRect(), W = srcCanvas.width, H = srcCanvas.height;
   quad[dragI] = { x: Math.min(W, Math.max(0, (ev.clientX - b.left) / b.width * W)), y: Math.min(H, Math.max(0, (ev.clientY - b.top) / b.height * H)) };
-  drawQuad();
+  drawQuad(); drawLoupe(quad[dragI], ev.clientX - b.left, ev.clientY - b.top);
 });
-['pointerup', 'pointercancel'].forEach(t => $('cropSvg').addEventListener(t, () => { dragI = -1; }));
+['pointerup', 'pointercancel'].forEach(t => $('cropSvg').addEventListener(t, () => { dragI = -1; $('loupe').hidden = true; }));
+// Lupe über dem Finger, damit man die Ecke genau trifft
+function drawLoupe(p, px, py) {
+  const lp = $('loupe'), dpr = window.devicePixelRatio || 1, S = 120, z = 3 * srcCanvas.width / $('cropImg').clientWidth;
+  lp.width = S * dpr; lp.height = S * dpr; lp.hidden = false;
+  const g = lp.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const r = S / 2 / 3 * (srcCanvas.width / $('cropImg').clientWidth);
+  g.drawImage(srcCanvas, p.x - r, p.y - r, 2 * r, 2 * r, 0, 0, S, S);
+  g.strokeStyle = '#ffd60a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(S / 2, 0); g.lineTo(S / 2, S); g.moveTo(0, S / 2); g.lineTo(S, S / 2); g.stroke();
+  const bw = $('cropBox').clientWidth;
+  lp.style.left = Math.min(bw - S - 4, Math.max(4, px - S / 2)) + 'px';
+  lp.style.top = (py - S - 40 > 0 ? py - S - 40 : py + 40) + 'px';
+}
 $('rotBtn').onclick = () => {
   const W = srcCanvas.width, H = srcCanvas.height, c = document.createElement('canvas');
   c.width = H; c.height = W;
@@ -843,7 +873,7 @@ $('rotBtn').onclick = () => {
   openEditor(false).then(() => { quad = [q[3], q[0], q[1], q[2]]; drawQuad(); });
 };
 function closeCrop() { $('crop').hidden = true; if (!pending) document.body.classList.remove('lock'); }
-$('cropCancel').onclick = closeCrop;
+$('cropCancel').onclick = () => { glareBase = null; closeCrop(); };
 window.addEventListener('resize', () => { if (!$('crop').hidden && quad) drawQuad(); });
 
 // OpenCV nur laden, wenn ein Cover fotografiert wird
@@ -861,21 +891,58 @@ function loadCv() {
   cvReady.catch(() => { cvReady = null; });
   return cvReady;
 }
+function cornerScore(q) {
+  let sc = 1;
+  for (let i = 0; i < 4; i++) {
+    const p = q[i], a = q[(i + 3) % 4], b = q[(i + 1) % 4], ax = a.x - p.x, ay = a.y - p.y, bx = b.x - p.x, by = b.y - p.y;
+    const c = (ax * bx + ay * by) / (Math.hypot(ax, ay) * Math.hypot(bx, by) || 1), ang = Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI;
+    sc *= Math.max(0, 1 - Math.abs(ang - 90) / 40);
+  }
+  return sc;
+}
+const polyArea = q => Math.abs(q.reduce((a, p, i) => { const n = q[(i + 1) % q.length]; return a + p.x * n.y - n.x * p.y; }, 0)) / 2;
+// Ecken verfeinern: Konturpunkte je Seite -> Gerade (Hauptachse) -> Schnittpunkte
+function refineQuad(q, pts) {
+  const diag = Math.hypot(q[0].x - q[2].x, q[0].y - q[2].y), lines = [];
+  for (let i = 0; i < 4; i++) {
+    const a = q[i], b = q[(i + 1) % 4], abx = b.x - a.x, aby = b.y - a.y, L = Math.hypot(abx, aby), nx = -aby / L, ny = abx / L;
+    let sel = pts.filter(p => { const t = ((p.x - a.x) * abx + (p.y - a.y) * aby) / (L * L), d = Math.abs((p.x - a.x) * nx + (p.y - a.y) * ny); return t > 0.1 && t < 0.9 && d < diag * 0.04; });
+    if (sel.length < 6) return q;
+    let fitL = null;
+    for (let it = 0; it < 2; it++) {
+      const mx = sel.reduce((s, p) => s + p.x, 0) / sel.length, my = sel.reduce((s, p) => s + p.y, 0) / sel.length;
+      let sxx = 0, sxy = 0, syy = 0; for (const p of sel) { const dx = p.x - mx, dy = p.y - my; sxx += dx * dx; sxy += dx * dy; syy += dy * dy; }
+      const th = 0.5 * Math.atan2(2 * sxy, sxx - syy), ux = Math.cos(th), uy = Math.sin(th);
+      fitL = { x: mx, y: my, ux, uy };
+      const res = sel.map(p => Math.abs((p.x - mx) * -uy + (p.y - my) * ux)), lim = Math.max(1.5, res.slice().sort((a, b) => a - b)[Math.floor(res.length * 0.8)]);
+      sel = sel.filter((p, k) => res[k] <= lim);
+      if (sel.length < 6) break;
+    }
+    lines.push(fitL);
+  }
+  const out = [];
+  for (let i = 0; i < 4; i++) {
+    const l1 = lines[(i + 3) % 4], l2 = lines[i], det = l1.ux * -l2.uy - -l2.ux * l1.uy;
+    if (Math.abs(det) < 1e-6) return q;
+    const t = ((l2.x - l1.x) * -l2.uy - -l2.ux * (l2.y - l1.y)) / det;
+    out.push({ x: l1.x + l1.ux * t, y: l1.y + l1.uy * t });
+  }
+  return out.every((p, i) => Math.hypot(p.x - q[i].x, p.y - q[i].y) < diag * 0.08) ? out : q;
+}
 async function detectQuad(canvas) {
   const { cv } = await loadCv();
-  const W = canvas.width, H = canvas.height, k = Math.min(1, 640 / Math.max(W, H));
+  const W = canvas.width, H = canvas.height, k = Math.min(1, 480 / Math.max(W, H));
   const small = document.createElement('canvas'); small.width = Math.round(W * k); small.height = Math.round(H * k);
   small.getContext('2d').drawImage(canvas, 0, 0, small.width, small.height);
-  const sm = cv.imread(small), w = sm.cols, h = sm.rows, a0 = w * h, del = [sm];
-  const mats = [];
-  // 1) Kanten
+  const sm = cv.imread(small), w = sm.cols, h = sm.rows, a0 = w * h, del = [sm], masks = [];
   const gray = new cv.Mat(); del.push(gray); cv.cvtColor(sm, gray, cv.COLOR_RGBA2GRAY); cv.GaussianBlur(gray, gray, new cv.Size(5, 5), 0);
   const k3 = cv.Mat.ones(3, 3, cv.CV_8U); del.push(k3);
-  for (const [lo, hi] of [[30, 90], [60, 180]]) { const e = new cv.Mat(); cv.Canny(gray, e, lo, hi); cv.dilate(e, e, k3, new cv.Point(-1, -1), 2); mats.push(e); del.push(e); }
-  // 2) Farbabstand zum Hintergrund (Bildrand)
-  const rgb = new cv.Mat(); del.push(rgb); cv.cvtColor(sm, rgb, cv.COLOR_RGBA2RGB); cv.GaussianBlur(rgb, rgb, new cv.Size(9, 9), 0);
-  const lab = new cv.Mat(); del.push(lab); cv.cvtColor(rgb, lab, cv.COLOR_RGB2Lab);
-  const L = lab.data, B = 8, bord = [[], [], []];
+  for (const [lo, hi] of [[30, 90], [60, 180]]) { const e = new cv.Mat(); cv.Canny(gray, e, lo, hi); cv.dilate(e, e, k3, new cv.Point(-1, -1), 2); masks.push(['canny', e]); del.push(e); }
+  // Farbabstand zum Hintergrund (Bildrand)
+  const rgb = new cv.Mat(); del.push(rgb); cv.cvtColor(sm, rgb, cv.COLOR_RGBA2RGB);
+  const rgbB = new cv.Mat(); del.push(rgbB); cv.GaussianBlur(rgb, rgbB, new cv.Size(9, 9), 0);
+  const lab = new cv.Mat(); del.push(lab); cv.cvtColor(rgbB, lab, cv.COLOR_RGB2Lab);
+  const L = lab.data, B = 6, bord = [[], [], []];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (x < B || y < B || x >= w - B || y >= h - B) { const o = (y * w + x) * 3; bord[0].push(L[o]); bord[1].push(L[o + 1]); bord[2].push(L[o + 2]); }
   const med = bord.map(a => { a.sort((p, q) => p - q); return a[a.length >> 1]; });
   const dist = new cv.Mat(h, w, cv.CV_8U); del.push(dist);
@@ -883,21 +950,33 @@ async function detectQuad(canvas) {
   for (let i = 0; i < w * h; i++) { const o = i * 3, d = Math.hypot(L[o] - med[0], L[o + 1] - med[1], L[o + 2] - med[2]); tmp[i] = d; if (d > mx) mx = d; }
   for (let i = 0; i < w * h; i++) dist.data[i] = tmp[i] / mx * 255;
   const th = new cv.Mat(); del.push(th); cv.threshold(dist, th, 0, 255, cv.THRESH_BINARY + cv.THRESH_OTSU);
-  const k9 = cv.Mat.ones(9, 9, cv.CV_8U); del.push(k9);
-  cv.morphologyEx(th, th, cv.MORPH_CLOSE, k9); cv.morphologyEx(th, th, cv.MORPH_OPEN, k9); mats.push(th);
+  const k9 = cv.Mat.ones(9, 9, cv.CV_8U), k7 = cv.Mat.ones(7, 7, cv.CV_8U), k15 = cv.Mat.ones(15, 15, cv.CV_8U); del.push(k9, k7, k15);
+  cv.morphologyEx(th, th, cv.MORPH_CLOSE, k9); cv.morphologyEx(th, th, cv.MORPH_OPEN, k9); masks.push(['color', th]);
+  // GrabCut: alles am Rand ist Hintergrund, das Buch wird als Vordergrund freigestellt
+  try {
+    const gm = new cv.Mat(), bg = new cv.Mat(), fg = new cv.Mat(); del.push(gm, bg, fg);
+    cv.grabCut(rgb, gm, new cv.Rect(Math.round(w * .04), Math.round(h * .04), Math.round(w * .92), Math.round(h * .92)), bg, fg, 4, cv.GC_INIT_WITH_RECT);
+    const fm = new cv.Mat(h, w, cv.CV_8U); del.push(fm);
+    for (let i = 0; i < w * h; i++) { const v = gm.data[i]; fm.data[i] = (v === 1 || v === 3) ? 255 : 0; }
+    cv.morphologyEx(fm, fm, cv.MORPH_OPEN, k7); cv.morphologyEx(fm, fm, cv.MORPH_CLOSE, k15); masks.push(['grab', fm]);
+  } catch (e) {}
   let best = null, bs = 0;
-  for (const m of mats) {
+  for (const [name, m] of masks) {
     const cs = new cv.MatVector(), hi = new cv.Mat();
-    cv.findContours(m, cs, hi, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE);
+    cv.findContours(m, cs, hi, cv.RETR_LIST, cv.CHAIN_APPROX_NONE);
     for (let i = 0; i < cs.size(); i++) {
       const c = cs.get(i), hull = new cv.Mat(); cv.convexHull(c, hull, false, true);
       const a = cv.contourArea(hull);
-      if (a > a0 * 0.12 && a < a0 * 0.97) {
+      if (a > a0 * 0.12 && a < a0 * 0.95) {
         const ap = new cv.Mat(); cv.approxPolyDP(hull, ap, 0.03 * cv.arcLength(hull, true), true);
-        let pts, score;
-        if (ap.rows === 4) { pts = []; for (let j = 0; j < 4; j++) pts.push({ x: ap.data32S[j * 2], y: ap.data32S[j * 2 + 1] }); score = a; }
-        else { pts = cv.RotatedRect.points(cv.minAreaRect(hull)).map(p => ({ x: p.x, y: p.y })); score = a * 0.6; }
-        if (score > bs) { bs = score; best = pts; }
+        let q, four = ap.rows === 4;
+        if (four) { q = []; for (let j = 0; j < 4; j++) q.push({ x: ap.data32S[j * 2], y: ap.data32S[j * 2 + 1] }); }
+        else q = cv.RotatedRect.points(cv.minAreaRect(hull)).map(p => ({ x: p.x, y: p.y }));
+        q = orderQuad(q);
+        const fill = name === 'canny' ? 1 : Math.min(1, cv.contourArea(c) / Math.max(1, polyArea(q)));
+        const cxm = q.reduce((s, p) => s + p.x, 0) / 4 / w - 0.5, cym = q.reduce((s, p) => s + p.y, 0) / 4 / h - 0.5;
+        const score = (a / a0) * cornerScore(q) * (0.5 + 0.5 * fill) * (1 - Math.min(0.5, Math.abs(cxm) + Math.abs(cym))) * (four ? 1 : 0.7);
+        if (score > bs) { bs = score; const pts = []; for (let j = 0; j < c.rows; j++) pts.push({ x: c.data32S[j * 2], y: c.data32S[j * 2 + 1] }); best = { q, pts }; }
         ap.delete();
       }
       hull.delete(); c.delete();
@@ -906,9 +985,9 @@ async function detectQuad(canvas) {
   }
   del.forEach(m => m.delete());
   if (!best) return null;
-  // minimal nach innen ziehen, damit kein Tischrand mitkommt
-  const q = orderQuad(best.map(p => ({ x: p.x / k, y: p.y / k }))), qx = q.reduce((a, p) => a + p.x, 0) / 4, qy = q.reduce((a, p) => a + p.y, 0) / 4;
-  return q.map(p => ({ x: p.x + (qx - p.x) * 0.012, y: p.y + (qy - p.y) * 0.012 }));
+  const q = refineQuad(best.q, best.pts).map(p => ({ x: p.x / k, y: p.y / k }));
+  const qx = q.reduce((a, p) => a + p.x, 0) / 4, qy = q.reduce((a, p) => a + p.y, 0) / 4;
+  return q.map(p => ({ x: Math.min(W, Math.max(0, p.x + (qx - p.x) * 0.006)), y: Math.min(H, Math.max(0, p.y + (qy - p.y) * 0.006)) }));
 }
 // Ecken sortieren: oben links, oben rechts, unten rechts, unten links
 function orderQuad(p) {
@@ -931,10 +1010,11 @@ function homography(src, dst) {
   }
   return b.map((v, i) => v / A[i][i]).concat(1);
 }
-function warp(canvas, q) {
+function warp(canvas, q, size) {
   const d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   let ow = (d(q[0], q[1]) + d(q[3], q[2])) / 2, oh = (d(q[0], q[3]) + d(q[1], q[2])) / 2;
   const s = 1000 / Math.max(ow, oh); ow = Math.round(ow * s); oh = Math.round(oh * s);
+  if (size) { ow = size.w; oh = size.h; }
   const Hm = homography([{ x: 0, y: 0 }, { x: ow, y: 0 }, { x: ow, y: oh }, { x: 0, y: oh }], q);
   const W = canvas.width, Hh = canvas.height, sd = canvas.getContext('2d').getImageData(0, 0, W, Hh).data;
   const out = document.createElement('canvas'); out.width = ow; out.height = oh;
@@ -949,23 +1029,45 @@ function warp(canvas, q) {
   og.putImageData(od, 0, 0);
   return out;
 }
-// Farben: Weißabgleich über die hellsten Stellen (nur wenn sie fast neutral sind) + Tonwertkorrektur
+// Farben: sanfter Weißabgleich über die hellsten Stellen (nur wenn fast neutral) + Tonwerte ohne Ausfressen
 function autoColor(c) {
   const g = c.getContext('2d'), im = g.getImageData(0, 0, c.width, c.height), d = im.data, n = d.length / 4;
   const hist = new Uint32Array(256);
   for (let i = 0; i < d.length; i += 4) hist[(d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0]++;
   const pct = q => { let acc = 0; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= n * q) return v; } return 255; };
-  let lo = Math.min(pct(0.01), 50), hi = Math.max(pct(0.99), 190); const top = pct(0.97);
+  const lo = Math.min(pct(0.004), 28), hi = Math.max(pct(0.996), 215), top = pct(0.97);
   let r = 0, gg = 0, b = 0, m = 0;
   for (let i = 0; i < d.length; i += 4) if ((d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) >= top) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; m++; }
   let fr = 1, fg = 1, fb = 1;
-  if (m) { r /= m; gg /= m; b /= m; const avg = (r + gg + b) / 3; if (Math.max(r, gg, b) - Math.min(r, gg, b) < 45) { const cl = v => Math.min(1.25, Math.max(0.8, v)); fr = cl(avg / r); fg = cl(avg / gg); fb = cl(avg / b); } }
-  const sc = 255 / Math.max(1, hi - lo);
-  for (let i = 0; i < d.length; i += 4) { d[i] = (d[i] * fr - lo) * sc; d[i + 1] = (d[i + 1] * fg - lo) * sc; d[i + 2] = (d[i + 2] * fb - lo) * sc; }
+  if (m) { r /= m; gg /= m; b /= m; const avg = (r + gg + b) / 3; if (Math.max(r, gg, b) - Math.min(r, gg, b) < 40) { const cl = v => Math.min(1.15, Math.max(0.87, v)); fr = cl(avg / r); fg = cl(avg / gg); fb = cl(avg / b); } }
+  const sc = 255 / Math.max(1, hi - lo), lut = new Uint8ClampedArray(256);
+  for (let v = 0; v < 256; v++) { const x = Math.max(0, Math.min(1, (v - lo) * sc / 255)); lut[v] = 255 * (0.85 * x + 0.15 * (x * x * (3 - 2 * x))); } // leichte S-Kurve
+  for (let i = 0; i < d.length; i += 4) {
+    let R = lut[Math.min(255, d[i] * fr) | 0], G = lut[Math.min(255, d[i + 1] * fg) | 0], Bl = lut[Math.min(255, d[i + 2] * fb) | 0];
+    const Y = 0.299 * R + 0.587 * G + 0.114 * Bl, sat = 1.06; // Farben minimal kräftiger
+    d[i] = Y + (R - Y) * sat; d[i + 1] = Y + (G - Y) * sat; d[i + 2] = Y + (Bl - Y) * sat;
+  }
   g.putImageData(im, 0, 0);
 }
+// Spiegelung: zwei entzerrte Fotos aus verschiedenen Winkeln – pro Pixel das dunklere (die Spiegelung wandert mit)
+function combineGlare(A, Bc) {
+  const w = A.width, h = A.height, ga = A.getContext('2d'), a = ga.getImageData(0, 0, w, h), b = Bc.getContext('2d').getImageData(0, 0, w, h).data, d = a.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const va = Math.max(d[i], d[i + 1], d[i + 2]), vb = Math.max(b[i], b[i + 1], b[i + 2]);
+    const wb = Math.max(0, Math.min(1, 0.5 + (va - vb) / 40));
+    for (let c = 0; c < 3; c++) d[i + c] = d[i + c] * (1 - wb) + b[i + c] * wb;
+  }
+  ga.putImageData(a, 0, 0); return A;
+}
+let glareBase = null;
+$('glareBtn').onclick = () => {
+  glareBase = warp(srcCanvas, quad);
+  $('crop').hidden = true; $('coverIn').click();
+  toast('Jetzt dasselbe Cover aus einem anderen Winkel fotografieren');
+};
 $('cropOk').onclick = () => {
-  const out = warp(srcCanvas, quad);
+  let out = warp(srcCanvas, quad, glareBase ? { w: glareBase.width, h: glareBase.height } : null);
+  if (glareBase) { out = combineGlare(glareBase, out); glareBase = null; }
   if ($('autoCol').checked) autoColor(out);
   const k = Math.min(1, 900 / Math.max(out.width, out.height)), fin = document.createElement('canvas');
   fin.width = Math.round(out.width * k); fin.height = Math.round(out.height * k);
