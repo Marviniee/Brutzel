@@ -138,5 +138,25 @@
   "desc": "",
   "cover": "",
   "deleted": true
+ },
+ {
+  "id": "17960544444500np2",
+  "c": 1796054444450,
+  "u": 1796054479950,
+  "isbn": "9783784031675",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Holy fire",
+  "authors": "Klaus Depta",
+  "kw": [],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Lahn-Verl.",
+  "year": "1999",
+  "pages": 112,
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783784031675-1796054478112.jpg"
  }
 ]
