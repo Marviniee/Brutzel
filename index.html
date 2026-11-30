@@ -12,7 +12,9 @@
    PICTURE: Live-Kamera links, die „Karte“ des zuletzt gescannten Buchs rechts
    COLOUR/TYPE: Weiß/Tinte, Stempelrot als Akzent, Archivo + Source Sans 3
    LAYOUT: Scanner + Karte oben, Tabelle aller Bücher darunter */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121217);--ink:light-dark(#16161d,#ecebf2);--mute:light-dark(#5d5d6b,#a3a2b3);--line:light-dark(#e3e3ea,#2a2a34);--card:light-dark(#fbfbfd,#1a1a21);--red:#d6342c;--ok:#1f8a4c}
+:root{color-scheme:light;--bg:#ffffff;--ink:#16161d;--mute:#5d5d6b;--line:#e3e3ea;--card:#f7f7fa;--sel:#eef6f1;--red:#d6342c;--ok:#1f8a4c;--okText:#fff;--btn:#16161d;--btnText:#fff;--err:#a3261f}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111116;--ink:#ecebf2;--mute:#a3a2b3;--line:#2c2c36;--card:#1b1b22;--sel:#16281d;--ok:#2fa862;--btn:#ecebf2;--btnText:#111116;--err:#e0574f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111116;--ink:#ecebf2;--mute:#a3a2b3;--line:#2c2c36;--card:#1b1b22;--sel:#16281d;--ok:#2fa862;--btn:#ecebf2;--btnText:#111116;--err:#e0574f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
 h1,h2{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
@@ -23,12 +25,12 @@ header.band{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-co
 header p{margin:6px 0 0;color:var(--mute)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
-.cam{background:#000;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3}
-.cam video{width:100%;height:100%;object-fit:contain;display:block}
+.cam{background:#000;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:var(--ar,4/3);max-height:72vh;margin-inline:auto}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
 .btn{display:inline-flex;align-items:center;font-weight:600;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 14px;cursor:pointer}
 .cam .hint{position:absolute;inset:0;display:grid;place-items:center;color:#ddd;text-align:center;padding:20px}
 .cam .hint[hidden],.cam .frame[hidden]{display:none}
-.cam .frame{position:absolute;left:8%;right:8%;top:30%;bottom:30%;border:3px solid rgba(255,255,255,.85);border-radius:10px;pointer-events:none}
+.cam .frame{position:absolute;left:var(--fx,8%);right:var(--fx,8%);top:var(--fy,30%);bottom:var(--fy,30%);border:3px solid rgba(255,255,255,.85);border-radius:10px;pointer-events:none}
 .cam .frame::after{content:"";position:absolute;left:4%;right:4%;top:50%;height:2px;background:var(--red);box-shadow:0 0 12px var(--red);animation:scan 1.6s ease-in-out infinite alternate}
 @keyframes scan{from{top:15%}to{top:85%}}
 @media(prefers-reduced-motion:reduce){.cam .frame::after{animation:none}}
@@ -37,8 +39,10 @@ header p{margin:6px 0 0;color:var(--mute)}
 .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
 button{cursor:pointer;font-weight:600}
-button.primary{background:var(--red);color:#fff;border-color:var(--red)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.primary{background:var(--btn);color:var(--btnText);border-color:var(--btn)}
+button.ok{background:var(--ok);color:var(--okText);border-color:var(--ok)}
+button.stop{background:transparent;color:var(--err);border-color:var(--err)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
 .manual{display:flex;gap:8px;margin-top:10px}.manual input{flex:1}
 label.small{display:block;font-size:14px;color:var(--mute);margin-top:14px}
 .card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px;display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;position:relative;min-height:100%}
@@ -63,10 +67,10 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 td img{width:36px;height:54px;object-fit:cover;border-radius:3px;display:block}
 td input{min-height:36px;padding:4px 8px;width:100%}
 td input.qty{width:64px;text-align:right}
-tr.sel{background:light-dark(#fdf0ef,#2a1715)}
+tr.sel{background:var(--sel)}
 td .x{min-height:36px;padding:4px 10px}
 .note{color:var(--mute);font-size:14px}
-.sync{font-weight:600}.sync.ok{color:var(--ok)}.sync.err{color:var(--red)}.sync.off{color:var(--mute)}
+.sync{font-weight:600}.sync.ok{color:var(--ok)}.sync.err{color:var(--err)}.sync.off{color:var(--mute)}
 details.gh{margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--card)}
 details.gh summary{cursor:pointer;font-weight:600;min-height:28px}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
@@ -86,9 +90,13 @@ body.lock{overflow:hidden}
 #cropSvg .edge{fill:none;stroke:#ffd60a;stroke-width:2.5}
 #cropSvg .h{fill:rgba(255,214,10,.25);stroke:#ffd60a;stroke-width:3;cursor:grab;touch-action:none}
 .autoCol{display:flex;align-items:center;gap:8px;margin-top:10px}.autoCol input{min-height:0;width:20px;height:20px}
+.themeSw{display:inline-flex;margin:8px 0 4px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.themeSw button{min-height:34px;border:0;border-radius:0;padding:4px 12px;font-size:14px;background:transparent}
+.themeSw button.on{background:var(--btn);color:var(--btnText)}
 #toast{z-index:30;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 </style>
+<script>try{var t=localStorage.getItem("buchscanner-theme");if(t&&t!=="auto")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <header class="band">
@@ -96,7 +104,7 @@ body.lock{overflow:hidden}
     <h1>Buch-Scanner</h1>
     <p>Barcode vor die Kamera halten – Cover, Titel, Beschreibung und Stichwörter kommen automatisch.</p>
   </div>
-  <div class="note"><span id="count">0</span> Titel · <span id="sum">0</span> Exemplare<br><span id="sync" class="sync off">Nur auf diesem Gerät</span></div>
+  <div class="note"><span id="count">0</span> Titel · <span id="sum">0</span> Exemplare<br><span class="themeSw" role="group" aria-label="Darstellung"><button data-th="auto">Auto</button><button data-th="light">Hell</button><button data-th="dark">Dunkel</button></span><br><span id="sync" class="sync off">Nur auf diesem Gerät</span></div>
 </header>
 
 <section class="band top">
@@ -150,15 +158,15 @@ body.lock{overflow:hidden}
     <form id="ghForm">
       <label class="small" for="ghToken">Zugriffs-Token (bleibt nur auf diesem Gerät)</label>
       <input id="ghToken" type="password" style="width:100%" placeholder="github_pat_…" autocomplete="off">
-      <div class="controls"><button class="primary">Verbinden &amp; speichern</button><span class="note" id="ghState"></span></div>
+      <div class="controls"><button class="ok">Verbinden &amp; speichern</button><span class="note" id="ghState"></span></div>
     </form>
   </details>
-  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 7</p>
+  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 8</p>
 </section>
 <div id="sheet" class="sheet" hidden>
   <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Scan prüfen">
     <div id="sheetBody"></div>
-    <div class="sheetBtns"><button id="noBtn">Nein, verwerfen</button><button class="primary" id="yesBtn">Ja, übernehmen</button></div>
+    <div class="sheetBtns"><button id="noBtn">Nein, verwerfen</button><button class="ok" id="yesBtn">Ja, übernehmen</button></div>
   </div>
 </div>
 <div id="crop" class="sheet" hidden>
@@ -166,7 +174,7 @@ body.lock{overflow:hidden}
     <p class="ask" id="cropAsk">Suche die Buchkanten …</p>
     <div class="cropBox" id="cropBox"><img id="cropImg" alt=""><svg id="cropSvg"></svg></div>
     <label class="note autoCol"><input type="checkbox" id="autoCol" checked> Farben &amp; Helligkeit automatisch verbessern</label>
-    <div class="sheetBtns"><button id="rotBtn">Drehen ↻</button><button id="cropCancel">Abbrechen</button><button class="primary" id="cropOk">Als Cover übernehmen</button></div>
+    <div class="sheetBtns"><button id="rotBtn">Drehen ↻</button><button id="cropCancel">Abbrechen</button><button class="ok" id="cropOk">Als Cover übernehmen</button></div>
   </div>
 </div>
 <input id="coverIn" type="file" accept="image/*" capture="environment" hidden>
@@ -540,12 +548,33 @@ function onCode(code, rect) {
   last = code; lastAt = now;
   if (rect && running) celebrate(rect, code); else { say('Erkannt: ' + code); addIsbn(code); }
 }
-// Region im Video (x,y,w,h) -> Pixel im Kamera-Kasten (object-fit: contain)
-function toBox(r) {
+// Abbildung Video <-> Kamera-Kasten (object-fit: cover)
+function fit() {
   const bw = $('cam').clientWidth, bh = $('cam').clientHeight, vw = video.videoWidth, vh = video.videoHeight;
-  const s = Math.min(bw / vw, bh / vh), ox = (bw - vw * s) / 2, oy = (bh - vh * s) / 2;
-  return { x: ox + r.x * s, y: oy + r.y * s, w: r.w * s, h: r.h * s };
+  const s = Math.max(bw / vw, bh / vh); return { bw, bh, s, ox: (bw - vw * s) / 2, oy: (bh - vh * s) / 2 };
 }
+function toBox(r) { const f = fit(); return { x: f.ox + r.x * f.s, y: f.oy + r.y * f.s, w: r.w * f.s, h: r.h * f.s }; }
+// Bereich des Scan-Rahmens im Video (etwas großzügiger als der sichtbare Rahmen)
+function frameInVideo() {
+  const f = fit(), fr = frameBox(), m = 0.06;
+  const x = (fr.x - fr.w * m - f.ox) / f.s, y = (fr.y - fr.h * m - f.oy) / f.s, w = fr.w * (1 + 2 * m) / f.s, h = fr.h * (1 + 2 * m) / f.s;
+  const vw = video.videoWidth, vh = video.videoHeight, x0 = Math.max(0, x), y0 = Math.max(0, y);
+  return { x: x0, y: y0, w: Math.min(vw, x + w) - x0, h: Math.min(vh, y + h) - y0 };
+}
+// Scan-Rahmen im Kasten: breit und flach, im Hochformat etwas höher
+function frameBox() {
+  const bw = $('cam').clientWidth, bh = $('cam').clientHeight, w = bw * 0.84, h = Math.min(bh * 0.4, w * (bh > bw ? 0.7 : 0.5));
+  return { x: (bw - w) / 2, y: (bh - h) / 2, w, h };
+}
+function layoutCam() {
+  const vw = video.videoWidth, vh = video.videoHeight; if (!vw) return;
+  const ar = Math.min(16 / 9, Math.max(3 / 4, vw / vh));
+  $('cam').style.setProperty('--ar', ar.toFixed(4));
+  const bw = $('cam').clientWidth, bh = $('cam').clientHeight, fb = frameBox();
+  $('cam').style.setProperty('--fx', (fb.x / bw * 100).toFixed(2) + '%'); $('cam').style.setProperty('--fy', (fb.y / bh * 100).toFixed(2) + '%');
+}
+video.addEventListener('loadedmetadata', layoutCam); video.addEventListener('resize', layoutCam);
+window.addEventListener('resize', () => { if (running) layoutCam(); });
 function brackets(g, r, col, lw) {
   const L = Math.min(r.w, r.h) * 0.28, R = Math.min(10, L / 2);
   g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round';
@@ -562,7 +591,7 @@ function celebrate(rect, code) {
   const ov = $('ov'), dpr = window.devicePixelRatio || 1, bw = $('cam').clientWidth, bh = $('cam').clientHeight;
   ov.width = bw * dpr; ov.height = bh * dpr; const g = ov.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const t0 = toBox(rect), pad = 10, to = { x: t0.x - pad, y: t0.y - pad, w: t0.w + 2 * pad, h: t0.h + 2 * pad };
-  const from = { x: bw * 0.08, y: bh * 0.3, w: bw * 0.84, h: bh * 0.4 };
+  const from = frameBox();
   $('frame').hidden = true;
   const isbnTxt = code.length === 13 ? code.replace(/^(\d{3})(\d)(\d{3})(\d{5})(\d)$/, '$1-$2-$3-$4-$5') : code;
   const start = performance.now(), D = 380, HOLD = 750;
@@ -591,9 +620,8 @@ function loop() {
   const now = performance.now();
   if (!pending && !locking && now - loopT > 150 && video.readyState >= 2 && video.videoWidth) {
     loopT = now;
-    const W = video.videoWidth, H = video.videoHeight;
-    const sw = W * 0.9, sh = H * 0.5;
-    const r = decodeRegion(video, (W - sw) / 2, (H - sh) / 2, sw, sh, 900);
+    const fr = frameInVideo();
+    const r = fr.w > 10 && fr.h > 10 ? decodeRegion(video, fr.x, fr.y, fr.w, fr.h, 900) : null;
     if (r) {
       let rect = null;
       if (r.pts.length >= 2) {
@@ -612,7 +640,7 @@ async function ocrLoop() {
   try { await getOcr(true); } catch (e) { return; }
   while (running) {
     if (!pending && !locking && video.readyState >= 2 && video.videoWidth) {
-      const W = video.videoWidth, H = video.videoHeight, sw = W * 0.9, sh = H * 0.5, sx = (W - sw) / 2, sy = (H - sh) / 2;
+      const fr = frameInVideo(), sw = fr.w, sh = fr.h, sx = fr.x, sy = fr.y;
       const k = Math.min(1, 1100 / sw);
       ocrCv.width = Math.round(sw * k); ocrCv.height = Math.round(sh * k);
       ocrCv.getContext('2d').drawImage(video, sx, sy, sw, sh, 0, 0, ocrCv.width, ocrCv.height);
@@ -635,7 +663,7 @@ async function startCam(deviceId) {
     video.setAttribute('playsinline', ''); video.muted = true; video.srcObject = stream;
     await video.play();
     try { const tr = stream.getVideoTracks()[0], cap = tr.getCapabilities ? tr.getCapabilities() : {}; if (cap.focusMode && cap.focusMode.includes('continuous')) await tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) {}
-    running = true; $('hint').hidden = true; $('frame').hidden = false; $('startBtn').textContent = 'Kamera stoppen';
+    layoutCam(); running = true; $('hint').hidden = true; $('frame').hidden = false; $('startBtn').textContent = 'Kamera stoppen'; $('startBtn').className = 'stop';
     say('Kamera läuft – Barcode oder ISBN-Zeile in den Rahmen halten, ca. 15–25 cm Abstand.');
     requestAnimationFrame(loop);
     ocrLoop();
@@ -655,7 +683,7 @@ async function startCam(deviceId) {
 function stopStream() { running = false; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; }
 function stopCam() {
   stopStream(); video.srcObject = null;
-  $('hint').hidden = false; $('hint').innerHTML = 'Kamera ist aus.<br>Auf „Kamera starten“ tippen.'; $('frame').hidden = true; $('startBtn').textContent = 'Kamera starten'; say('');
+  $('hint').hidden = false; $('hint').innerHTML = 'Kamera ist aus.<br>Auf „Kamera starten“ tippen.'; $('frame').hidden = true; $('startBtn').textContent = 'Kamera starten'; $('startBtn').className = 'primary'; say('');
 }
 $('startBtn').onclick = () => { running ? stopCam() : startCam(); };
 $('camSel').onchange = () => startCam($('camSel').value);
@@ -738,6 +766,15 @@ $('isbnPhoto').onchange = async ev => {
   } catch (e) { say('Texterkennung fehlgeschlagen: ' + e.message + '. Internet prüfen.'); }
   finally { lbl.textContent = 'ISBN-Text fotografieren'; lbl.style.pointerEvents = ''; }
 };
+
+/* ---------- Hell / Dunkel ---------- */
+function setTheme(t) {
+  if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('buchscanner-theme', t); } catch (e) {}
+  document.querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', b.dataset.th === t));
+}
+document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => setTheme(b.dataset.th));
+try { setTheme(localStorage.getItem('buchscanner-theme') || 'auto'); } catch (e) { setTheme('auto'); }
 
 $('noBtn').onclick = () => { closeSheet(); toast('Verworfen'); };
 $('yesBtn').onclick = acceptPending;
