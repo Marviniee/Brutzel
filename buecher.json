@@ -142,7 +142,7 @@
  {
   "id": "17960544444500np2",
   "c": 1796054444450,
-  "u": 1796054479950,
+  "u": 1796054995364,
   "isbn": "9783784031675",
   "qty": 1,
   "ort": "",
@@ -157,12 +157,13 @@
   "year": "1999",
   "pages": 112,
   "desc": "",
-  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783784031675-1796054478112.jpg"
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783784031675-1796054478112.jpg",
+  "deleted": true
  },
  {
   "id": "179605453772955xs",
   "c": 1796054537729,
-  "u": 1796054558895,
+  "u": 1796054995364,
   "isbn": "9783865460417",
   "qty": 1,
   "ort": "",
@@ -181,12 +182,13 @@
   "year": "2007",
   "pages": "",
   "desc": "",
-  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783865460417-1796054556816.jpg"
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783865460417-1796054556816.jpg",
+  "deleted": true
  },
  {
   "id": "17960547317977n5x",
   "c": 1796054731797,
-  "u": 1796054767713,
+  "u": 1796054995364,
   "isbn": "9783866872592",
   "qty": 1,
   "ort": "",
@@ -204,12 +206,13 @@
   "year": "2020",
   "pages": "",
   "desc": "",
-  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783866872592-1796054765938.jpg"
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783866872592-1796054765938.jpg",
+  "deleted": true
  },
  {
   "id": "1796054772227s3ns",
   "c": 1796054772227,
-  "u": 1796054797309,
+  "u": 1796054995364,
   "isbn": "9783866871793",
   "qty": 1,
   "ort": "",
@@ -229,12 +232,13 @@
   "year": "2019",
   "pages": "",
   "desc": "",
-  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783866871793-1796054794982.jpg"
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783866871793-1796054794982.jpg",
+  "deleted": true
  },
  {
   "id": "1796054810709j33v",
   "c": 1796054810709,
-  "u": 1796054853707,
+  "u": 1796054995364,
   "isbn": "9783866871014",
   "qty": 3,
   "ort": "",
@@ -253,6 +257,7 @@
   "year": "2014",
   "pages": "",
   "desc": "",
-  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783866871014-1796054827341.jpg"
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783866871014-1796054827341.jpg",
+  "deleted": true
  }
 ]
