@@ -67,7 +67,21 @@ td .x{min-height:36px;padding:4px 10px}
 .sync{font-weight:600}.sync.ok{color:var(--ok)}.sync.err{color:var(--red)}.sync.off{color:var(--mute)}
 details.gh{margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--card)}
 details.gh summary{cursor:pointer;font-weight:600;min-height:28px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet[hidden]{display:none}
+.sheetIn{background:var(--bg);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px max(18px,env(safe-area-inset-bottom))}
+@media(min-width:700px){.sheet{align-items:center}.sheetIn{border-radius:18px}}
+.ask{font:600 18px Archivo,sans-serif;margin:0 0 12px}
+.sheetCard{min-height:0}
+.sheetBtns{display:flex;gap:10px;margin-top:14px;position:sticky;bottom:0;background:var(--bg);padding-top:8px}
+.sheetBtns button{flex:1}
+.coverBtn{margin-top:8px;width:140px;font-size:14px;min-height:40px;padding:6px 8px}
+body.lock{overflow:hidden}
+.cropBox{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;width:fit-content;max-width:100%;margin:0 auto;border-radius:8px;overflow:hidden}
+.cropBox img{display:block;max-width:100%;max-height:62vh;-webkit-user-drag:none}
+#cropRect{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.5);cursor:move}
+#cropHandle{position:absolute;right:-14px;bottom:-14px;width:32px;height:32px;border-radius:50%;background:var(--red);border:3px solid #fff}
+#toast{z-index:30;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 </style>
 </head>
@@ -131,8 +145,22 @@ details.gh summary{cursor:pointer;font-weight:600;min-height:28px}
       <div class="controls"><button class="primary">Verbinden &amp; speichern</button><span class="note" id="ghState"></span></div>
     </form>
   </details>
-  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 4</p>
+  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 5</p>
 </section>
+<div id="sheet" class="sheet" hidden>
+  <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Scan prüfen">
+    <div id="sheetBody"></div>
+    <div class="sheetBtns"><button id="noBtn">Nein, verwerfen</button><button class="primary" id="yesBtn">Ja, übernehmen</button></div>
+  </div>
+</div>
+<div id="crop" class="sheet" hidden>
+  <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Cover zuschneiden">
+    <p class="ask">Rahmen aufs Cover schieben, an der Ecke unten rechts die Größe ändern.</p>
+    <div class="cropBox" id="cropBox"><img id="cropImg" alt=""><div id="cropRect"><span id="cropHandle"></span></div></div>
+    <div class="sheetBtns"><button id="rotBtn">Drehen ↻</button><button id="cropCancel">Abbrechen</button><button class="primary" id="cropOk">Als Cover übernehmen</button></div>
+  </div>
+</div>
+<input id="coverIn" type="file" accept="image/*" capture="environment" hidden>
 <div id="toast"></div>
 
 <script>
@@ -161,7 +189,7 @@ const b64e = s => { let bin = ''; new TextEncoder().encode(s).forEach(c => bin +
 const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
 const ghUrl = get => 'https://api.github.com/repos/' + cfg.repo + '/contents/' + cfg.path + (get ? '?ref=' + cfg.branch : '');
 const ghHead = accept => Object.assign({ Accept: accept || 'application/vnd.github+json' }, cfg.token ? { Authorization: 'Bearer ' + cfg.token } : {});
-const slim = x => { const { raw, state, ...rest } = x; return rest; };
+const slim = x => { const { raw, state, coverData, coverBusy, ...rest } = x; return rest; };
 let syncing = false, again = false, timer = null;
 
 function setStatus(s, msg) {
@@ -188,6 +216,14 @@ function mergeRemote(items) {
   items.forEach(r => { const l = map.get(r.id); if (!l || (r.u || 0) > (l.u || 0)) map.set(r.id, l ? Object.assign(l, r) : r); });
   list = [...map.values()].sort((a, b) => (a.c || 0) - (b.c || 0));
 }
+async function uploadCover(x) {
+  const name = 'covers/' + (x.isbn || x.id) + '-' + Date.now() + '.jpg';
+  const r = await fetch('https://api.github.com/repos/' + cfg.repo + '/contents/' + name, { method: 'PUT', headers: ghHead(), body: JSON.stringify({ message: 'Cover: ' + (x.title || x.isbn), content: x.coverData.split(',')[1], branch: cfg.branch }) });
+  if (!r.ok) throw new Error('Cover-Upload HTTP ' + r.status);
+  localCovers[x.id] = x.coverData;
+  x.cover = 'https://raw.githubusercontent.com/' + cfg.repo + '/' + cfg.branch + '/' + name;
+  delete x.coverData; touch(x);
+}
 async function sync() {
   if (!cfg.token) {
     try { mergeRemote((await pull()).items); localStorage.setItem(KEY, JSON.stringify(list)); setStatus('off'); } catch (e) { setStatus('err', e.message); }
@@ -196,6 +232,7 @@ async function sync() {
   if (syncing) { again = true; return; }
   syncing = true; setStatus('busy');
   try {
+    for (const x of list) if (x.coverData && !x.deleted) await uploadCover(x);
     for (let i = 0; i < 3; i++) {
       const { sha, items } = await pull();
       mergeRemote(items);
@@ -328,22 +365,30 @@ async function lookup(e) {
     catch (err) { e.state[k] = 'err'; }
     merge(e); touch(e); render(); save();
   }));
-  await findCover(e);
+  if (!e.coverData && !(e.touched && e.touched.cover)) { e.coverBusy = true; render(); await findCover(e); e.coverBusy = false; }
   if (!e.title) e.title = '(nicht gefunden – bitte Titel eintragen)';
   touch(e); render(); save();
 }
 
 /* ---------- Einträge ---------- */
+let pending = null, pendingDup = null;
 function addIsbn(raw) {
+  if (pending) return;
   const isbn = toIsbn13(raw);
   if (!isbn) { beep(false); toast('Keine gültige ISBN: ' + raw); return; }
   const ort = $('ortIn').value.trim();
-  const ex = vis().find(x => x.isbn === isbn && (x.ort || '') === ort);
   beep(true);
-  if (ex) { ex.qty++; touch(ex); selected = ex.id; toast('Schon erfasst – Anzahl jetzt ' + ex.qty); render(); save(); return; }
-  if (!/^97[89]/.test(isbn)) toast('Kein Buch-Barcode (ISBN beginnt mit 978/979) – wird trotzdem gesucht');
-  const e = { id: Date.now() + '' + Math.random().toString(36).slice(2, 6), c: Date.now(), u: Date.now(), isbn, qty: 1, ort, kat: 'Bücher', title: '', authors: '', kw: [], raw: {}, touched: {} };
-  list.push(e); selected = e.id; lookup(e);
+  const ex = vis().find(x => x.isbn === isbn && (x.ort || '') === ort);
+  if (ex) { pending = ex; pendingDup = true; renderSheet(); return; }
+  const e = { id: Date.now() + '' + Math.random().toString(36).slice(2, 6), c: Date.now(), u: Date.now(), isbn, qty: 1, ort, kat: /^97[89]/.test(isbn) ? 'Bücher' : 'Sonstiges', title: '', authors: '', kw: [], raw: {}, touched: {} };
+  pending = e; pendingDup = false; renderSheet(); lookup(e);
+}
+function closeSheet() { pending = null; $('sheet').hidden = true; document.body.classList.remove('lock'); lastAt = Date.now(); }
+function acceptPending() {
+  const e = pending; if (!e) return;
+  if (pendingDup) { e.qty++; touch(e); toast('Anzahl jetzt ' + e.qty); }
+  else { touch(e); list.push(e); toast('Übernommen: ' + (e.title || e.isbn)); }
+  selected = e.id; closeSheet(); render(); save();
 }
 
 function addManual(title) {
@@ -352,31 +397,43 @@ function addManual(title) {
 }
 
 /* ---------- Anzeige ---------- */
+const localCovers = {};
+const coverSrc = x => x.coverData || localCovers[x.id] || x.cover || '';
+function cardHTML(e, withPhotoBtn) {
+  const st = e.state || {};
+  const busy = Object.values(st).includes('wait') || e.coverBusy;
+  const src = coverSrc(e);
+  return '<div><div class="cover">' + (src ? '<img alt="" src="' + esc(src) + '">' : (busy ? 'Suche Cover …' : (e.isbn ? 'Kein Cover gefunden' : 'Ohne Cover'))) + '</div>' +
+    (withPhotoBtn ? '<button class="coverBtn" data-cover="' + esc(e.id) + '">' + (src ? 'Cover ersetzen' : 'Cover fotografieren') + '</button>' : '') + '</div>' +
+    '<div>' + (e.qty > 1 ? '<div class="stamp">' + esc(e.qty) + '×</div>' : '') +
+    '<h2>' + esc(e.title || (busy ? 'Suche …' : '')) + '</h2>' +
+    '<div class="meta">' + esc([e.authors, e.publisher, e.year, e.pages && e.pages + ' S.'].filter(Boolean).join(' · ')) + '<br>' + esc(e.isbn ? 'ISBN ' + e.isbn : e.kat) + (e.ort ? ' · ' + esc(e.ort) : '') + '</div>' +
+    '<div class="desc">' + esc(e.desc || (busy ? '' : (e.isbn ? 'Keine Beschreibung gefunden.' : ''))) + '</div>' +
+    '<div class="kw">' + (e.kw || []).map(k => '<span>' + esc(k) + '</span>').join('') + '</div>' +
+    (e.isbn && e.state ? '<div class="src">' + SOURCES.map(([k, name]) => {
+      const s = st[k] || ''; const lbl = { wait: '…', ok: '✓', none: 'nichts', err: 'nicht erreichbar' }[s] || '';
+      return '<span class="' + s + '">' + name + ' ' + lbl + '</span>';
+    }).join('') + '</div>' : '') +
+    '</div>';
+}
+function renderSheet() {
+  const e = pending; if (!e) return;
+  const busy = Object.values(e.state || {}).includes('wait');
+  $('sheet').hidden = false; document.body.classList.add('lock');
+  $('sheetBody').innerHTML =
+    '<p class="ask">' + (pendingDup ? 'Dieses Buch ist schon erfasst (' + esc(e.qty) + '×). Noch ein Exemplar?' : (busy ? 'Suche Buchdaten …' : 'Ist das das richtige Buch?')) + '</p>' +
+    '<div class="card sheetCard">' + cardHTML(e, true) + '</div>';
+  $('yesBtn').textContent = pendingDup ? 'Ja, +1 Exemplar' : 'Ja, übernehmen';
+}
 function render() {
   $('count').textContent = vis().length;
   $('sum').textContent = vis().reduce((a, b) => a + (+b.qty || 0), 0);
   const e = vis().find(x => x.id === selected);
-  const card = $('card');
-  if (!e) { card.innerHTML = '<p class="empty">Noch nichts gescannt.</p>'; }
-  else {
-    const st = e.state || {};
-    const busy = Object.values(st).includes('wait');
-    card.innerHTML =
-      '<div class="cover">' + (e.cover ? '<img alt="" src="' + esc(e.cover) + '">' : (busy ? 'Suche Cover …' : (e.isbn ? 'Kein Cover gefunden' : 'Ohne ISBN'))) + '</div>' +
-      '<div>' + (e.qty > 1 ? '<div class="stamp">' + esc(e.qty) + '×</div>' : '') +
-      '<h2>' + esc(e.title || (busy ? 'Suche …' : '')) + '</h2>' +
-      '<div class="meta">' + esc([e.authors, e.publisher, e.year, e.pages && e.pages + ' S.'].filter(Boolean).join(' · ')) + '<br>' + esc(e.isbn ? 'ISBN ' + e.isbn : e.kat) + (e.ort ? ' · ' + esc(e.ort) : '') + '</div>' +
-      '<div class="desc">' + esc(e.desc || (busy ? '' : (e.isbn ? 'Keine Beschreibung gefunden.' : ''))) + '</div>' +
-      '<div class="kw">' + (e.kw || []).map(k => '<span>' + esc(k) + '</span>').join('') + '</div>' +
-      (e.isbn ? '<div class="src">' + SOURCES.map(([k, name]) => {
-        const s = st[k] || ''; const lbl = { wait: '…', ok: '✓', none: 'nichts', err: 'nicht erreichbar' }[s] || '';
-        return '<span class="' + s + '">' + name + ' ' + lbl + '</span>';
-      }).join('') + '</div>' : '') +
-      '</div>';
-  }
+  $('card').innerHTML = e ? cardHTML(e, true) : '<p class="empty">Noch nichts gescannt.</p>';
+  if (pending) renderSheet();
   $('rows').innerHTML = vis().reverse().map(x =>
     '<tr data-id="' + esc(x.id) + '" class="' + (x.id === selected ? 'sel' : '') + '">' +
-    '<td>' + (x.cover ? '<img alt="" src="' + esc(x.cover) + '">' : '') + '</td>' +
+    '<td>' + (coverSrc(x) ? '<img alt="" src="' + esc(coverSrc(x)) + '">' : '') + '</td>' +
     '<td><input data-f="title" value="' + esc(x.title) + '" aria-label="Titel"></td>' +
     '<td><input data-f="authors" value="' + esc(x.authors) + '" aria-label="Autor"></td>' +
     '<td style="white-space:nowrap">' + esc(x.isbn || '–') + '</td>' +
@@ -452,6 +509,7 @@ function decodeRegion(src, sx, sy, sw, sh, maxW) {
 }
 const say = t => { $('camMsg').textContent = t; };
 function onCode(code) {
+  if (pending) return;
   const now = Date.now();
   if (code === last && now - lastAt < 4000) return;
   last = code; lastAt = now;
@@ -529,6 +587,78 @@ $('ghForm').onsubmit = ev => {
   sync();
 };
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
+$('noBtn').onclick = () => { closeSheet(); toast('Verworfen'); };
+$('yesBtn').onclick = acceptPending;
+
+/* ---------- Cover fotografieren & zuschneiden ---------- */
+let coverTarget = null, crop = null;
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-cover]'); if (!b) return;
+  coverTarget = b.dataset.cover; $('coverIn').click();
+});
+$('coverIn').onchange = ev => {
+  const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
+  if (!f) return;
+  const r = new FileReader(); r.onload = () => openCrop(r.result); r.readAsDataURL(f);
+};
+function openCrop(src) {
+  // Bild auf max. 1600 px verkleinern (schneller, iPhone-Fotos sind riesig)
+  const img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    showCrop(c.toDataURL('image/jpeg', 0.9));
+  };
+  img.src = src;
+}
+function showCrop(src) {
+  $('crop').hidden = false; document.body.classList.add('lock');
+  const im = $('cropImg'); im.onload = () => initRect(); im.src = src;
+}
+function initRect() {
+  const im = $('cropImg'), W = im.clientWidth, H = im.clientHeight;
+  let h = H * 0.9, w = h * 2 / 3; if (w > W * 0.9) { w = W * 0.9; h = w * 1.5; }
+  crop = { x: (W - w) / 2, y: (H - h) / 2, w, h }; drawRect();
+}
+function drawRect() { const r = $('cropRect'); Object.assign(r.style, { left: crop.x + 'px', top: crop.y + 'px', width: crop.w + 'px', height: crop.h + 'px' }); }
+let drag = null;
+$('cropRect').addEventListener('pointerdown', ev => {
+  ev.preventDefault(); $('cropRect').setPointerCapture(ev.pointerId);
+  drag = { mode: ev.target.id === 'cropHandle' ? 'size' : 'move', sx: ev.clientX, sy: ev.clientY, c: Object.assign({}, crop) };
+});
+$('cropRect').addEventListener('pointermove', ev => {
+  if (!drag) return;
+  const im = $('cropImg'), W = im.clientWidth, H = im.clientHeight, dx = ev.clientX - drag.sx, dy = ev.clientY - drag.sy;
+  if (drag.mode === 'move') {
+    crop.x = Math.min(Math.max(0, drag.c.x + dx), W - crop.w); crop.y = Math.min(Math.max(0, drag.c.y + dy), H - crop.h);
+  } else {
+    let w = Math.max(60, drag.c.w + Math.max(dx, dy * 2 / 3));
+    w = Math.min(w, W - crop.x, (H - crop.y) * 2 / 3);
+    crop.w = w; crop.h = w * 1.5;
+  }
+  drawRect();
+});
+['pointerup', 'pointercancel'].forEach(t => $('cropRect').addEventListener(t, () => { drag = null; }));
+$('rotBtn').onclick = () => {
+  const im = $('cropImg'), c = document.createElement('canvas');
+  c.width = im.naturalHeight; c.height = im.naturalWidth;
+  const g = c.getContext('2d'); g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(im, 0, 0);
+  showCrop(c.toDataURL('image/jpeg', 0.9));
+};
+function closeCrop() { $('crop').hidden = true; if (!pending) document.body.classList.remove('lock'); }
+$('cropCancel').onclick = closeCrop;
+$('cropOk').onclick = () => {
+  const im = $('cropImg'), k = im.naturalWidth / im.clientWidth;
+  const c = document.createElement('canvas'); c.width = 600; c.height = 900;
+  c.getContext('2d').drawImage(im, crop.x * k, crop.y * k, crop.w * k, crop.h * k, 0, 0, 600, 900);
+  const data = c.toDataURL('image/jpeg', 0.8);
+  const e = (pending && pending.id === coverTarget) ? pending : list.find(x => x.id === coverTarget);
+  if (e) { e.coverData = data; e.touched = e.touched || {}; e.touched.cover = true; touch(e); if (!pending || pending !== e) save(); }
+  closeCrop(); render(); toast('Cover gespeichert');
+};
+window.addEventListener('resize', () => { if (!$('crop').hidden) initRect(); });
+
 render();
 sync();
 }
