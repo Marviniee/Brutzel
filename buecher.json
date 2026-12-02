@@ -2494,5 +2494,26 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783922283232-1796207975432.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962079812184u9s",
+  "c": 1796207981218,
+  "u": 1796208013524,
+  "isbn": "9783929176506",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Songbuch der Katholischen Jungen Gemeinde",
+  "authors": "Elmar Kalscheuer, Lutz Angermann",
+  "kw": [],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "",
+  "year": "1994",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783929176506-1796208011068.jpg",
+  "coverOther": false
  }
 ]
