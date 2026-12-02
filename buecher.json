@@ -1640,5 +1640,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3725206902.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206230907uutn",
+  "c": 1796206230907,
+  "u": 1796206234230,
+  "isbn": "9783466365098",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Körper-Spiritualität",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "publisher": "Kösel",
+  "year": "1998",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3466365090.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
