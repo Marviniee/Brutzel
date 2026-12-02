@@ -3965,5 +3965,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3880347530.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "179621384984818mc",
+  "c": 1796213849848,
+  "u": 1796213852766,
+  "isbn": "9783629008008",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Labyrinthe – ein Praxisbuch zum Malen, Bauen, Tanzen, Spielen, Meditieren und Feiern ; [mit 40 Originalvorlagen]",
+  "authors": "Gernot Candolini",
+  "kw": [
+   "Labyrinth",
+   "Basteln",
+   "Anleitung"
+  ],
+  "touched": {},
+  "publisher": "Pattloch",
+  "year": "1999",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3629008003.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
