@@ -4303,5 +4303,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786720819.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962144096247hm1",
+  "c": 1796214409624,
+  "u": 1796214412455,
+  "isbn": "9783769820430",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Open sky – 15 Praxismodelle zu Lebensfragen in der pastoralen Jugendarbeit",
+  "authors": "Melanie Jacobi, Dirk Meyer",
+  "kw": [
+   "Jugendarbeit",
+   "Katholische Kirche",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Don Bosco",
+  "year": "2014",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3769820436.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
