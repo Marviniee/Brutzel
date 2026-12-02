@@ -3045,5 +3045,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3821835699.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962089717074z9h",
+  "c": 1796208971707,
+  "u": 1796208975861,
+  "isbn": "9783761559291",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "41 Methoden zum Bibellesen mit Gruppen – ein Ideenbuch für Mitarbeitende \"Liest du mich?\" - Gott zum Nachlesen",
+  "authors": "Daniel Rempe",
+  "kw": [
+   "Bibellektüre",
+   "Gruppenarbeit",
+   "Jugendarbeit",
+   "Kirche"
+  ],
+  "touched": {},
+  "publisher": "Neukirchener Verlag",
+  "year": "2018",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3761559291.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
