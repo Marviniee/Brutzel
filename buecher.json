@@ -992,5 +992,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451788888.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205442518slvm",
+  "c": 1796205442518,
+  "u": 1796205444872,
+  "isbn": "9783931902247",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Alea iacta est – Kinder spielen Römer",
+  "authors": "Franz Baumann, Susanne Szesny",
+  "kw": [
+   "Römisches Reich",
+   "Alltag",
+   "Kinderspiel",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Ökotopia-Verl.",
+  "year": "2000",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3931902242.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
