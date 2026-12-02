@@ -2372,5 +2372,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3834603317.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796207742483rmr8",
+  "c": 1796207742483,
+  "u": 1796207747640,
+  "isbn": "9783796616136",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Gotteslob – katholisches Gebet- und Gesangbuch",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "publisher": "Schwabenverlag AG",
+  "year": "",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3796616135.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
