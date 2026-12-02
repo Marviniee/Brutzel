@@ -3725,5 +3725,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3746217970.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796213649652dt2k",
+  "c": 1796213649652,
+  "u": 1796213652205,
+  "isbn": "9783742314741",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Mach diesen Adventskalender fertig – Komplett neue Ausgabe",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "publisher": "riva",
+  "year": "2020",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3742314742.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
