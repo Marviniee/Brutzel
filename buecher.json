@@ -4372,5 +4372,31 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3922813232.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214471785w2ed",
+  "c": 1796214471785,
+  "u": 1796214498515,
+  "isbn": "9783886711260",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Wer aufbricht, kommt auch heim – vom Unterwegssein auf dem Jakobusweg",
+  "authors": "Peter Müller",
+  "kw": [
+   "Jakobsweg",
+   "Führer",
+   "Santiago de Compostela",
+   "Wallfahrt"
+  ],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Verl. am Eschbach",
+  "year": "2010",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783886711260-1796214496227.jpg",
+  "coverOther": false
  }
 ]
