@@ -4510,5 +4510,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3870925426.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214573327yjv5",
+  "c": 1796214573327,
+  "u": 1796214575581,
+  "isbn": "9783843604116",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "(nicht gefunden – bitte Titel eintragen)",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "publisher": "",
+  "year": "",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3843604118.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
