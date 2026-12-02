@@ -1981,5 +1981,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3874077268.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206510285az57",
+  "c": 1796206510286,
+  "u": 1796206512948,
+  "isbn": "9783769814514",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Neue Fantasiereisen – entspannende Übungen für Jugendarbeit und Erwachsenenbildung",
+  "authors": "Stefan Adams",
+  "kw": [
+   "Jugend",
+   "Fantasiereise",
+   "Ratgeber",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Don Bosco",
+  "year": "2004",
+  "pages": "",
+  "desc": "Fantasiereisen beinhalten Elemente des autogenen Trainings und sind inzwischen eine anerkannte und beliebte Methode in der Gruppenarbeit. Mit diesen neuen, originellen Fantasiereisen werden die Teilnehmer auf zwanglose Weise zu Selbstreflexion angeregt, für bestimmte Themen sensibilisiert, in ihrer Kreativität gefördert oder einfach nur zu Entpannung oder Konzentration geführt. Ein unerschöpflicher Fundus für jeden Gruppenleiter in Jugend- und Erwachsenenbildung mit zahlreichen Tipps zur pädagogischen Weiterarbeit.",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3769814517.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
