@@ -3276,5 +3276,26 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783725206100-1796209168908.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796209172519yy5r",
+  "c": 1796209172519,
+  "u": 1796209201069,
+  "isbn": "9783722803197",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Im Sand Dein Licht, Dein Wort – Texte zu Worten des Frère Roger von Taizé",
+  "authors": "",
+  "kw": [],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Paulusverl.",
+  "year": "1993",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783722803197-1796209199112.jpg",
+  "coverOther": false
  }
 ]
