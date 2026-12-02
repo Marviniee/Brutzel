@@ -3659,5 +3659,29 @@
   "desc": "",
   "cover": "https://covers.openlibrary.org/b/isbn/9783790002270-L.jpg?default=false",
   "coverOther": false
+ },
+ {
+  "id": "1796209767702upkc",
+  "c": 1796209767702,
+  "u": 1796209823749,
+  "isbn": "9783765536472",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "In 99 Tagen durch die Bibel – eine Entdeckungsreise",
+  "authors": "Klaus Jürgen Diehl",
+  "kw": [
+   "Bibel",
+   "Einführung"
+  ],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Brunnen-Verl.",
+  "year": "2004",
+  "pages": 144,
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783765536472-1796209821796.jpg",
+  "coverOther": false
  }
 ]
