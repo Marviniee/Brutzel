@@ -1217,5 +1217,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3766601172.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205664793qzia",
+  "c": 1796205664793,
+  "u": 1796205669233,
+  "isbn": "9783786721192",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Da raucht nicht nur das Weihrauchfass – Rätsel und Quizfragen für Ministrantinnen, Ministranten und andere helle Köpfe",
+  "authors": "Anneliese Hück",
+  "kw": [
+   "Ministrantenarbeit",
+   "Quiz",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Matthias-Grünewald-Verl.",
+  "year": "1998",
+  "pages": 136,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/378672119X.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
