@@ -2678,5 +2678,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3522304438.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796208456625fmak",
+  "c": 1796208456625,
+  "u": 1796208459463,
+  "isbn": "9783769810127",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Feste, die weiterwirken – geistliche Impulse für Mitarbeiterteams und Gruppen",
+  "authors": "Martin Lechner, Winfried Voggeser, Anna Zahalka",
+  "kw": [
+   "Kirchenfest",
+   "Katholische Kirche",
+   "Gemeindearbeit",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Don Bosco",
+  "year": "1996",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3769810120.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
