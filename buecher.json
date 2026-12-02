@@ -954,5 +954,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3867020310.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205430033lmxz",
+  "c": 1796205430033,
+  "u": 1796205432417,
+  "isbn": "9783940562869",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Praktische Erlebnispädagogik",
+  "authors": "Annette Reiners",
+  "kw": [],
+  "touched": {},
+  "publisher": "ZIEL",
+  "year": "2013",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3940562866.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
