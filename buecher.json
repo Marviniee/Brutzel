@@ -2788,5 +2788,31 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3766603167.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962085798315p6p",
+  "c": 1796208579831,
+  "u": 1796208607451,
+  "isbn": "9783769807707",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Ausrichtung auf die Mitte – geistliche Impulse für Mitarbeiterteams und Gruppen",
+  "authors": "Martin Lechner, Winfried Voggeser, Anna Zahalka",
+  "kw": [
+   "Kirchlicher Mitarbeiter",
+   "Katholische Kirche",
+   "Begleitung",
+   "Beispielsammlung"
+  ],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Don-Bosco-Verl.",
+  "year": "1994",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783769807707-1796208605256.jpg",
+  "coverOther": false
  }
 ]
