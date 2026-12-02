@@ -3069,5 +3069,26 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3761559291.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796208979774uwbm",
+  "c": 1796208979774,
+  "u": 1796208982327,
+  "isbn": "9783451296352",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Wer sucht, wird finden – biblische Gedanken zu wesentlichen Glaubensfragen",
+  "authors": "",
+  "kw": [
+   "Glaube"
+  ],
+  "touched": {},
+  "publisher": "Herder",
+  "year": "2007",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3451296357.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
