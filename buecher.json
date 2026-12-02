@@ -1659,5 +1659,30 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466365090.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962062428278ip2",
+  "c": 1796206242827,
+  "u": 1796206271907,
+  "isbn": "9783925169489",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Gaukel-Circus – ein Handbuch fürs Gaukeln mit Kindern",
+  "authors": "Klaus Borkens, Thomas Renneberg",
+  "kw": [
+   "Zirkus",
+   "Kinderspiel",
+   "Beispielsammlung"
+  ],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Ökotopia-Verl.",
+  "year": "1993",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783925169489-1796206270062.jpg",
+  "coverOther": false
  }
 ]
