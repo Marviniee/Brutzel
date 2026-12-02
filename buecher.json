@@ -4254,5 +4254,29 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783776103168-1796214267901.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214395755oya5",
+  "c": 1796214395755,
+  "u": 1796214399587,
+  "isbn": "9783522303194",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Sinn – Geschichten und Texte über den Sinn des Lebens",
+  "authors": "Stephan Sigg",
+  "kw": [
+   "Lebenssinn",
+   "Lebensführung",
+   "Anthologie",
+   "Jugendbuch"
+  ],
+  "touched": {},
+  "publisher": "Gabriel",
+  "year": "2014",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3522303199.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
