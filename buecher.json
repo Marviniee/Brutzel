@@ -3026,5 +3026,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769820185.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796208880493w1ug",
+  "c": 1796208880493,
+  "u": 1796208884914,
+  "isbn": "9783821835693",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Atlas der Erlebniswelten.",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "publisher": "Eichborn",
+  "year": "2000",
+  "pages": 95,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3821835699.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
