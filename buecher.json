@@ -4278,5 +4278,30 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3522303199.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214403473h7b2",
+  "c": 1796214403473,
+  "u": 1796214405609,
+  "isbn": "9783786720812",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Die Blume in der Wüste – neue Geschichten und Gesprächsimpulse für Gemeinde und Schule",
+  "authors": "Margarete Walke",
+  "kw": [
+   "Erzählung",
+   "Gemeindearbeit",
+   "Katholische Kirche",
+   "Beispielsammlung",
+   "Religionsunterricht"
+  ],
+  "touched": {},
+  "publisher": "Matthias-Grünewald-Verl.",
+  "year": "1998",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3786720819.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
