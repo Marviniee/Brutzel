@@ -502,5 +502,34 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3772483895.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962049476164o1x",
+  "c": 1796204947616,
+  "u": 1796204950537,
+  "isbn": "9783776102789",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Wie ticken Jugendliche? 2012 – Lebenswelten von Jugendlichen im Alter von 14 bis 17 Jahren in Deutschland",
+  "authors": "Marc Calmbach, Peter Martin Thomas, Borchard Inga, Bodo B. Flaig",
+  "kw": [
+   "Deutschland",
+   "Jugend",
+   "Milieu",
+   "Lebenswelt",
+   "Social conditions",
+   "Attitudes",
+   "Teenagers",
+   "Social life and customs",
+   "Lifestyles"
+  ],
+  "touched": {},
+  "publisher": "Verl. Haus Altenberg",
+  "year": "2012",
+  "pages": 363,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3776102780.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
