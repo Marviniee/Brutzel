@@ -1729,5 +1729,27 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769812883.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206286725xh30",
+  "c": 1796206286725,
+  "u": 1796206288564,
+  "isbn": "9783460325784",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "AbenteuerPilgern – das PraxisHandBuch",
+  "authors": "Dieter Barth",
+  "kw": [
+   "Wallfahrt",
+   "Ratgeber"
+  ],
+  "touched": {},
+  "publisher": "Verl. Kath. Bibelwerk",
+  "year": "2003",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/346032578X.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
