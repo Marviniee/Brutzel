@@ -1451,5 +1451,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/377990974X.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206019445dpnm",
+  "c": 1796206019445,
+  "u": 1796206022306,
+  "isbn": "9783946658337",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Plastiksparbuch – mehr als 300 nachhaltige Alternativen und Ideen, mit denen wir der Plastikflut entkommen",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "publisher": "smarticular Verlag",
+  "year": "2019",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3946658334.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
