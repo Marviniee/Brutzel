@@ -483,5 +483,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3625176467.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796204840044pt7a",
+  "c": 1796204840044,
+  "u": 1796204847232,
+  "isbn": "9783772483899",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Sketchnotes - die große Symbol-Bibliothek",
+  "authors": "Nadine Roßa",
+  "kw": [],
+  "touched": {},
+  "publisher": "frechverlag GmbH",
+  "year": "2020",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3772483895.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
