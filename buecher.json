@@ -2024,5 +2024,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466347629.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206627825dxbn",
+  "c": 1796206627825,
+  "u": 1796206634497,
+  "isbn": "9783800659296",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Liberating Structures – Entscheidungsfindung revolutionieren",
+  "authors": "Daniel Steinhöfer",
+  "kw": [],
+  "touched": {},
+  "publisher": "Verlag Franz Vahlen",
+  "year": "2021",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3800659298.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
