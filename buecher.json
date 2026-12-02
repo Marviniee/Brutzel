@@ -2595,5 +2595,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460280417.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796208379501cdd5",
+  "c": 1796208379501,
+  "u": 1796208381869,
+  "isbn": "9783451713514",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Mensch, ich - menschlich – Jugendgebete",
+  "authors": "Raphaela Platzer, Christina Kölsch",
+  "kw": [],
+  "touched": {},
+  "publisher": "Herder",
+  "year": "2016",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3451713519.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
