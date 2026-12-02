@@ -2346,5 +2346,31 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/357908240X.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796207537069ya1l",
+  "c": 1796207537069,
+  "u": 1796207539361,
+  "isbn": "9783834603319",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Klimawandel und Klimaschutz – Informationen, Hintergründe, Diskussionsanregungen",
+  "authors": "Katrin Schüppel",
+  "kw": [
+   "Erwärmung",
+   "Anthropogene Klimaänderung",
+   "Klimaschutz",
+   "Fächerübergreifender Unterricht",
+   "Sekundarstufe",
+   "Lehrmittel"
+  ],
+  "touched": {},
+  "publisher": "Verl. an der Ruhr",
+  "year": "2007",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3834603317.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
