@@ -2170,5 +2170,25 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866872909.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206872981nu8i",
+  "c": 1796206872981,
+  "u": 1796206912018,
+  "isbn": "4260193530074",
+  "qty": 1,
+  "ort": "",
+  "kat": "Sonstiges",
+  "title": "(nicht gefunden – bitte Titel eintragen)",
+  "authors": "",
+  "kw": [],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "",
+  "year": "",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/4260193530074-1796206909958.jpg"
  }
 ]
