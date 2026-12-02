@@ -2814,5 +2814,28 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783769807707-1796208605256.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796208607211vtdq",
+  "c": 1796208607211,
+  "u": 1796208621716,
+  "isbn": "9783460280434",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Beten bewegt – die Dreh-Bet-Scheibe für den Alltag",
+  "authors": "Wolfgang Steffel",
+  "kw": [
+   "Gebet",
+   "Alltag",
+   "Ratgeber"
+  ],
+  "touched": {},
+  "publisher": "Verl. Kath. Bibelwerk",
+  "year": "2005",
+  "pages": "",
+  "desc": "Im Umschlag eingearbeitete Drehscheibe",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3460280433.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
