@@ -2949,5 +2949,37 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3870925442.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796208787277s5nh",
+  "c": 1796208787277,
+  "u": 1796208795333,
+  "isbn": "9783894454845",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Spirit now – Performance zu Pfingsten",
+  "authors": "Thomas Erne, Petra Dais, Florian Schirmacher",
+  "kw": [
+   "Evangelische Kirchengemeinde Stuttgart Nord",
+   "Kirchenbau",
+   "Performance",
+   "Pfingsten",
+   "Geschichte 2006-2012",
+   "Eastertide (Liturgy)",
+   "Pentecost Festival",
+   "Christianity",
+   "Theater",
+   "Religion and drama",
+   "Fasts and feasts",
+   "Church history"
+  ],
+  "touched": {},
+  "publisher": "Jonas",
+  "year": "2013",
+  "pages": 254,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3894454849.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
