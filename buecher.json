@@ -661,5 +661,26 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3771811422.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205089627mjuq",
+  "c": 1796205089627,
+  "u": 1796205091897,
+  "isbn": "9783621276795",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Wie die Gruppe laufen lernt – Anregungen zum Planen und Leiten von Gruppen ; ein praktisches Lehrbuch",
+  "authors": "Barbara Langmaack, Michael Braune-Krickau",
+  "kw": [
+   "Themenzentrierte Interaktion"
+  ],
+  "touched": {},
+  "publisher": "Beltz",
+  "year": "2010",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3621276793.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
