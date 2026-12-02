@@ -259,5 +259,119 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783866871014-1796054827341.jpg",
   "deleted": true
+ },
+ {
+  "id": "1796204469496uzbv",
+  "c": 1796204469496,
+  "u": 1796204478551,
+  "isbn": "9783761559406",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Kennenlern-Spiele – 44 Ideen, um miteinander in Kontakt zu kommen",
+  "authors": "Frank Bonkowski",
+  "kw": [
+   "Kennenlernspiel",
+   "Gruppenspiel",
+   "Kinderspiel",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Neukirchener Aussaat",
+  "year": "2013",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3761559402.01.LZZZZZZZ.jpg",
+  "coverOther": false
+ },
+ {
+  "id": "1796204501133xrpz",
+  "c": 1796204501133,
+  "u": 1796204505037,
+  "isbn": "9783769815313",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Die 50 besten Entspannungsspiele",
+  "authors": "Rosemarie Portmann",
+  "kw": [
+   "Entspannung",
+   "Gruppenspiel",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Don Bosco",
+  "year": "2005",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3769815319.01.LZZZZZZZ.jpg",
+  "coverOther": false
+ },
+ {
+  "id": "1796204563607b6zs",
+  "c": 1796204563607,
+  "u": 1796204568062,
+  "isbn": "9783761557549",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Spiele für viele – 30 Spiele für große Gruppen",
+  "authors": "Simon Schild",
+  "kw": [
+   "Gruppenspiel",
+   "Freizeitarbeit",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Aussaat",
+  "year": "2010",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/376155754X.01.LZZZZZZZ.jpg",
+  "coverOther": false
+ },
+ {
+  "id": "1796204578892pwga",
+  "c": 1796204578892,
+  "u": 1796204580877,
+  "isbn": "9783761554654",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "In Bewegung kommen – 34 Spiele für Einstiege in Gruppen",
+  "authors": "Elke Hartebrodt-Schwier",
+  "kw": [
+   "Gruppenspiel",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Neukirchener Aussaat",
+  "year": "2013",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3761554656.01.LZZZZZZZ.jpg",
+  "coverOther": false
+ },
+ {
+  "id": "1796204587944dh07",
+  "c": 1796204587944,
+  "u": 1796204590082,
+  "isbn": "9783761560037",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Warming-up-Spiele – 44 Ideen für den Gruppeneinstieg",
+  "authors": "Elke Hartebrodt-Schwier",
+  "kw": [
+   "Gruppenspiel",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Neukirchener Aussaat",
+  "year": "2013",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3761560036.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
