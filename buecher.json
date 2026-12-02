@@ -1069,5 +1069,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3925169784.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962054659066km3",
+  "c": 1796205465906,
+  "u": 1796205468591,
+  "isbn": "9783931902117",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Karibuni Watoto",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "publisher": "Ökotopia-Verl.",
+  "year": "1997",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3931902110.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
