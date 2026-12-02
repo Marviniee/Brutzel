@@ -2452,5 +2452,26 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451276836.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796207904459d4c1",
+  "c": 1796207904459,
+  "u": 1796207923209,
+  "isbn": "9783922283249",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Die besondere Note – Lieder für Jugendchöre",
+  "authors": "Klaus Heizmann",
+  "kw": [],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Klaus Gerth",
+  "year": "1992",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783922283249-1796207921008.jpg",
+  "coverOther": false
  }
 ]
