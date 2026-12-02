@@ -1956,5 +1956,30 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3702228241.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206491334iqcx",
+  "c": 1796206491334,
+  "u": 1796206494501,
+  "isbn": "9783874077262",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Jakobswege – Württemberg, Baden, Franken, Schweiz ; [mit den neuen Wegen über die Schwäbische Alb]",
+  "authors": "Wolfgang W. Meyer",
+  "kw": [
+   "Baden-Württemberg",
+   "Wandern",
+   "Jakobsweg",
+   "Führer",
+   "Schweiz"
+  ],
+  "touched": {},
+  "publisher": "Silberburg-Verl.",
+  "year": "2006",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3874077268.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
