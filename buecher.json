@@ -2659,5 +2659,24 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783927349315-1796208448102.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796208449308nx4q",
+  "c": 1796208449308,
+  "u": 1796208454094,
+  "isbn": "9783522304436",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Wunschlos oder glücklich? – tiefsinnige Slam Poetry, eigensinnige Bilder",
+  "authors": "Marco Michalzik, Eva Jung",
+  "kw": [],
+  "touched": {},
+  "publisher": "Gabriel",
+  "year": "2016",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3522304438.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
