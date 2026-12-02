@@ -1470,5 +1470,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3946658334.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962060319378wqa",
+  "c": 1796206031937,
+  "u": 1796206035958,
+  "isbn": "9783407831958",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Shell-Jugendstudie",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "publisher": "Beltz",
+  "year": "2019",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3407831951.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
