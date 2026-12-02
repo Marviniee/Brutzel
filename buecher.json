@@ -1362,5 +1362,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/386687202X.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205965510z50p",
+  "c": 1796205965510,
+  "u": 1796205969373,
+  "isbn": "9783440119266",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Das Klima-Kochbuch – klimafreundlich einkaufen, kochen und genießen",
+  "authors": "Julia Balz, Konstantin Bittig, Meike Bergmann",
+  "kw": [
+   "Klimaschutz",
+   "Biologisches Lebensmittel",
+   "Jahreszeit",
+   "Kochbuch"
+  ],
+  "touched": {},
+  "publisher": "Kosmos",
+  "year": "2009",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3440119262.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
