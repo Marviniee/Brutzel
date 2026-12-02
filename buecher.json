@@ -2515,5 +2515,24 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783929176506-1796208011068.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796208013462pv67",
+  "c": 1796208013462,
+  "u": 1796208016613,
+  "isbn": "9783796610349",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Nacht-Wandler – Abendgesänge",
+  "authors": "Alexander Bayer",
+  "kw": [],
+  "touched": {},
+  "publisher": "Schwabenverlag",
+  "year": "2001",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/379661034X.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
