@@ -1265,7 +1265,7 @@
  {
   "id": "1796205699303vcqj",
   "c": 1796205699303,
-  "u": 1796205736558,
+  "u": 1796205759272,
   "isbn": "9783776100273",
   "qty": 1,
   "ort": "",
@@ -1281,6 +1281,7 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783776100273-1796205734489.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "deleted": true
  }
 ]
