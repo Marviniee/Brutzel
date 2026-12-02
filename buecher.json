@@ -4465,5 +4465,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3922813429.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962145519747e36",
+  "c": 1796214551974,
+  "u": 1796214554595,
+  "isbn": "9783769823349",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "(nicht gefunden – bitte Titel eintragen)",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "publisher": "",
+  "year": "",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3769823346.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
