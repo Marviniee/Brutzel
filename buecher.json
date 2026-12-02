@@ -4441,5 +4441,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3776103302.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "179621454507236o5",
+  "c": 1796214545072,
+  "u": 1796214547209,
+  "isbn": "9783922813422",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Wandlungsgeschichten",
+  "authors": "",
+  "kw": [
+   "Gemeindearbeit",
+   "Evangelische Kirche",
+   "Erwachsener",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Ejw",
+  "year": "1996",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3922813429.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
