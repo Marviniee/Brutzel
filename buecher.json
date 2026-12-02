@@ -3683,5 +3683,28 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783765536472-1796209821796.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962136306031o79",
+  "c": 1796213630603,
+  "u": 1796213632985,
+  "isbn": "9783761560310",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Hörst du mich? – 82 Methoden zum kreativen Gebet ; ein Ideenbuch für Mitarbeitende in der Jugendarbeit zur Initiative \"Hörst du mich?\" - Gott zum Mitreden",
+  "authors": "Katja Flohrer, Ingo Müller, Daniel Rempe, Søren Zeine",
+  "kw": [
+   "Gebet",
+   "Jugendarbeit",
+   "Kirche"
+  ],
+  "touched": {},
+  "publisher": "Neukirchener Aussaat",
+  "year": "2014",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3761560311.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
