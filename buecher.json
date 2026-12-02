@@ -2085,5 +2085,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3949617019.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206666499fq2m",
+  "c": 1796206666499,
+  "u": 1796206669470,
+  "isbn": "9783451611117",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Starke Kinder brauchen starke Eltern – der Elternkurs des Deutschen Kinderschutzbundes",
+  "authors": "Paula Honkanen-Schoberth",
+  "kw": [
+   "Familienerziehung",
+   "Erziehungsstil",
+   "Ratgeber"
+  ],
+  "touched": {},
+  "publisher": "Kreuz",
+  "year": "2012",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3451611112.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
