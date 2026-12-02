@@ -2414,5 +2414,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3429055253.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796207780091zdb1",
+  "c": 1796207780091,
+  "u": 1796207783563,
+  "isbn": "9782850401855",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Chants de Taizé – parties instrumentales",
+  "authors": "The Community The Community of Taizé",
+  "kw": [],
+  "touched": {},
+  "publisher": "Taizé",
+  "year": "2001",
+  "pages": 208,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/2850401854.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
