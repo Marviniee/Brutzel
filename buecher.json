@@ -3250,5 +3250,31 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451294982.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796209141796q7er",
+  "c": 1796209141796,
+  "u": 1796209170972,
+  "isbn": "9783725206100",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Mit Mirjam tanzen – Bausteine für die Bibelarbeit, Gottesdienstvorbereitung mit Gruppen",
+  "authors": "Wilhelmine Deschberger, Rudi Krammer",
+  "kw": [
+   "Biblische Person",
+   "Frau",
+   "Bibelarbeit",
+   "Beispielsammlung"
+  ],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Rex-Verl.",
+  "year": "1995",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783725206100-1796209168908.jpg",
+  "coverOther": false
  }
 ]
