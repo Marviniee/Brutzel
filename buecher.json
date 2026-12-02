@@ -4847,5 +4847,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451266555.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214982232k6cm",
+  "c": 1796214982232,
+  "u": 1796214987047,
+  "isbn": "9783766601384",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Bausteine für Gottesdienste mit jungen Leuten",
+  "authors": "Theresia-Benedicta Uhl",
+  "kw": [
+   "Jugendgottesdienst",
+   "Katholische Kirche",
+   "Beispielsammlung",
+   "Kindergottesdienst"
+  ],
+  "touched": {},
+  "publisher": "Butzon und Bercker",
+  "year": "1998",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3766601385.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
