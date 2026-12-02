@@ -2635,5 +2635,29 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783629010803-1796208412337.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962084152477ibe",
+  "c": 1796208415247,
+  "u": 1796208450444,
+  "isbn": "9783927349315",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Zeltdach und Horizont – Impulse zur geistlichen Leitung in Jugendgruppen",
+  "authors": "",
+  "kw": [
+   "Jugendarbeit",
+   "Deutsche Pfadfinder*innenschaft Sankt Georg"
+  ],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Georgs-Verl.",
+  "year": "1994",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783927349315-1796208448102.jpg",
+  "coverOther": false
  }
 ]
