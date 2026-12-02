@@ -2764,5 +2764,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451260964.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796208574563ikus",
+  "c": 1796208574564,
+  "u": 1796208577697,
+  "isbn": "9783766603166",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Gebets-Werkstatt – selbst formulieren, passend auswählen",
+  "authors": "Dietmar Thönnes",
+  "kw": [
+   "Gebet",
+   "Gottesdienst",
+   "Katholische Kirche",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Butzon und Bercker",
+  "year": "2000",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3766603167.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
