@@ -1751,5 +1751,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/346032578X.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "179620629219209vb",
+  "c": 1796206292192,
+  "u": 1796206294779,
+  "isbn": "9783460325777",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Funkenflug – Spirituelles auf Freizeiten",
+  "authors": "Alexander Bair",
+  "kw": [
+   "Ferienlager",
+   "Jugendarbeit",
+   "Katholische Kirche",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Verl. Kath. Bibelwerk",
+  "year": "2004",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3460325771.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
