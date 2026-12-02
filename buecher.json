@@ -1088,5 +1088,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3931902110.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205473424muz7",
+  "c": 1796205473424,
+  "u": 1796205475044,
+  "isbn": "9783925169434",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Oxmox ox Mollox – Kinder spielen Indianer",
+  "authors": "Jörg Sommer, Susanne Szesny",
+  "kw": [],
+  "touched": {},
+  "publisher": "Ökotopia Verlag",
+  "year": "1997",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3925169431.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
