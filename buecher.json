@@ -907,5 +907,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3780049600.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962053973194ibt",
+  "c": 1796205397319,
+  "u": 1796205399375,
+  "isbn": "9783779921257",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Vom Warming-up zum Cool-down – neue Methoden für die Arbeit mit Jugendgruppen",
+  "authors": "Christine Bay, Robert Sauer",
+  "kw": [
+   "Jugendgruppe",
+   "Gruppenspiel",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Juventa-Verl.",
+  "year": "2007",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3779921251.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
