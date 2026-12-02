@@ -3316,5 +3316,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460325852.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796209211086mn05",
+  "c": 1796209211086,
+  "u": 1796209213574,
+  "isbn": "9783460325746",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Das hat Sinn – Methodenwerkstatt Bibelarbeit",
+  "authors": "Ingrid Penner",
+  "kw": [
+   "Bibelarbeit",
+   "Jugendarbeit",
+   "Katholische Kirche",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Verl. Kath. Bibelwerk",
+  "year": "2005",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3460325747.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
