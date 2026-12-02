@@ -1775,5 +1775,30 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460325771.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206309737xbnv",
+  "c": 1796206309737,
+  "u": 1796206312687,
+  "isbn": "9783780058096",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Kreativität für alle – fantasieanregende Ideen für die pädagogische Arbeit",
+  "authors": "Ulrich Baer",
+  "kw": [
+   "Kreativität",
+   "Jugendgruppe",
+   "Gruppenspiel",
+   "Beispielsammlung",
+   "Kindergruppe"
+  ],
+  "touched": {},
+  "publisher": "Kallmeyer",
+  "year": "2001",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/378005809X.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
