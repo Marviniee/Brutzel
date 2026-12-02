@@ -3805,5 +3805,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3522303660.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796213678790s60n",
+  "c": 1796213678790,
+  "u": 1796213681043,
+  "isbn": "9783702231712",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Echtzeit – neue Gebete für junge Menschen",
+  "authors": "Stephan Sigg",
+  "kw": [],
+  "touched": {},
+  "publisher": "Tyrolia",
+  "year": "2012",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3702231714.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
