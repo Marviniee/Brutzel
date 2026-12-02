@@ -2191,5 +2191,24 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/4260193530074-1796206909958.jpg"
+ },
+ {
+  "id": "1796207040803tzdf",
+  "c": 1796207040803,
+  "u": 1796207044419,
+  "isbn": "9783922283300",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Die sonderbare Nacht – ein Weihnachtssingspiel für Kinder ; für Kinderchor (1 - 3 Stimmen), Solisten, Sprecher und Tasteninstrument",
+  "authors": "Hella Heizmann, Dirk Schmalenbach, Klaus Heizmann, Gertrud Schmalenbach",
+  "kw": [],
+  "touched": {},
+  "publisher": "Schulte & Gerth [Auslfg.]",
+  "year": "1991",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3922283306.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
