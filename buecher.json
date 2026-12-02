@@ -3889,5 +3889,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451265524.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796213780823k3ez",
+  "c": 1796213780823,
+  "u": 1796213815836,
+  "isbn": "9783419509166",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Ich, Franziskus, euer Bruder – sein Leben",
+  "authors": "Wolfgang Poeplau",
+  "kw": [
+   "Franz",
+   "Franz (von Assisi)"
+  ],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Christophorus-Verl.",
+  "year": "1988",
+  "pages": 48,
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783419509166-1796213813601.jpg",
+  "coverOther": false
  }
 ]
