@@ -1386,5 +1386,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3440119262.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205973002q4ng",
+  "c": 1796205973002,
+  "u": 1796205975224,
+  "isbn": "9783799515313",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Natürlich und nachhaltig – einfache Projekte für mehr Nachhaltigkeit in Haus und Garten",
+  "authors": "Silke Rothenburger-Zerrer",
+  "kw": [],
+  "touched": {},
+  "publisher": "Jan Thorbecke Verlag",
+  "year": "2021",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3799515313.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
