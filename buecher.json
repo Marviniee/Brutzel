@@ -4629,5 +4629,31 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/376552946X.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214707996wams",
+  "c": 1796214707996,
+  "u": 1796214710249,
+  "isbn": "9783796614491",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Vielleicht schau ich mal rein ... – Jugendkirche als religiöser Erfahrungsraum",
+  "authors": "Judith Gaab",
+  "kw": [
+   "Katholische Kirche",
+   "Jugendkirche",
+   "Jugendseelsorge",
+   "Kongress",
+   "Ravensburg <2008>",
+   "Jugendarbeit"
+  ],
+  "touched": {},
+  "publisher": "Schwabenverl.",
+  "year": "2009",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3796614493.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
