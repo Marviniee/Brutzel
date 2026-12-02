@@ -1932,5 +1932,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866861974.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206483636fy87",
+  "c": 1796206483636,
+  "u": 1796206487844,
+  "isbn": "9783702228248",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Warum der Schuh beim Gehen weiter wird – der spirituelle Jakobsweg-Coach",
+  "authors": "Raimund Joos",
+  "kw": [
+   "Jakobsweg",
+   "Wallfahrt",
+   "Spirituelle Erfahrung",
+   "Ratgeber"
+  ],
+  "touched": {},
+  "publisher": "Tyrolia-Verl.",
+  "year": "2007",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3702228241.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
