@@ -2614,5 +2614,26 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451713519.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796208385602vv2x",
+  "c": 1796208385602,
+  "u": 1796208414334,
+  "isbn": "9783629010803",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Fit für Gott – Gebete und Texte junger Christen",
+  "authors": "Marcus C. Leitschuh",
+  "kw": [],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Pattloch",
+  "year": "1998",
+  "pages": 144,
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783629010803-1796208412337.jpg",
+  "coverOther": false
  }
 ]
