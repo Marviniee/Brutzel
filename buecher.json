@@ -1508,5 +1508,26 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3845834471.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206109237j3u5",
+  "c": 1796206109237,
+  "u": 1796206113038,
+  "isbn": "9783742315281",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Unnützes Weihnachtswissen – vom Erfinder des Christkinds zum beliebtesten Weihnachtslied",
+  "authors": "Doris Preißler",
+  "kw": [
+   "Weihnachten"
+  ],
+  "touched": {},
+  "publisher": "riva",
+  "year": "2020",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3742315285.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
