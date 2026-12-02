@@ -2433,5 +2433,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/2850401854.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796207804028sc4d",
+  "c": 1796207804028,
+  "u": 1796207808497,
+  "isbn": "9783451276835",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Die Gesänge aus Taizé - Singstimmen",
+  "authors": "Jacques Berthier",
+  "kw": [],
+  "touched": {},
+  "publisher": "Herder-Verlag",
+  "year": "2001",
+  "pages": 64,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3451276836.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
