@@ -531,5 +531,33 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3776102780.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "179620495478371ce",
+  "c": 1796204954783,
+  "u": 1796204960301,
+  "isbn": "9783423050067",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Arbeitsgesetze mit den wichtigsten Bestimmungen zum Arbeitsverhältnis, Kündigungsrecht, Arbeitsschutzrecht, Berufsbildungsrecht, Tarifrecht, Betriebsverfassungsrecht, Mitbestimmungsrecht und Verfahrensrecht",
+  "authors": "Reinhard Richardi",
+  "kw": [
+   "Deutschland",
+   "Arbeitsrecht",
+   "Labor laws and legislation",
+   "Industrial management",
+   "Law and legislation",
+   "Employee participation",
+   "Labor contract",
+   "Employee rights"
+  ],
+  "touched": {},
+  "publisher": "dtv",
+  "year": "2019",
+  "pages": 805,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3423050063.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
