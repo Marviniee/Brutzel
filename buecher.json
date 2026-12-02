@@ -1040,5 +1040,34 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3931902358.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962054592544nm7",
+  "c": 1796205459254,
+  "u": 1796205461426,
+  "isbn": "9783925169786",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Das grosse Spectaculum – Kinder spielen Mittelalter",
+  "authors": "Kristina Hoffmann-Pieper, Susanne Szesny",
+  "kw": [
+   "Mittelalterbild",
+   "Kinderspiel",
+   "Beispielsammlung",
+   "Amusements",
+   "History",
+   "Juvenile literature",
+   "Games",
+   "Middle Ages",
+   "Medieval Civilization"
+  ],
+  "touched": {},
+  "publisher": "Ökotopia-Verl.",
+  "year": "1996",
+  "pages": 125,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3925169784.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
