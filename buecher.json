@@ -2108,5 +2108,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451611112.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962066732162u4p",
+  "c": 1796206673216,
+  "u": 1796206676020,
+  "isbn": "9783451055652",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Familienteam - das Miteinander stärken – das Geheimnis glücklichen Zusammenlebens",
+  "authors": "Johanna Graf",
+  "kw": [
+   "Familienkonflikt",
+   "Prävention",
+   "Familienerziehung",
+   "Ratgeber"
+  ],
+  "touched": {},
+  "publisher": "Herder",
+  "year": "2005",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3451055651.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
