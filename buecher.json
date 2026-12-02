@@ -4732,5 +4732,31 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3725207046.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962147382859nvs",
+  "c": 1796214738285,
+  "u": 1796214742456,
+  "isbn": "9783786716846",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Gottes Spur in der Schöpfung – 200 Ideen für Feriengottesdienste und Freizeiten",
+  "authors": "Willi Hoffsümmer",
+  "kw": [
+   "Urlaub",
+   "Familiengottesdienst",
+   "Katholische Kirche",
+   "Beispielsammlung",
+   "Ferienlager",
+   "Gottesdienst"
+  ],
+  "touched": {},
+  "publisher": "Matthias-Grünewald-Verl.",
+  "year": "1993",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3786716846.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
