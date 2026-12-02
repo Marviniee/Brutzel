@@ -4182,5 +4182,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786728216.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214150883a4wg",
+  "c": 1796214150883,
+  "u": 1796214154220,
+  "isbn": "9783786730187",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Kurzgeschichten",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "publisher": "Matthias-Grünewald-Verl.",
+  "year": "2014",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3786730180.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
