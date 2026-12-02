@@ -2981,5 +2981,26 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3894454849.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "179620882146734vx",
+  "c": 1796208821467,
+  "u": 1796208865305,
+  "isbn": "9783894032531",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Wege des Staunens",
+  "authors": "",
+  "kw": [],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "iskopress",
+  "year": "1992",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783894032531-1796208863307.jpg",
+  "coverOther": false
  }
 ]
