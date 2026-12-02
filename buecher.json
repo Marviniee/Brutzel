@@ -589,5 +589,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/342305008X.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205034455f4s1",
+  "c": 1796205034455,
+  "u": 1796205043434,
+  "isbn": "9783429029760",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Hinaus ins Weite – Gehversuche einer milieusensiblen Kirche",
+  "authors": "Michael N. Ebertz",
+  "kw": [
+   "Milieu",
+   "Seelsorge",
+   "Katholische Kirche",
+   "Aufsatzsammlung"
+  ],
+  "touched": {},
+  "publisher": "Echter",
+  "year": "2008",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3429029767.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
