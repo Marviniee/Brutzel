@@ -637,5 +637,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3779902656.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205080238a3fi",
+  "c": 1796205080238,
+  "u": 1796205083613,
+  "isbn": "9783771811426",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Fundraising: 46 Experten erläutern Kampagnen, Events, Sponsoring u.v.m. – mit exakten Anleitungen + Medienworkshops ; [Beiträge der Fundraising-Akademie, Greenpeace, der Kirchen, Kultureinrichtungen, Stiftungen und anderer]",
+  "authors": "Jens Watenphul",
+  "kw": [
+   "Deutschland",
+   "Gemeinnützige Organisation",
+   "Spendensammlung",
+   "Aufsatzsammlung"
+  ],
+  "touched": {},
+  "publisher": "Fink-Medien AG",
+  "year": "2005",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3771811422.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
