@@ -1824,5 +1824,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3766605283.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206341735yuc5",
+  "c": 1796206341735,
+  "u": 1796206343528,
+  "isbn": "9783893925315",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Zeltlager und Jugendfreizeiten",
+  "authors": "Wolfgang Ries",
+  "kw": [],
+  "touched": {},
+  "publisher": "Stein",
+  "year": "2004",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3893925317.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
