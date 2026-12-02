@@ -2308,5 +2308,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3925499989.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962072726835kdj",
+  "c": 1796207272683,
+  "u": 1796207275473,
+  "isbn": "9783869281506",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Iss was?! Tiere, Fleisch & ich",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "publisher": "Heinrich-Böll-Stiftung e.V.",
+  "year": "2019",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3869281502.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
