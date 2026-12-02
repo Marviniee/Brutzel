@@ -4106,5 +4106,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786717753.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214123745735d",
+  "c": 1796214123745,
+  "u": 1796214125798,
+  "isbn": "9783786722625",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Kurzgeschichten",
+  "authors": "Willi Hoffsümmer",
+  "kw": [],
+  "touched": {},
+  "publisher": "Matthias-Grünewald-Verl.",
+  "year": "2007",
+  "pages": 170,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3786722625.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
