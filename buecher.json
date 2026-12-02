@@ -3385,5 +3385,32 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451285347.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962092320919pe1",
+  "c": 1796209232092,
+  "u": 1796209257493,
+  "isbn": "9783766834133",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Biblische Bilder und Symbole erfahren – ein Material- und Arbeitsbuch",
+  "authors": "Sigrid Berg",
+  "kw": [
+   "Bibel",
+   "Bildersprache",
+   "Gemeindearbeit",
+   "Beispielsammlung",
+   "Symbolik"
+  ],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Kösel",
+  "year": "1996",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783766834133-1796209255183.jpg",
+  "coverOther": false
  }
 ]
