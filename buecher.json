@@ -4201,5 +4201,32 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786730180.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962141997241qwi",
+  "c": 1796214199724,
+  "u": 1796214202094,
+  "isbn": "9783796607592",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "... und plötzlich riecht's nach Himmel – religiöse Erlebnisräume auf Freizeiten und in Gruppen",
+  "authors": "Jutta Schnitzler-Forster",
+  "kw": [
+   "Glaubensvermittlung",
+   "Religiöse Erfahrung",
+   "Freizeitarbeit",
+   "Jugendarbeit",
+   "Kirche",
+   "Aufsatzsammlung",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Schwabenverl.",
+  "year": "1995",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3796607594.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
