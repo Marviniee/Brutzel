@@ -3090,5 +3090,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451296357.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "179620898615999jt",
+  "c": 1796208986159,
+  "u": 1796208996045,
+  "isbn": "9783843613378",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Wernauer Adventskalender 2021 – Spot on!",
+  "authors": "Patricia Böhmerle, Lena Oberlader",
+  "kw": [],
+  "touched": {},
+  "publisher": "Patmos Verlag",
+  "year": "2021",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3843613370.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
