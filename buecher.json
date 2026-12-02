@@ -4758,5 +4758,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786716846.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962147444023isi",
+  "c": 1796214744402,
+  "u": 1796214748322,
+  "isbn": "9783460325753",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Geistreich – lebendige Jugendliturgien",
+  "authors": "Gabriele Denner",
+  "kw": [
+   "Jugendgottesdienst",
+   "Katholische Kirche",
+   "Kirchenjahr",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Verl. Kath. Bibelwerk",
+  "year": "2004",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3460325755.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
