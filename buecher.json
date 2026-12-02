@@ -1261,5 +1261,26 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3766602012.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205699303vcqj",
+  "c": 1796205699303,
+  "u": 1796205736558,
+  "isbn": "9783776100273",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Suchen und finden",
+  "authors": "Andreas Büsch",
+  "kw": [],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Verl. Haus Altenberg",
+  "year": "1998",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783776100273-1796205734489.jpg",
+  "coverOther": false
  }
 ]
