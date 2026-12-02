@@ -1405,5 +1405,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3799515313.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205987451knfv",
+  "c": 1796205987451,
+  "u": 1796205989584,
+  "isbn": "9783866871489",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Recht - gut informiert sein – Rechtsfragen in der christlichen Kinder- und Jugendarbeit",
+  "authors": "Wolfgang Wilka",
+  "kw": [
+   "Deutschland",
+   "Jugendarbeit",
+   "Jugendrecht"
+  ],
+  "touched": {},
+  "publisher": "buch + musik",
+  "year": "2018",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3866871481.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
