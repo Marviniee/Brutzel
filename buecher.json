@@ -2391,5 +2391,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3796616135.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962077702643g06",
+  "c": 1796207770264,
+  "u": 1796207773626,
+  "isbn": "9783429055257",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Komm, lass uns leben – mit 24 Songs durch den Advent",
+  "authors": "Manfred Müller",
+  "kw": [
+   "Popsong",
+   "Advent",
+   "Meditation"
+  ],
+  "touched": {},
+  "publisher": "Echter",
+  "year": "2020",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3429055253.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
