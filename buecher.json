@@ -4678,5 +4678,35 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/376981052X.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214723282ksn9",
+  "c": 1796214723282,
+  "u": 1796214729080,
+  "isbn": "9783769810615",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Jugend und Kirche – auf der Suche nach einer neuen Begegnung",
+  "authors": "Walter Krieger",
+  "kw": [
+   "Jugendkultur",
+   "Katholische Kirche",
+   "Kongress",
+   "Wien-Lainz <1997>",
+   "Jugendseelsorge",
+   "Jugendarbeit",
+   "Youth",
+   "Religious life",
+   "Congresses",
+   "Church work with youth"
+  ],
+  "touched": {},
+  "publisher": "Don Bosco",
+  "year": "1998",
+  "pages": 147,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3769810619.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
