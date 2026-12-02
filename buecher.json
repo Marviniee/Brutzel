@@ -3363,5 +3363,27 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466204321.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "179620922369015wh",
+  "c": 1796209223690,
+  "u": 1796209226062,
+  "isbn": "9783451285349",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Die Bibel verstehen in 25 Schritten – ein Durchblick-Buch für Neugierige",
+  "authors": "Andrea Schwarz",
+  "kw": [
+   "Bibel",
+   "Einführung"
+  ],
+  "touched": {},
+  "publisher": "Herder",
+  "year": "2004",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3451285347.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
