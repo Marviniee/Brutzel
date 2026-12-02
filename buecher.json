@@ -4484,5 +4484,31 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769823346.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214558108fx73",
+  "c": 1796214558108,
+  "u": 1796214560710,
+  "isbn": "9783870925420",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Das Geocachingbuch zur Bibel – 20 biblische Caches für Schatzsucher",
+  "authors": "Martina Leppert",
+  "kw": [
+   "Geocaching",
+   "Bibelarbeit",
+   "Kirchliche Kinderarbeit",
+   "Jugendarbeit",
+   "Evangelische Kirche",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Born-Verl.",
+  "year": "2015",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3870925426.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
