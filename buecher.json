@@ -559,5 +559,35 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3423050063.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796204964922bjeq",
+  "c": 1796204964922,
+  "u": 1796205030607,
+  "isbn": "9783423050081",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Jugendrecht",
+  "authors": "Werner Dürbeck",
+  "kw": [
+   "Deutschland",
+   "Jugendrecht",
+   "Law and legislation",
+   "Child labor",
+   "Youth",
+   "Services for",
+   "Children",
+   "Legal status, laws",
+   "Administration of Juvenile justice",
+   "Public welfare"
+  ],
+  "touched": {},
+  "publisher": "dtv",
+  "year": "2019",
+  "pages": 485,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/342305008X.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
