@@ -888,5 +888,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3780058227.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205388651mz9f",
+  "c": 1796205388651,
+  "u": 1796205393504,
+  "isbn": "9783780049605",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Kooperative Abenteuerspiele",
+  "authors": "Rüdiger Gilsdorf",
+  "kw": [],
+  "touched": {},
+  "publisher": "Klett Kallmeyer",
+  "year": "2013",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3780049600.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
