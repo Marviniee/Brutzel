@@ -4011,5 +4011,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3629021948.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214085571v7jy",
+  "c": 1796214085571,
+  "u": 1796214091760,
+  "isbn": "9783786708896",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Kurzgeschichten",
+  "authors": "Willi Hoffsümmer",
+  "kw": [],
+  "touched": {},
+  "publisher": "Matthias-Grünewald-Verl.",
+  "year": "2014",
+  "pages": 149,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3786708894.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
