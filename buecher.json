@@ -4348,5 +4348,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466371015.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214461566ek6u",
+  "c": 1796214461566,
+  "u": 1796214463954,
+  "isbn": "9783922813231",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Lebensträume",
+  "authors": "",
+  "kw": [
+   "Gemeindearbeit",
+   "Evangelische Kirche",
+   "Erwachsener",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Ejw",
+  "year": "1996",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3922813232.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
