@@ -1307,5 +1307,34 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3796617492.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205813543j5k1",
+  "c": 1796205813543,
+  "u": 1796205821397,
+  "isbn": "9783442311439",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Wer bin ich - und wenn ja wie viele? – eine philosophische Reise",
+  "authors": "Richard David Precht",
+  "kw": [
+   "Philosophie",
+   "Einführung",
+   "Philosophy",
+   "Ethics",
+   "Metaphysics",
+   "Theory of Knowledge",
+   "Métaphysique",
+   "Théorie de la connaissance",
+   "Morale"
+  ],
+  "touched": {},
+  "publisher": "Goldmann",
+  "year": "2007",
+  "pages": 397,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3442311438.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
