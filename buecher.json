@@ -1888,5 +1888,26 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/372520585X.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "179620640451690ka",
+  "c": 1796206404516,
+  "u": 1796206408344,
+  "isbn": "9783769812107",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Ferienfreizeiten mit Kindern planen, organisieren und gestalten",
+  "authors": "Hans Helmut Niederhausen",
+  "kw": [
+   "Ferienlager"
+  ],
+  "touched": {},
+  "publisher": "Don Bosco",
+  "year": "2000",
+  "pages": 152,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3769812107.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
