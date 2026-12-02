@@ -753,5 +753,30 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866870442.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205303004g6cg",
+  "c": 1796205303004,
+  "u": 1796205306555,
+  "isbn": "9783451284823",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Global Games – 70 Spiele und Übungen für interkulturelle Begegnungen",
+  "authors": "Joachim Sauer",
+  "kw": [
+   "Interkulturelles Lernen",
+   "Gruppenspiel",
+   "Jugendarbeit",
+   "Kirche",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Herder",
+  "year": "2004",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3451284820.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
