@@ -1595,5 +1595,26 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866870825.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "179620617819391f7",
+  "c": 1796206178193,
+  "u": 1796206207074,
+  "isbn": "9783929176124",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Schneewittchen in der Spätvorstellung – Märchen und andere Geschichten",
+  "authors": "",
+  "kw": [],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "KJG",
+  "year": "1993",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783929176124-1796206204957.jpg",
+  "coverOther": false
  }
 ]
