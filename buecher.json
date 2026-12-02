@@ -3913,5 +3913,35 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783419509166-1796213813601.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796213816009p93z",
+  "c": 1796213816009,
+  "u": 1796213820493,
+  "isbn": "9783406373145",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Mönchtum, Orden, Klöster von den Anfängen bis zur Gegenwart – ein Lexikon",
+  "authors": "Georg Schwaiger",
+  "kw": [
+   "Orden",
+   "Wörterbuch",
+   "Geschichte",
+   "Kloster",
+   "Monasticism and religious orders",
+   "German",
+   "Dictionaries",
+   "Catholic Church",
+   "Clergy",
+   "Office"
+  ],
+  "touched": {},
+  "publisher": "Beck",
+  "year": "1994",
+  "pages": 482,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3406373143.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
