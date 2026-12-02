@@ -1529,5 +1529,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3742315285.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206129595c5e5",
+  "c": 1796206129595,
+  "u": 1796206132148,
+  "isbn": "9783407365682",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "100 Tipps & Tricks für Pinnwand und Flipchart",
+  "authors": "Bernd Weidenmann",
+  "kw": [
+   "Pinnwand",
+   "Flip-chart",
+   "Unterrichtsmethode"
+  ],
+  "touched": {},
+  "publisher": "Beltz",
+  "year": "2015",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3407365683.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
