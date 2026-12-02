@@ -4417,5 +4417,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3579030167.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962145366543cqz",
+  "c": 1796214536654,
+  "u": 1796214538627,
+  "isbn": "9783776103304",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Der geheimnisvolle Raum – 7 Live Escape Games zur Bibel - ein Raum, ein Team, eine Aufgabe, eine Stunde",
+  "authors": "Ingo Müller, Timo Nöh, Simon Sander, Michael Stöhr",
+  "kw": [
+   "Bibelarbeit",
+   "Spiel",
+   "Jugendarbeit",
+   "Evangelische Kirche"
+  ],
+  "touched": {},
+  "publisher": "buch + musik",
+  "year": "2023",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3776103302.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
