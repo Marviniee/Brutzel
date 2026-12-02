@@ -4913,5 +4913,26 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783929176308-1796215031913.jpg",
   "coverOther": false
+ },
+ {
+  "id": "179621520553224n4",
+  "c": 1796215205532,
+  "u": 1796215251643,
+  "isbn": "9783929176100",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Songbuch der Katholischen Jungen Gemeinde",
+  "authors": "",
+  "kw": [],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "",
+  "year": "1992",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783929176100-1796215249660.jpg",
+  "coverOther": false
  }
 ]
