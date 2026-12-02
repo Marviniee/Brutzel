@@ -2740,5 +2740,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466364264.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796208531513iuak",
+  "c": 1796208531513,
+  "u": 1796208535073,
+  "isbn": "9783451260964",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "77 meditative Impulse – für Schule, Gottesdienst und Gemeinde",
+  "authors": "Josef Griesbeck",
+  "kw": [
+   "Symbol",
+   "Meditation",
+   "Gemeindearbeit",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Herder",
+  "year": "1996",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3451260964.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
