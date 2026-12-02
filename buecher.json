@@ -4228,5 +4228,31 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3796607594.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214232099mpy8",
+  "c": 1796214232099,
+  "u": 1796214269860,
+  "isbn": "9783776103168",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Film + Verkündigung – Filme als Brücke zwischen Glaube und Themen junger Menschen : Entwürfe für die Jugendarbeit",
+  "authors": "Martin Burger",
+  "kw": [
+   "Film",
+   "Jugendarbeit",
+   "Evangelische Kirche",
+   "Gottesdienst"
+  ],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Buch + Musik",
+  "year": "2017",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783776103168-1796214267901.jpg",
+  "coverOther": false
  }
 ]
