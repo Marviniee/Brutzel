@@ -4030,5 +4030,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786708894.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "179621409425641ts",
+  "c": 1796214094256,
+  "u": 1796214098544,
+  "isbn": "9783786710639",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Kurzgeschichten",
+  "authors": "Willi. Hoffsümmer",
+  "kw": [],
+  "touched": {},
+  "publisher": "Matthias-Grünewald-Verl.",
+  "year": "2006",
+  "pages": 160,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3786710635.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
