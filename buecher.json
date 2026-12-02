@@ -3786,5 +3786,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3746243653.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962136683055gic",
+  "c": 1796213668305,
+  "u": 1796213670874,
+  "isbn": "9783522303668",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Tiefgang, Gebete und Impulse für Jugendliche",
+  "authors": "Albert Frey, Ann-Marie Falk",
+  "kw": [],
+  "touched": {},
+  "publisher": "Gabriel",
+  "year": "2014",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3522303660.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
