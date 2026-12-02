@@ -90,6 +90,7 @@ details.gh summary{cursor:pointer;font-weight:600;min-height:28px}
 .sheetBtns{display:flex;gap:10px;margin-top:14px;position:sticky;bottom:0;background:var(--bg);padding-top:8px}
 .sheetBtns button{flex:1}
 .coverBtn{margin-top:8px;width:140px;font-size:14px;min-height:40px;padding:6px 8px}
+.coverNote{width:140px;font-size:12px;color:var(--mute);margin-top:4px;text-align:center}
 body.lock{overflow:hidden}
 .cropBox{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;width:fit-content;max-width:100%;margin:0 auto;border-radius:8px;overflow:hidden}
 .cropBox img{display:block;max-width:100%;max-height:62vh;-webkit-user-drag:none}
@@ -127,7 +128,7 @@ header.band{padding-top:max(20px,env(safe-area-inset-top))}
     <h1>Buch-Scanner</h1>
     <p>Barcode vor die Kamera halten – Cover, Titel, Beschreibung und Stichwörter kommen automatisch.</p>
   </div>
-  <div class="note"><span id="count">0</span> Titel · <span id="sum">0</span> Exemplare<br><span class="themeSw" role="group" aria-label="Darstellung"><button data-th="auto">Auto</button><button data-th="light">Hell</button><button data-th="dark">Dunkel</button></span><br><span id="sync" class="sync off">Nur auf diesem Gerät</span></div>
+  <div class="note"><span id="count">0</span> Titel · <span id="sum">0</span> Exemplare · Cover <span id="covq">–</span><br><span class="themeSw" role="group" aria-label="Darstellung"><button data-th="auto">Auto</button><button data-th="light">Hell</button><button data-th="dark">Dunkel</button></span><br><span id="sync" class="sync off">Nur auf diesem Gerät</span></div>
 </header>
 
 <section class="band top">
@@ -165,8 +166,9 @@ header.band{padding-top:max(20px,env(safe-area-inset-top))}
 
 <section class="band">
   <div class="bar">
-    <h2>Erfasste Bücher</h2>
+    <h2>Erfasste Bücher &amp; Material</h2>
     <div class="btns">
+      <button id="noCovBtn">Nur ohne Cover</button>
       <button id="copyBtn">Für Excel kopieren</button>
       <button id="csvBtn">CSV herunterladen</button>
       <button id="clearBtn">Liste leeren</button>
@@ -186,7 +188,7 @@ header.band{padding-top:max(20px,env(safe-area-inset-top))}
       <div class="controls"><button class="ok">Verbinden &amp; speichern</button><span class="note" id="ghState"></span></div>
     </form>
   </details>
-  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 12 · für iPhone Pro optimiert</p>
+  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 13 · für iPhone Pro optimiert</p>
 </section>
 <div id="sheet" class="sheet" hidden>
   <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Scan prüfen">
@@ -220,6 +222,7 @@ const KEY = 'buchscanner-v1';
 let list = [];
 try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { list = []; }
 const vis = () => list.filter(x => !x.deleted);
+let onlyNoCover = false;
 let selected = vis().length ? vis()[vis().length - 1].id : null;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} schedule(); };
 const touch = e => { e.u = Date.now(); };
@@ -338,8 +341,8 @@ const tidy = s => String(s || '').normalize('NFC').replace(/[\u0000-\u001F\u007F
 const clean = s => tidy(s).replace(/\s*[\/:;,=]\s*$/, '').trim();
 const strip = html => { const d = new DOMParser().parseFromString('<div>' + (html || '') + '</div>', 'text/html'); return d.body.textContent.trim(); };
 
-async function fromGoogle(isbn) {
-  const r = await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:' + isbn);
+async function fromGoogle(isbn, free) {
+  const r = await fetch('https://www.googleapis.com/books/v1/volumes?q=' + (free ? '' : 'isbn:') + isbn);
   if (!r.ok) throw new Error(r.status);
   const j = await r.json();
   const v = j.items && j.items[0] && j.items[0].volumeInfo;
@@ -393,16 +396,45 @@ async function fromDNB(isbn) {
 }
 
 const SOURCES = [['d', 'DNB', fromDNB], ['g', 'Google Books', fromGoogle], ['o', 'Open Library', fromOpenLibrary]];
+/* ---------- Gegenstände ohne ISBN (EAN): CDs/DVDs, Spiele, Material, Lebensmittel ---------- */
+async function fromMusicBrainz(ean) {
+  const r = await fetch('https://musicbrainz.org/ws/2/release/?fmt=json&limit=5&query=barcode:' + ean);
+  if (!r.ok) throw new Error(r.status);
+  const rel = (await r.json()).releases || [];
+  const v = rel.find(x => x.barcode && (x.barcode === ean || '0' + x.barcode === ean || x.barcode === '0' + ean));
+  if (!v) return null;
+  const fmt = [...new Set((v.media || []).map(m => m.format).filter(Boolean))];
+  return { title: v.title, authors: (v['artist-credit'] || []).map(a => a.name).join(', '), publisher: (v['label-info'] || []).map(l => l.label && l.label.name).filter(Boolean).join(', '),
+    year: (v.date || '').slice(0, 4), pages: '', desc: '', kw: fmt.length ? fmt : ['Musik'], cover: 'https://coverartarchive.org/release/' + v.id + '/front-500', kat: 'Musik / Medien' };
+}
+async function fromOFF(base, ean, kat) {
+  const r = await fetch(base + '/api/v2/product/' + ean + '.json?fields=product_name,product_name_de,generic_name_de,brands,image_front_url,image_url,categories');
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(r.status);
+  const j = await r.json(); if (j.status !== 1 || !j.product) return null;
+  const p = j.product;
+  return { title: p.product_name_de || p.product_name || '', authors: '', publisher: p.brands || '', year: '', pages: '', desc: p.generic_name_de || '',
+    kw: (p.categories || '').split(',').map(x => x.trim().replace(/^[a-z]{2}:/, '')).filter(Boolean).slice(0, 6), cover: p.image_front_url || p.image_url || '', kat };
+}
+const PRODUCT_SOURCES = [
+  ['m', 'MusicBrainz', fromMusicBrainz],
+  ['p', 'Open Products Facts', ean => fromOFF('https://world.openproductsfacts.org', ean, 'Gegenstand')],
+  ['g', 'Google Books', ean => fromGoogle(ean, true)],
+  ['f', 'Open Food Facts', ean => fromOFF('https://world.openfoodfacts.org', ean, 'Lebensmittel')]
+];
+const isBookCode = c => /^97[89]/.test(c || '');
+const srcsFor = e => isBookCode(e.isbn) ? SOURCES : PRODUCT_SOURCES;
 
 function merge(e) {
-  const R = e.raw, first = f => (['d', 'g', 'o'].map(k => R[k] && R[k][f]).find(v => v) || '');
+  const keys = srcsFor(e).map(x => x[0]), R = e.raw, first = f => (keys.map(k => R[k] && R[k][f]).find(v => v) || '');
   const t = e.touched || {};
   if (!t.title) e.title = tidy(first('title') || e.title || '');
-  if (!t.authors) e.authors = tidy(R.g?.authors || R.d?.authors || R.o?.authors || '');
+  if (!t.authors) e.authors = tidy(isBookCode(e.isbn) ? (R.g?.authors || R.d?.authors || R.o?.authors || '') : first('authors'));
+  if (!t.kat && !isBookCode(e.isbn)) e.kat = first('kat') || 'Sonstiges';
   e.publisher = tidy(first('publisher')); e.year = first('year'); e.pages = first('pages');
-  e.desc = tidy(R.g?.desc || R.d?.desc || '');
+  e.desc = tidy(isBookCode(e.isbn) ? (R.g?.desc || R.d?.desc || '') : first('desc'));
   const seen = new Set();
-  e.kw = ['d', 'g', 'o'].flatMap(k => (R[k] && R[k].kw) || []).map(tidy).filter(k => { const l = k.toLowerCase(); if (!k || seen.has(l)) return false; seen.add(l); return true; }).slice(0, 12);
+  e.kw = keys.flatMap(k => (R[k] && R[k].kw) || []).map(tidy).filter(k => { const l = k.toLowerCase(); if (!k || seen.has(l)) return false; seen.add(l); return true; }).slice(0, 12);
 }
 
 function loadImg(src) {
@@ -413,7 +445,27 @@ function isbn10(i13) {
   const b = i13.slice(3, 12); let t = 0; for (let i = 0; i < 9; i++) t += +b[i] * (10 - i);
   const c = (11 - t % 11) % 11; return b + (c === 10 ? 'X' : c);
 }
+// Rückfall: Cover einer anderen Ausgabe desselben Titels (Google Books + Open Library)
+async function otherEditionCover(e) {
+  const t = (e.title || '').split(' – ')[0].trim(), a = (e.authors || '').split(',')[0].trim();
+  if (t.length < 4 || /nicht gefunden/.test(t)) return null;
+  const urls = [];
+  await Promise.all([
+    fetch('https://www.googleapis.com/books/v1/volumes?maxResults=6&q=' + encodeURIComponent('intitle:"' + t + '"' + (a ? ' inauthor:"' + a + '"' : ''))).then(r => r.json()).then(j => {
+      for (const it of j.items || []) { const im = it.volumeInfo && it.volumeInfo.imageLinks; if (im && im.thumbnail) urls.push(im.thumbnail.replace('http:', 'https:').replace('&edge=curl', '').replace(/&zoom=\d/, '') + '&fife=w600'); }
+    }).catch(() => {}),
+    fetch('https://openlibrary.org/search.json?limit=6&fields=cover_i&title=' + encodeURIComponent(t) + (a ? '&author=' + encodeURIComponent(a) : '')).then(r => r.json()).then(j => {
+      for (const d of j.docs || []) if (d.cover_i) urls.push('https://covers.openlibrary.org/b/id/' + d.cover_i + '-L.jpg');
+    }).catch(() => {})
+  ]);
+  for (const u of urls) { const ok = await loadImg(u); if (ok) return ok; }
+  return null;
+}
 async function findCover(e) {
+  if (!isBookCode(e.isbn)) {
+    const res = await Promise.all(PRODUCT_SOURCES.map(([k]) => e.raw[k] && e.raw[k].cover).filter(Boolean).map(loadImg));
+    e.cover = res.find(Boolean) || ''; return;
+  }
   const i = e.isbn, i10 = isbn10(i), g = e.raw.g?.cover;
   const tries = [
     'https://portal.dnb.de/opac/mvb/cover?isbn=' + i,                                   // Verlage DE (MVB/VLB)
@@ -425,33 +477,45 @@ async function findCover(e) {
   // parallel laden, dann die erste (beste) Quelle nehmen, die ein echtes Bild liefert
   const res = await Promise.all(tries.map(loadImg));
   e.cover = res.find(Boolean) || '';
+  e.coverOther = false;
+  if (!e.cover) { const o = await otherEditionCover(e); if (o) { e.cover = o; e.coverOther = true; } }
 }
 
 async function lookup(e) {
   e.raw = e.raw || {}; e.state = {};
-  SOURCES.forEach(([k]) => e.state[k] = 'wait');
+  const SRC = srcsFor(e);
+  SRC.forEach(([k]) => e.state[k] = 'wait');
   render();
-  await Promise.all(SOURCES.map(async ([k, , fn]) => {
+  await Promise.all(SRC.map(async ([k, , fn]) => {
     try { const d = await fn(e.isbn); e.raw[k] = d; e.state[k] = d ? 'ok' : 'none'; }
     catch (err) { e.state[k] = 'err'; }
     merge(e); touch(e); render(); save();
   }));
   if (!e.coverData && !(e.touched && e.touched.cover)) { e.coverBusy = true; render(); await findCover(e); e.coverBusy = false; }
   if (!e.title) e.title = '(nicht gefunden – bitte Titel eintragen)';
+  if (!isBookCode(e.isbn) && !e.cover && !e.coverData) toast('Kein Bild gefunden – einfach ein Foto machen');
   touch(e); render(); save();
 }
 
 /* ---------- Einträge ---------- */
 let pending = null, pendingDup = null;
+// EAN-13 / EAN-8 / UPC-A (12 Stellen -> EAN-13) mit Prüfziffer
+function toEan(raw) {
+  let s = String(raw).replace(/\D/g, ''); if (s.length === 12) s = '0' + s;
+  if (s.length !== 8 && s.length !== 13) return null;
+  const d = s.split('').map(Number), chk = d.pop(); let sum = 0;
+  d.reverse().forEach((v, i) => { sum += v * (i % 2 ? 1 : 3); });
+  return (10 - sum % 10) % 10 === chk ? s : null;
+}
 function addIsbn(raw) {
   if (pending) return;
-  const isbn = toIsbn13(raw);
-  if (!isbn) { beep(false); toast('Keine gültige ISBN: ' + raw); return; }
+  const isbn = toIsbn13(raw) || toEan(raw);
+  if (!isbn) { beep(false); toast('Kein gültiger Code: ' + raw); return; }
   const ort = $('ortIn').value.trim();
   beep(true);
   const ex = vis().find(x => x.isbn === isbn && (x.ort || '') === ort);
   if (ex) { pending = ex; pendingDup = true; renderSheet(); return; }
-  const e = { id: Date.now() + '' + Math.random().toString(36).slice(2, 6), c: Date.now(), u: Date.now(), isbn, qty: 1, ort, kat: /^97[89]/.test(isbn) ? 'Bücher' : 'Sonstiges', title: '', authors: '', kw: [], raw: {}, touched: {} };
+  const e = { id: Date.now() + '' + Math.random().toString(36).slice(2, 6), c: Date.now(), u: Date.now(), isbn, qty: 1, ort, kat: isBookCode(isbn) ? 'Bücher' : 'Sonstiges', title: '', authors: '', kw: [], raw: {}, touched: {} };
   pending = e; pendingDup = false; renderSheet(); lookup(e);
 }
 function closeSheet() { pending = null; $('sheet').hidden = true; document.body.classList.remove('lock'); lastAt = Date.now(); }
@@ -474,14 +538,15 @@ function cardHTML(e, withPhotoBtn) {
   const st = e.state || {};
   const busy = Object.values(st).includes('wait') || e.coverBusy;
   const src = coverSrc(e);
-  return '<div><div class="cover">' + (src ? '<img alt="" src="' + esc(src) + '">' : (busy ? 'Suche Cover …' : (e.isbn ? 'Kein Cover gefunden' : 'Ohne Cover'))) + '</div>' +
-    (withPhotoBtn ? '<button class="coverBtn" data-cover="' + esc(e.id) + '">' + (src ? 'Cover ersetzen' : 'Cover fotografieren') + '</button>' : '') + '</div>' +
+  return '<div><div class="cover">' + (src ? '<img alt="" src="' + esc(src) + '">' : (busy ? 'Suche Cover …' : (e.isbn ? (isBookCode(e.isbn) ? 'Kein Cover gefunden' : 'Kein Bild gefunden') : 'Ohne Cover'))) + '</div>' +
+    (src && e.coverOther ? '<div class="coverNote">Cover einer anderen Ausgabe</div>' : '') +
+    (withPhotoBtn ? '<button class="coverBtn' + (!src && !busy ? ' ok' : '') + '" data-cover="' + esc(e.id) + '">' + (src ? (isBookCode(e.isbn) || !e.isbn ? 'Cover ersetzen' : 'Bild ersetzen') : (isBookCode(e.isbn) || !e.isbn ? 'Cover fotografieren' : 'Foto machen')) + '</button>' : '') + '</div>' +
     '<div>' + (e.qty > 1 ? '<div class="stamp">' + esc(e.qty) + '×</div>' : '') +
     '<h2>' + esc(e.title || (busy ? 'Suche …' : '')) + '</h2>' +
-    '<div class="meta">' + esc([e.authors, e.publisher, e.year, e.pages && e.pages + ' S.'].filter(Boolean).join(' · ')) + '<br>' + esc(e.isbn ? 'ISBN ' + e.isbn : e.kat) + (e.ort ? ' · ' + esc(e.ort) : '') + '</div>' +
-    '<div class="desc">' + esc(e.desc || (busy ? '' : (e.isbn ? 'Keine Beschreibung gefunden.' : ''))) + '</div>' +
+    '<div class="meta">' + esc([e.authors, e.publisher, e.year, e.pages && e.pages + ' S.'].filter(Boolean).join(' · ')) + '<br>' + esc(e.isbn ? (isBookCode(e.isbn) ? 'ISBN ' : 'EAN ') + e.isbn + (isBookCode(e.isbn) ? '' : ' · ' + e.kat) : e.kat) + (e.ort ? ' · ' + esc(e.ort) : '') + '</div>' +
+    '<div class="desc">' + esc(e.desc || (busy ? '' : (isBookCode(e.isbn) ? 'Keine Beschreibung gefunden.' : ''))) + '</div>' +
     '<div class="kw">' + (e.kw || []).map(k => '<span>' + esc(k) + '</span>').join('') + '</div>' +
-    (e.isbn && e.state ? '<div class="src">' + SOURCES.map(([k, name]) => {
+    (e.isbn && e.state && Object.keys(e.state).length ? '<div class="src">' + srcsFor(e).map(([k, name]) => {
       const s = st[k] || ''; const lbl = { wait: '…', ok: '✓', none: 'nichts', err: 'nicht erreichbar' }[s] || '';
       return '<span class="' + s + '">' + name + ' ' + lbl + '</span>';
     }).join('') + '</div>' : '') +
@@ -492,17 +557,18 @@ function renderSheet() {
   const busy = Object.values(e.state || {}).includes('wait');
   $('sheet').hidden = false; document.body.classList.add('lock');
   $('sheetBody').innerHTML =
-    '<p class="ask">' + (pendingDup ? 'Dieses Buch ist schon erfasst (' + esc(e.qty) + '×). Noch ein Exemplar?' : (busy ? 'Suche Buchdaten …' : 'Ist das das richtige Buch?')) + '</p>' +
+    '<p class="ask">' + (pendingDup ? 'Schon erfasst (' + esc(e.qty) + '×). Noch ein Exemplar?' : (busy ? 'Suche Daten …' : (!coverSrc(e) ? 'Kein Bild gefunden – passt der Rest? Foto geht mit einem Tipp.' : (isBookCode(e.isbn) ? 'Ist das das richtige Buch?' : 'Ist das der richtige Gegenstand?')))) + '</p>' +
     '<div class="card sheetCard">' + cardHTML(e, true) + '</div>';
   $('yesBtn').textContent = pendingDup ? 'Ja, +1 Exemplar' : 'Ja, übernehmen';
 }
 function render() {
   $('count').textContent = vis().length;
+  { const v = vis(), c = v.filter(x => coverSrc(x)).length; $('covq').textContent = v.length ? c + '/' + v.length + ' (' + Math.round(c / v.length * 100) + ' %)' : '–'; }
   $('sum').textContent = vis().reduce((a, b) => a + (+b.qty || 0), 0);
   const e = vis().find(x => x.id === selected);
   $('card').innerHTML = e ? cardHTML(e, true) : '<p class="empty">Noch nichts gescannt.</p>';
   if (pending) renderSheet();
-  $('rows').innerHTML = vis().reverse().map(x =>
+  $('rows').innerHTML = vis().filter(x => !onlyNoCover || !coverSrc(x)).reverse().map(x =>
     '<tr data-id="' + esc(x.id) + '" class="' + (x.id === selected ? 'sel' : '') + '">' +
     '<td>' + (coverSrc(x) ? '<img alt="" src="' + esc(coverSrc(x)) + '">' : '') + '</td>' +
     '<td><input data-f="title" value="' + esc(x.title) + '" aria-label="Titel"></td>' +
@@ -513,6 +579,7 @@ function render() {
     '<td><button class="x" data-del aria-label="Löschen">✕</button></td></tr>').join('');
 }
 
+$('noCovBtn').onclick = () => { onlyNoCover = !onlyNoCover; $('noCovBtn').textContent = onlyNoCover ? 'Alle zeigen' : 'Nur ohne Cover'; $('noCovBtn').className = onlyNoCover ? 'primary' : ''; render(); };
 $('rows').addEventListener('input', ev => {
   const tr = ev.target.closest('tr'), f = ev.target.dataset.f; if (!tr || !f) return;
   const e = list.find(x => x.id === tr.dataset.id); if (!e) return;
@@ -528,7 +595,7 @@ $('rows').addEventListener('click', ev => {
 });
 
 /* ---------- Export ---------- */
-const COLS = [['Kategorie', 'kat'], ['Titel', 'title'], ['Autor', 'authors'], ['Verlag', 'publisher'], ['Jahr', 'year'], ['ISBN', 'isbn'], ['Anzahl', 'qty'], ['Standort', 'ort'], ['Stichwörter', x => (x.kw || []).join(', ')], ['Beschreibung', 'desc'], ['Cover-URL', 'cover']];
+const COLS = [['Kategorie', 'kat'], ['Titel', 'title'], ['Autor', 'authors'], ['Verlag', 'publisher'], ['Jahr', 'year'], ['ISBN/EAN', 'isbn'], ['Anzahl', 'qty'], ['Standort', 'ort'], ['Stichwörter', x => (x.kw || []).join(', ')], ['Beschreibung', 'desc'], ['Cover-URL', 'cover']];
 const val = (x, c) => typeof c[1] === 'function' ? c[1](x) : (x[c[1]] ?? '');
 $('csvBtn').onclick = () => {
   const q = v => '"' + String(v).replace(/"/g, '""') + '"';
