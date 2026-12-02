@@ -3613,5 +3613,26 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3629130607.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796209631733xnv4",
+  "c": 1796209631733,
+  "u": 1796209658896,
+  "isbn": "9783981065602",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Die Volxbibel",
+  "authors": "Martin Dreyer",
+  "kw": [],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Volxbibel-Verl.",
+  "year": "2005",
+  "pages": "",
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783981065602-1796209656936.jpg",
+  "coverOther": false
  }
 ]
