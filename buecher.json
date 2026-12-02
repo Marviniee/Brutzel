@@ -3533,5 +3533,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460302348.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "179620945817728wu",
+  "c": 1796209458177,
+  "u": 1796209461650,
+  "isbn": "9783466367900",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Was ist katholisch? – alles Wissenswerte auf einen Blick",
+  "authors": "Valentino Hribernig-Körber, Hans-Jörg Karrenbrock",
+  "kw": [
+   "Glaube",
+   "Katholische Kirche",
+   "Einführung"
+  ],
+  "touched": {},
+  "publisher": "Kösel",
+  "year": "2008",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3466367905.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
