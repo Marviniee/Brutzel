@@ -3634,5 +3634,30 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783981065602-1796209656936.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962097490627m8s",
+  "c": 1796209749062,
+  "u": 1796209753420,
+  "isbn": "9783790002270",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Frauenorden in Deutschland",
+  "authors": "Claus Schreiner",
+  "kw": [
+   "Deutschland",
+   "Frauenorden",
+   "Führer",
+   "Monasticism and religious orders for women",
+   "Dictionaries"
+  ],
+  "touched": {},
+  "publisher": "Parzeller",
+  "year": "1993",
+  "pages": 353,
+  "desc": "",
+  "cover": "https://covers.openlibrary.org/b/isbn/9783790002270-L.jpg?default=false",
+  "coverOther": false
  }
 ]
