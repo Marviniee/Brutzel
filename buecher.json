@@ -373,5 +373,27 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3761560036.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962047298538wwh",
+  "c": 1796204729853,
+  "u": 1796204733830,
+  "isbn": "9783866872592",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Der Freizeitplaner – Freizeiten einfach gut planen, durchführen, nacharbeiten",
+  "authors": "Björn Knublauch, Jessica Leng, Ingo Müller, Claudia Siebert",
+  "kw": [
+   "Freizeitarbeit",
+   "Gemeindearbeit"
+  ],
+  "touched": {},
+  "publisher": "buch + musik",
+  "year": "2020",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3866872593.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
