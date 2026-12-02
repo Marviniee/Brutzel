@@ -4605,5 +4605,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3429044111.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214674674t9os",
+  "c": 1796214674674,
+  "u": 1796214683244,
+  "isbn": "9783765529467",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Wie das Leben so spielt – Gottesdienst gestalten mit Kurztheater, Szenen, Anspielen ; Werkbuch",
+  "authors": "Manuel Janz",
+  "kw": [
+   "Gottesdienst",
+   "Evangelische Kirche",
+   "Darstellendes Spiel",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Brunnen-Verl.",
+  "year": "1998",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/376552946X.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
