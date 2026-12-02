@@ -727,5 +727,31 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783796606137-1796205287302.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205293419nsho",
+  "c": 1796205293419,
+  "u": 1796205297273,
+  "isbn": "9783866870444",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Praxishandbuch zur Schülermentoren-Ausbildung – in Kooperation von Jugendarbeit und Schule",
+  "authors": "Fine Dücker, Franz Röber, Karin Steinestel",
+  "kw": [
+   "Soziale Verantwortung",
+   "Mentor",
+   "Schule",
+   "Kirche",
+   "Jugendarbeit",
+   "Aufsatzsammlung"
+  ],
+  "touched": {},
+  "publisher": "Buch + Musik",
+  "year": "2010",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3866870442.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
