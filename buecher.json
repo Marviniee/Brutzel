@@ -930,5 +930,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3779921251.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205420994epdj",
+  "c": 1796205420995,
+  "u": 1796205425355,
+  "isbn": "9783867020312",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Praxishandbuch für soziales Lernen in Gruppen – erlebnisorientiertes Arbeiten mit Kindern, Jugendlichen und Erwachsenen",
+  "authors": "Stefan Schulz, Birthe Hesebeck, Georg Lilitakis, Barbara Gerth",
+  "kw": [
+   "Gruppenspiel",
+   "Soziales Lernen",
+   "Gruppenpädagogik",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Ökotopia-Verl.",
+  "year": "2007",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3867020310.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
