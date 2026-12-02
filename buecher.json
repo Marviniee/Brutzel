@@ -3706,5 +3706,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3761560311.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796213637299j4e4",
+  "c": 1796213637299,
+  "u": 1796213640937,
+  "isbn": "9783746217970",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Zum Beispiel: wir – das neue Jugendgebetbuch",
+  "authors": "Guido Erbrich",
+  "kw": [],
+  "touched": {},
+  "publisher": "St.-Benno-Verl.",
+  "year": "2005",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3746217970.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
