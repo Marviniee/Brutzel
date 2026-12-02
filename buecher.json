@@ -2043,5 +2043,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3800659298.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206638127miyd",
+  "c": 1796206638127,
+  "u": 1796206640030,
+  "isbn": "9783725209804",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Methodenstark – Ideensammlung für vielfältige Aus- und Weiterbildung",
+  "authors": "Daniela Bachmann, Samuel Bissig, Niels Bläsi, Lea Brändle, Dominik Riha, Sara Würgler, Andrea Dölling",
+  "kw": [
+   "Schweiz",
+   "Unterrichtsmethode",
+   "Jugendarbeit"
+  ],
+  "touched": {},
+  "publisher": "Rex Verlag",
+  "year": "2015",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3725209804.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
