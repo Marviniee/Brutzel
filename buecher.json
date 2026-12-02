@@ -703,5 +703,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3725208042.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205250646xe71",
+  "c": 1796205250646,
+  "u": 1796205289390,
+  "isbn": "9783796606137",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Beschlüsse der Diözesan-Synode Rottenburg, Stuttgart 1985, 86 – Weitergabe d. Glaubens an d. kommende Generation",
+  "authors": "Gabriele Miller",
+  "kw": [
+   "Katholische Kirche",
+   "Quelle"
+  ],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Schwabenverl.",
+  "year": "1986",
+  "pages": 239,
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783796606137-1796205287302.jpg",
+  "coverOther": false
  }
 ]
