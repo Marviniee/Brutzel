@@ -2210,5 +2210,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3922283306.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962070485508wxb",
+  "c": 1796207048550,
+  "u": 1796207053387,
+  "isbn": "9783776102758",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Mixtape – Popsongs für spirituelle Zeiten",
+  "authors": "Peter Otten, Holger Walz",
+  "kw": [
+   "Popsong",
+   "Spiritualität",
+   "Jugendarbeit",
+   "Katholische Kirche"
+  ],
+  "touched": {},
+  "publisher": "Verl.-Haus Altenberg",
+  "year": "2013",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3776102756.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
