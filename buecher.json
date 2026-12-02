@@ -1336,5 +1336,31 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3442311438.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205906812wv1m",
+  "c": 1796205906812,
+  "u": 1796205909969,
+  "isbn": "9783866872028",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Täglich grüßt ein Feiertag – 48 außergewöhnliche Feiertage - Andachten und Ideen für Gruppen mit Kindern und Teens",
+  "authors": "Thomas Kretzschmar",
+  "kw": [
+   "Feiertag",
+   "Andacht",
+   "Gruppenspiel",
+   "Kirchliche Kinderarbeit",
+   "Jugendarbeit",
+   "Evangelische Kirche"
+  ],
+  "touched": {},
+  "publisher": "buch + musik",
+  "year": "2018",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/386687202X.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
