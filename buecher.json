@@ -1866,5 +1866,27 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466363837.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962063552493o6n",
+  "c": 1796206355249,
+  "u": 1796206363867,
+  "isbn": "9783725205851",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Kochen für Gruppen – Rezepte und Tips",
+  "authors": "Madlen Hofstetter",
+  "kw": [
+   "Gemeinschaftsverpflegung",
+   "Kochbuch"
+  ],
+  "touched": {},
+  "publisher": "Rex-Verl.",
+  "year": "1994",
+  "pages": 98,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/372520585X.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
