@@ -3988,5 +3988,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3629008003.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962139497172n2p",
+  "c": 1796213949717,
+  "u": 1796213956003,
+  "isbn": "9783629021946",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "YouCat – deutsch ; Jugendkatechismus der Katholischen Kirche",
+  "authors": "",
+  "kw": [
+   "Glaube",
+   "Katholische Kirche",
+   "Jugendsachbuch"
+  ],
+  "touched": {},
+  "publisher": "Pattloch",
+  "year": "2011",
+  "pages": 303,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3629021948.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
