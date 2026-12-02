@@ -973,5 +973,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3940562866.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205435234qz0p",
+  "c": 1796205435234,
+  "u": 1796205437319,
+  "isbn": "9783451788888",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "ENTRANCE ROOM – Die geheime Schatzkammer",
+  "authors": "Daniel Kunz, Lisa Stegerer, Christian Opperer",
+  "kw": [],
+  "touched": {},
+  "publisher": "Verlag Herder",
+  "year": "2020",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3451788888.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
