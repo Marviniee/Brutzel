@@ -2860,5 +2860,30 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/342903776X.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796208660846i1tf",
+  "c": 1796208660846,
+  "u": 1796208666851,
+  "isbn": "9783769821659",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Pray with youth – mit Jugendlichen im Geist Don Boscos beten",
+  "authors": "Katharina Jordan, Florian Mayrhofer, Herbert Salzl, Irene Stütz",
+  "kw": [
+   "Bosco, Giovanni",
+   "Gebet",
+   "Jugendarbeit",
+   "Katholische Kirche",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Don Bosco",
+  "year": "2015",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3769821653.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
