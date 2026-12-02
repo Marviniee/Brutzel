@@ -4548,5 +4548,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3843608121.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214587180mwqa",
+  "c": 1796214587180,
+  "u": 1796214589099,
+  "isbn": "9783843609715",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "(nicht gefunden – bitte Titel eintragen)",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "publisher": "",
+  "year": "",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3843609713.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
