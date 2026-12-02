@@ -2559,7 +2559,7 @@
  {
   "id": "17962083243311puw",
   "c": 1796208324331,
-  "u": 1796208335740,
+  "u": 1796208355949,
   "isbn": "9783766699084",
   "qty": 1,
   "ort": "",
@@ -2567,12 +2567,14 @@
   "title": "Atem schöpfen – ein Begleiter für Urlaub und Ferien",
   "authors": "Georg Schwikart",
   "kw": [],
-  "touched": {},
+  "touched": {
+   "cover": true
+  },
   "publisher": "Butzon und Bercker",
   "year": "1994",
   "pages": "",
   "desc": "",
-  "cover": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783766699084-1796208353951.jpg",
   "coverOther": false
  }
 ]
