@@ -2837,5 +2837,28 @@
   "desc": "Im Umschlag eingearbeitete Drehscheibe",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460280433.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796208647385bn7k",
+  "c": 1796208647385,
+  "u": 1796208652286,
+  "isbn": "9783429037765",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Keep calm and pray – Schulgebete von Jugendlichen",
+  "authors": "Johanna Ankenbauer",
+  "kw": [
+   "Schulgebet",
+   "Religionsunterricht",
+   "Projekt"
+  ],
+  "touched": {},
+  "publisher": "echter",
+  "year": "2023",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/342903776X.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
