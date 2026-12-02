@@ -1843,5 +1843,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3893925317.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206347852xv7b",
+  "c": 1796206347852,
+  "u": 1796206352021,
+  "isbn": "9783466363834",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "In Farben und Formen – biblische Texte gestalten ; 60 Vorschläge",
+  "authors": "Margarete Luise Goecke-Seischab",
+  "kw": [
+   "Bibelarbeit",
+   "Bildnerisches Gestalten",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Kösel",
+  "year": "1993",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3466363837.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
