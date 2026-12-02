@@ -3847,5 +3847,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3796609511.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "179621369075246of",
+  "c": 1796213690752,
+  "u": 1796213742154,
+  "isbn": "9783766603050",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "www.gott.com_ – daran glaub ich",
+  "authors": "Klaus Vellguth",
+  "kw": [
+   "Glaube",
+   "Anthologie",
+   "Jugendbuch"
+  ],
+  "touched": {},
+  "publisher": "Butzon und Bercker",
+  "year": "2000",
+  "pages": 112,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3766603051.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
