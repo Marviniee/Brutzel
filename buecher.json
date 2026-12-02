@@ -2327,5 +2327,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3869281502.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796207433639trhd",
+  "c": 1796207433639,
+  "u": 1796207436208,
+  "isbn": "9783579082400",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Von der Freiheit – Martin Luther lesen : mit Auszügen in Leichter Sprache",
+  "authors": "Anne Gidion, Jochen M. Arnold, Martin Luther, Christiane Kohler-Weiß",
+  "kw": [],
+  "touched": {},
+  "publisher": "Gütersloher Verlagshaus",
+  "year": "2016",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/357908240X.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
