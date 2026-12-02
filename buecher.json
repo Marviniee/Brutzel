@@ -2234,5 +2234,32 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3776102756.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962071085515ucn",
+  "c": 1796207108551,
+  "u": 1796207206006,
+  "isbn": "9783869282053",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Demokratie braucht unabhängige Medien – Pressefreiheit und Medienvielfalt als europäische Herausforderung",
+  "authors": "Heinrich-Böll-Stiftung, Heinrich Böll Stiftung Baden-Württemberg",
+  "kw": [
+   "Mass media",
+   "Political aspects",
+   "Freedom of the press",
+   "Mass media policy",
+   "Democratization"
+  ],
+  "touched": {
+   "cover": true
+  },
+  "publisher": "Heinrich-Böll-Stiftung",
+  "year": "2019",
+  "pages": 71,
+  "desc": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783869282053-1796207203987.jpg",
+  "coverOther": false
  }
 ]
