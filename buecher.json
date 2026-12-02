@@ -4708,5 +4708,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769810619.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214732150pgiz",
+  "c": 1796214732150,
+  "u": 1796214735235,
+  "isbn": "9783725207046",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Spirituelle Impulse in die Gruppe",
+  "authors": "Markus Kappeler, Franziska Stadler",
+  "kw": [
+   "Spiritualität",
+   "Jugendarbeit",
+   "Katholische Kirche",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Rex-Verl.",
+  "year": "2000",
+  "pages": 144,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3725207046.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
