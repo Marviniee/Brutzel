@@ -3412,5 +3412,27 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783766834133-1796209255183.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796209258188m9wu",
+  "c": 1796209258188,
+  "u": 1796209261527,
+  "isbn": "9783772506734",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Vom grössten Bilderbuch der Welt – Sternbilder-Geschichten durch das Jahr ; [mit acht Sternliedern für einstimmigen Chor und Geigen]",
+  "authors": "Erika Dühnfort",
+  "kw": [
+   "Sternbild",
+   "Anthologie"
+  ],
+  "touched": {},
+  "publisher": "Verl. Freies Geistesleben",
+  "year": "1996",
+  "pages": 171,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3772506739.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
