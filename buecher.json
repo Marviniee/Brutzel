@@ -1283,5 +1283,29 @@
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783776100273-1796205734489.jpg",
   "coverOther": false,
   "deleted": true
+ },
+ {
+  "id": "1796205788567oa26",
+  "c": 1796205788567,
+  "u": 1796205792123,
+  "isbn": "9783796617492",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "55 kreative Gottesdienste",
+  "authors": "Wolfgang Metz",
+  "kw": [
+   "Popmusik",
+   "Jugendgottesdienst",
+   "Kirchenjahr",
+   "Katholische Kirche"
+  ],
+  "touched": {},
+  "publisher": "Schwabenverlag",
+  "year": "2018",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3796617492.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
