@@ -1489,5 +1489,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3407831951.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206039171fbco",
+  "c": 1796206039171,
+  "u": 1796206042508,
+  "isbn": "9783845834474",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Mein weit gereister Erdbeerjoghurt – wie unsere Ernährung die Umwelt beeinflusst",
+  "authors": "Annette Maas, Miro Poferl",
+  "kw": [],
+  "touched": {},
+  "publisher": "arsEdition",
+  "year": "2020",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3845834471.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
