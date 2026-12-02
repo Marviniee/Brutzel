@@ -1616,5 +1616,29 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783929176124-1796206204957.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796206214558nwlj",
+  "c": 1796206214558,
+  "u": 1796206219143,
+  "isbn": "9783725206902",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Power in die Gruppe – 101 Ideen zum Energietanken",
+  "authors": "Markus Kappeler",
+  "kw": [
+   "Gruppenarbeit",
+   "Jugendarbeit",
+   "Katholische Kirche",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Rex-Verl.",
+  "year": "1999",
+  "pages": 128,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3725206902.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
