@@ -2284,5 +2284,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3865460410.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796207240237chuo",
+  "c": 1796207240237,
+  "u": 1796207244163,
+  "isbn": "9783925499982",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Der Körper als Medium zur Welt – eine Annäherung von aussen: Schönheit und Gesundheit",
+  "authors": "Elisabeth Redler",
+  "kw": [
+   "Schönheit",
+   "Gesundheit",
+   "Kongress",
+   "Soest <1993>"
+  ],
+  "touched": {},
+  "publisher": "Mabuse-Verl.",
+  "year": "1994",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3925499989.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
