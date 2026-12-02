@@ -1240,5 +1240,26 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/378672119X.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962056739797izk",
+  "c": 1796205673979,
+  "u": 1796205676104,
+  "isbn": "9783766602015",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Handbuch der Ministrantenpastoral – Bezugspunkte - Praxisfelder - Chancen",
+  "authors": "Andreas Büsch",
+  "kw": [
+   "Ministrantenarbeit"
+  ],
+  "touched": {},
+  "publisher": "Butzon und Bercker",
+  "year": "1999",
+  "pages": 383,
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3766602012.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
