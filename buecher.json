@@ -4782,5 +4782,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460325755.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214752154iz0f",
+  "c": 1796214752154,
+  "u": 1796214754924,
+  "isbn": "9783491764538",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Jugendgottesdienst 3.0 – Methoden, Module und Entwürfe ; [Methoden, Module und Komplettentwürfe zur Planung und Durchführung]",
+  "authors": "Timo Rieg, Christoph Urban",
+  "kw": [
+   "Jugendgottesdienst",
+   "Evangelische Kirche",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Patmos",
+  "year": "2008",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/349176453X.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
