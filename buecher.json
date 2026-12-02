@@ -442,5 +442,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866871015.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796204781130q8r0",
+  "c": 1796204781130,
+  "u": 1796204786840,
+  "isbn": "9783776101317",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Suchen und finden",
+  "authors": "Peter Hahnen",
+  "kw": [],
+  "touched": {},
+  "publisher": "Verl. Haus Altenberg",
+  "year": "2004",
+  "pages": "",
+  "desc": "Mit dem vierten Band \"Gruppenstunden\" der Reihe \"Suchen und Finden\" erscheint eine neue Zusammenstellung hilfreicher und wertvoller Anregungen für die Gruppenarbeit mit Ministrantinnen und Ministranten. 28 fix und fertige Gruppenstunden zu den Themen Bibel, Kirchenjahr, Liturgie, Identität und Freizeit sorgen für Abwechslung und setzen neue Impulse in der Arbeit mit Kindern und Jugendlichen.",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3776101318.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
