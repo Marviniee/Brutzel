@@ -3824,5 +3824,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3702231714.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962136850599xgs",
+  "c": 1796213685059,
+  "u": 1796213687444,
+  "isbn": "9783796609510",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Mit den Füßen beten – ein Pilgerbuch",
+  "authors": "Michael Kessler",
+  "kw": [
+   "Wallfahrt",
+   "Liturgie",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Schwabenverl.",
+  "year": "1999",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3796609511.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
