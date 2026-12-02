@@ -1428,5 +1428,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866871481.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205995981vefn",
+  "c": 1796205995981,
+  "u": 1796205999119,
+  "isbn": "9783779909743",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Konzeptentwicklung in der Kinder- und Jugendarbeit – Reflexionen und Arbeitshilfen für die Praxis",
+  "authors": "Benedikt Sturzenhecker",
+  "kw": [
+   "Jugendarbeit",
+   "Konzeption",
+   "Aufsatzsammlung"
+  ],
+  "touched": {},
+  "publisher": "Juventa-Verl.",
+  "year": "2007",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/377990974X.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
