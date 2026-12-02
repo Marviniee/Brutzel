@@ -3147,5 +3147,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3843611572.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796209014214lmbm",
+  "c": 1796209014214,
+  "u": 1796209018534,
+  "isbn": "9783843610810",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Wernauer Adventskalender 2018 – \"... wenn du dich traust!\"",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "publisher": "Patmos Verlag",
+  "year": "2018",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3843610819.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
