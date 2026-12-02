@@ -3943,5 +3943,27 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3406373143.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796213828344coed",
+  "c": 1796213828344,
+  "u": 1796213846486,
+  "isbn": "9783880347533",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Mandalas der Welt – ein Meditations- und Malbuch",
+  "authors": "Rüdiger Dahlke",
+  "kw": [
+   "Mandala",
+   "Meditation"
+  ],
+  "touched": {},
+  "publisher": "Hugendubel",
+  "year": "1994",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3880347530.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
