@@ -613,5 +613,29 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3429029767.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205053420rzez",
+  "c": 1796205053420,
+  "u": 1796205056900,
+  "isbn": "9783779902652",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Jugendarbeit in ländlichen Regionen – Entwicklungen, Konzepte und Perspektiven",
+  "authors": "Joachim Faulde",
+  "kw": [
+   "Deutschland",
+   "Ländlicher Raum",
+   "Jugendarbeit",
+   "Aufsatzsammlung"
+  ],
+  "touched": {},
+  "publisher": "Juventa-Verl.",
+  "year": "2006",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3779902656.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
