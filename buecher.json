@@ -3514,5 +3514,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451280000.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796209450956gj8n",
+  "c": 1796209450956,
+  "u": 1796209454360,
+  "isbn": "9783460302341",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Maßstab Mensch – das Buch zum Bibelzollstock",
+  "authors": "Wolfgang Steffel",
+  "kw": [],
+  "touched": {},
+  "publisher": "Verl. Kath. Bibelwerk",
+  "year": "2004",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3460302348.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
