@@ -4586,5 +4586,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/386687068X.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214669706kpr6",
+  "c": 1796214669706,
+  "u": 1796214672442,
+  "isbn": "9783429044114",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Brannte uns nicht das Herz? – Gedichte",
+  "authors": "Wolfgang Metz",
+  "kw": [],
+  "touched": {},
+  "publisher": "Echter",
+  "year": "2017",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3429044111.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
