@@ -419,5 +419,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866871791.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796204771296zdkl",
+  "c": 1796204771296,
+  "u": 1796204777416,
+  "isbn": "9783866871014",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Der Freizeitplaner – Freizeiten einfach gut planen - durchführen - nacharbeiten",
+  "authors": "Björn Knublauch, Johanna Krohmer, Ingo Müller, Fritz Ludwig Otterbach",
+  "kw": [
+   "Freizeitarbeit",
+   "Gemeindearbeit",
+   "Lehrbuch"
+  ],
+  "touched": {},
+  "publisher": "Buch + Musik, ejw-Service",
+  "year": "2014",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3866871015.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
