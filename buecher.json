@@ -4655,5 +4655,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3796614493.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214714814lh76",
+  "c": 1796214714814,
+  "u": 1796214718121,
+  "isbn": "9783769810523",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Urformen - Quellen der Phantasie – Einführung und Anregungen für die pädagogische Praxis",
+  "authors": "Marielle Seitz",
+  "kw": [
+   "Bildnerisches Gestalten",
+   "Kleinkind",
+   "Kreativitätserziehung"
+  ],
+  "touched": {},
+  "publisher": "Don Bosco",
+  "year": "1997",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/376981052X.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
