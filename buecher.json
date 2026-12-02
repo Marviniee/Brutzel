@@ -801,5 +801,27 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3497019356.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962053160296r2o",
+  "c": 1796205316029,
+  "u": 1796205318295,
+  "isbn": "9783725208067",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Meine stärksten Aktivierungsspiele – Kennenlernen, Vertrauen, Reflexion",
+  "authors": "Steffen Bassani, Steffi Marxer, Martin Völkening",
+  "kw": [
+   "Gruppenspiel",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Rex-Verl.",
+  "year": "2006",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3725208069.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
