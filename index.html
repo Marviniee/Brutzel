@@ -2,7 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111116" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Buch-Scanner">
 <title>Buch-Scanner Jugendreferat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -95,7 +99,20 @@ body.lock{overflow:hidden}
 .themeSw{display:inline-flex;margin:8px 0 4px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .themeSw button{min-height:34px;border:0;border-radius:0;padding:4px 12px;font-size:14px;background:transparent}
 .themeSw button.on{background:var(--btn);color:var(--btnText)}
-#toast{z-index:30;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
+header.band{padding-top:max(20px,env(safe-area-inset-top))}
+.zoomWrap{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mute)}.zoomWrap[hidden]{display:none}
+.zoomWrap input{flex:1;min-height:32px;padding:0;accent-color:var(--ok)}
+@media(max-width:700px){
+  .cam{max-height:62vh}
+  .top>div:first-child .controls{position:sticky;bottom:0;z-index:5;background:var(--bg);margin:0 -16px;padding:10px 16px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .top>div:first-child .controls>*{flex:1 1 30%}
+  .top>div:first-child .controls select{flex-basis:100%}
+  .btn{justify-content:center;text-align:center}
+  .top>div:first-child .controls>*{text-align:center;line-height:1.2}
+  h1{font-size:30px}
+}
+#toast{bottom:max(20px,calc(env(safe-area-inset-bottom) + 80px));z-index:30;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 </style>
 <script>try{var t=localStorage.getItem("buchscanner-theme");if(t&&t!=="auto")document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -123,8 +140,10 @@ body.lock{overflow:hidden}
       <label class="btn" for="isbnPhoto" id="ocrLbl">ISBN-Text fotografieren</label>
       <input id="isbnPhoto" type="file" accept="image/*" capture="environment" hidden>
       <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+      <button id="torchBtn" hidden>Licht an</button>
       <select id="camSel" aria-label="Kamera wählen" hidden></select>
     </div>
+    <div id="zoomWrap" class="zoomWrap" hidden><span>1×</span><input id="zoom" type="range" aria-label="Zoom"><span>Zoom</span></div>
     <p class="note" id="camMsg" aria-live="polite"></p>
     <form class="manual" id="manual">
       <input id="isbnIn" inputmode="numeric" placeholder="ISBN eintippen oder USB-Scanner" aria-label="ISBN">
@@ -163,7 +182,7 @@ body.lock{overflow:hidden}
       <div class="controls"><button class="ok">Verbinden &amp; speichern</button><span class="note" id="ghState"></span></div>
     </form>
   </details>
-  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 10</p>
+  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 11 · für iPhone Pro optimiert</p>
 </section>
 <div id="sheet" class="sheet" hidden>
   <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Scan prüfen">
@@ -635,10 +654,10 @@ function celebrate(rect, code) {
 function loop() {
   if (!running) return;
   const now = performance.now();
-  if (!pending && !locking && now - loopT > 150 && video.readyState >= 2 && video.videoWidth) {
+  if (!pending && !locking && now - loopT > 90 && video.readyState >= 2 && video.videoWidth) {
     loopT = now;
     const fr = frameInVideo();
-    const r = fr.w > 10 && fr.h > 10 ? decodeRegion(video, fr.x, fr.y, fr.w, fr.h, 900) : null;
+    const r = fr.w > 10 && fr.h > 10 ? decodeRegion(video, fr.x, fr.y, fr.w, fr.h, 1280) : null;
     if (r) {
       let rect = null;
       if (r.pts.length >= 2) {
@@ -658,7 +677,7 @@ async function ocrLoop() {
   while (running) {
     if (!pending && !locking && video.readyState >= 2 && video.videoWidth) {
       const fr = frameInVideo(), sw = fr.w, sh = fr.h, sx = fr.x, sy = fr.y;
-      const k = Math.min(1, 1100 / sw);
+      const k = Math.min(1, 1600 / sw);
       ocrCv.width = Math.round(sw * k); ocrCv.height = Math.round(sh * k);
       ocrCv.getContext('2d').drawImage(video, sx, sy, sw, sh, 0, 0, ocrCv.width, ocrCv.height);
       try {
@@ -669,26 +688,38 @@ async function ocrLoop() {
         }
       } catch (e) {}
     }
-    await new Promise(r => setTimeout(r, 200));
+    await new Promise(r => setTimeout(r, 60));
   }
 }
-async function startCam(deviceId) {
+const CAMKEY = KEY + '-cam';
+// iPhone Pro: die virtuelle „Triple“-/„Dual-Weitwinkel“-Kamera wechselt bei kurzem Abstand automatisch aufs Makro-Objektiv
+const macroCam = d => /triple|dreifach|dual[ -]?wide|dual-weitwinkel|weitwinkel.*dual/i.test(d.label || '');
+async function startCam(deviceId, auto) {
   if (typeof ZXing === 'undefined') { say('Scanner-Bibliothek nicht geladen – Internet prüfen und Seite neu laden.'); return; }
   stopStream();
+  if (!deviceId) { try { deviceId = localStorage.getItem(CAMKEY) || ''; } catch (e) {} }
+  const size = { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } };
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: deviceId ? { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } } : { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: deviceId ? Object.assign({ deviceId: { exact: deviceId } }, size) : Object.assign({ facingMode: { ideal: 'environment' } }, size) }); }
+    catch (e) { if (!deviceId) throw e; try { localStorage.removeItem(CAMKEY); } catch (x) {} stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: Object.assign({ facingMode: { ideal: 'environment' } }, size) }); }
     video.setAttribute('playsinline', ''); video.muted = true; video.srcObject = stream;
     await video.play();
-    try { const tr = stream.getVideoTracks()[0], cap = tr.getCapabilities ? tr.getCapabilities() : {}; if (cap.focusMode && cap.focusMode.includes('continuous')) await tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) {}
+    const tr = stream.getVideoTracks()[0], cap = tr.getCapabilities ? tr.getCapabilities() : {};
+    try { if (cap.focusMode && cap.focusMode.includes('continuous')) await tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }); } catch (e) {}
     layoutCam(); running = true; $('hint').hidden = true; $('frame').hidden = false; $('startBtn').textContent = 'Kamera stoppen'; $('startBtn').className = 'stop';
-    say('Kamera läuft – Barcode oder ISBN-Zeile in den Rahmen halten, ca. 15–25 cm Abstand.');
+    say('Kamera läuft – Barcode oder ISBN-Zeile in den Rahmen halten.');
     requestAnimationFrame(loop);
     ocrLoop();
+    setupCamTools(tr, cap);
     try {
       const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+      const cur = tr.getSettings().deviceId;
+      // beim ersten Start automatisch auf die Makro-fähige Kamera wechseln
+      const mc = devs.find(macroCam);
+      if (!auto && !deviceId && mc && mc.deviceId !== cur) { try { localStorage.setItem(CAMKEY, mc.deviceId); } catch (e) {} return startCam(mc.deviceId, true); }
       if (devs.length > 1) {
-        const cur = stream.getVideoTracks()[0].getSettings().deviceId, sel = $('camSel');
-        sel.innerHTML = devs.map((d, i) => '<option value="' + esc(d.deviceId) + '"' + (d.deviceId === cur ? ' selected' : '') + '>' + esc(d.label || 'Kamera ' + (i + 1)) + '</option>').join('');
+        const sel = $('camSel');
+        sel.innerHTML = devs.map((d, i) => '<option value="' + esc(d.deviceId) + '"' + (d.deviceId === cur ? ' selected' : '') + '>' + esc((d.label || 'Kamera ' + (i + 1)) + (macroCam(d) ? ' (empfohlen)' : '')) + '</option>').join('');
         sel.hidden = false;
       }
     } catch (e) {}
@@ -697,13 +728,26 @@ async function startCam(deviceId) {
     $('hint').textContent = 'Kamera nicht verfügbar (' + (err && (err.name || err.message)) + '). Kamera-Zugriff für die Seite erlauben, oder „Foto aufnehmen“ nutzen.';
   }
 }
+// Zoom-Regler und Taschenlampe, wenn das Gerät sie anbietet
+function setupCamTools(tr, cap) {
+  const z = $('zoom'), t = $('torchBtn');
+  if (cap.zoom && cap.zoom.max > cap.zoom.min) {
+    z.min = cap.zoom.min; z.max = Math.min(cap.zoom.max, 6); z.step = cap.zoom.step || 0.1;
+    z.value = tr.getSettings().zoom || cap.zoom.min; $('zoomWrap').hidden = false;
+    z.oninput = () => { tr.applyConstraints({ advanced: [{ zoom: +z.value }] }).catch(() => {}); };
+  } else $('zoomWrap').hidden = true;
+  if (cap.torch) {
+    let on = false; t.hidden = false; t.textContent = 'Licht an';
+    t.onclick = () => { on = !on; tr.applyConstraints({ advanced: [{ torch: on }] }).then(() => { t.textContent = on ? 'Licht aus' : 'Licht an'; }).catch(() => { t.hidden = true; }); };
+  } else t.hidden = true;
+}
 function stopStream() { running = false; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; }
 function stopCam() {
-  stopStream(); video.srcObject = null;
+  stopStream(); video.srcObject = null; $('zoomWrap').hidden = true; $('torchBtn').hidden = true;
   $('hint').hidden = false; $('hint').innerHTML = 'Kamera ist aus.<br>Auf „Kamera starten“ tippen.'; $('frame').hidden = true; $('startBtn').textContent = 'Kamera starten'; $('startBtn').className = 'primary'; say('');
 }
 $('startBtn').onclick = () => { running ? stopCam() : startCam(); };
-$('camSel').onchange = () => startCam($('camSel').value);
+$('camSel').onchange = () => { try { localStorage.setItem(CAMKEY, $('camSel').value); } catch (e) {} startCam($('camSel').value, true); };
 $('photo').onchange = async ev => {
   const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
   if (!f) return;
@@ -713,7 +757,7 @@ $('photo').onchange = async ev => {
   img.onload = () => {
     const W = img.naturalWidth, H = img.naturalHeight;
     // erst ganzes Bild, dann mittlere Streifen in verschiedenen Größen
-    const tries = [[0, 0, W, H, 1400], [0, H * 0.25, W, H * 0.5, 1400], [W * 0.1, H * 0.35, W * 0.8, H * 0.3, 1200], [0, 0, W, H, 900]];
+    const tries = [[0, 0, W, H, 2000], [0, H * 0.25, W, H * 0.5, 2000], [W * 0.1, H * 0.35, W * 0.8, H * 0.3, 1600], [0, 0, W, H, 1200], [0, 0, W, H, 800]];
     let code = null;
     for (const t of tries) { const r = decodeRegion(img, ...t); if (r) { code = r.text; break; } }
     URL.revokeObjectURL(url);
@@ -769,7 +813,7 @@ $('isbnPhoto').onchange = async ev => {
     const angles = [0, 90, 270, 180];
     for (let n = 0; n < angles.length && !found; n++) {
       say('Suche ISBN im Text' + (n ? ' – drehe das Bild (' + (n + 1) + '/4) …' : ' …'));
-      const r = await w.recognize(rotated(img, angles[n], 1800));
+      const r = await w.recognize(rotated(img, angles[n], 2600));
       text += r.data.text + '\n';
       found = findIsbn(r.data.text);
     }
@@ -807,7 +851,7 @@ $('coverIn').onchange = ev => {
   if (!f) return;
   const url = URL.createObjectURL(f), img = new Image();
   img.onload = () => {
-    const k = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
+    const k = Math.min(1, 3000 / Math.max(img.naturalWidth, img.naturalHeight));
     srcCanvas = document.createElement('canvas'); srcCanvas.width = Math.round(img.naturalWidth * k); srcCanvas.height = Math.round(img.naturalHeight * k);
     srcCanvas.getContext('2d').drawImage(img, 0, 0, srcCanvas.width, srcCanvas.height);
     URL.revokeObjectURL(url);
@@ -930,7 +974,7 @@ function refineQuad(q, pts) {
 }
 async function detectQuad(canvas) {
   const { cv } = await loadCv();
-  const W = canvas.width, H = canvas.height, k = Math.min(1, 480 / Math.max(W, H));
+  const W = canvas.width, H = canvas.height, k = Math.min(1, 720 / Math.max(W, H));
   const small = document.createElement('canvas'); small.width = Math.round(W * k); small.height = Math.round(H * k);
   small.getContext('2d').drawImage(canvas, 0, 0, small.width, small.height);
   const sm = cv.imread(small), w = sm.cols, h = sm.rows, a0 = w * h, del = [sm], masks = [];
@@ -954,7 +998,7 @@ async function detectQuad(canvas) {
   // GrabCut: alles am Rand ist Hintergrund, das Buch wird als Vordergrund freigestellt
   try {
     const gm = new cv.Mat(), bg = new cv.Mat(), fg = new cv.Mat(); del.push(gm, bg, fg);
-    cv.grabCut(rgb, gm, new cv.Rect(Math.round(w * .04), Math.round(h * .04), Math.round(w * .92), Math.round(h * .92)), bg, fg, 4, cv.GC_INIT_WITH_RECT);
+    cv.grabCut(rgb, gm, new cv.Rect(Math.round(w * .04), Math.round(h * .04), Math.round(w * .92), Math.round(h * .92)), bg, fg, 5, cv.GC_INIT_WITH_RECT);
     const fm = new cv.Mat(h, w, cv.CV_8U); del.push(fm);
     for (let i = 0; i < w * h; i++) { const v = gm.data[i]; fm.data[i] = (v === 1 || v === 3) ? 255 : 0; }
     cv.morphologyEx(fm, fm, cv.MORPH_OPEN, k7); cv.morphologyEx(fm, fm, cv.MORPH_CLOSE, k15); masks.push(['grab', fm]);
@@ -1012,7 +1056,7 @@ function homography(src, dst) {
 function warp(canvas, q, size) {
   const d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   let ow = (d(q[0], q[1]) + d(q[3], q[2])) / 2, oh = (d(q[0], q[3]) + d(q[1], q[2])) / 2;
-  const s = 1000 / Math.max(ow, oh); ow = Math.round(ow * s); oh = Math.round(oh * s);
+  const s = 1600 / Math.max(ow, oh); ow = Math.round(ow * s); oh = Math.round(oh * s);
   if (size) { ow = size.w; oh = size.h; }
   const Hm = homography([{ x: 0, y: 0 }, { x: ow, y: 0 }, { x: ow, y: oh }, { x: 0, y: oh }], q);
   const W = canvas.width, Hh = canvas.height, sd = canvas.getContext('2d').getImageData(0, 0, W, Hh).data;
@@ -1068,10 +1112,10 @@ $('cropOk').onclick = () => {
   let out = warp(srcCanvas, quad, glareBase ? { w: glareBase.width, h: glareBase.height } : null);
   if (glareBase) { out = combineGlare(glareBase, out); glareBase = null; }
   if ($('autoCol').checked) autoColor(out);
-  const k = Math.min(1, 900 / Math.max(out.width, out.height)), fin = document.createElement('canvas');
+  const k = Math.min(1, 1200 / Math.max(out.width, out.height)), fin = document.createElement('canvas');
   fin.width = Math.round(out.width * k); fin.height = Math.round(out.height * k);
   fin.getContext('2d').drawImage(out, 0, 0, fin.width, fin.height);
-  const data = fin.toDataURL('image/jpeg', 0.82);
+  const data = fin.toDataURL('image/jpeg', 0.86);
   const e = (pending && pending.id === coverTarget) ? pending : list.find(x => x.id === coverTarget);
   if (e) { e.coverData = data; e.touched = e.touched || {}; e.touched.cover = true; touch(e); if (!pending || pending !== e) save(); }
   closeCrop(); render(); toast('Cover gespeichert');
