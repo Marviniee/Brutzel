@@ -3870,5 +3870,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3766603051.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796213743651q1xm",
+  "c": 1796213743651,
+  "u": 1796213748171,
+  "isbn": "9783451265525",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "G-online – Jugendgebetbuch",
+  "authors": "Werner Schaube",
+  "kw": [],
+  "touched": {},
+  "publisher": "Herder",
+  "year": "2001",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3451265524.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
