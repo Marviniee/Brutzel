@@ -3594,5 +3594,24 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3702228217.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "17962095838452xf1",
+  "c": 1796209583845,
+  "u": 1796209588998,
+  "isbn": "9783629130600",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Die Volxbibel – Altes und Neues Testament",
+  "authors": "Martin Dreyer, Marlene Fritsch",
+  "kw": [],
+  "touched": {},
+  "publisher": "Pattloch",
+  "year": "2014",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3629130607.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
