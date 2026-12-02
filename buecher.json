@@ -1173,5 +1173,27 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3845832258.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205645815qtge",
+  "c": 1796205645815,
+  "u": 1796205649144,
+  "isbn": "9783451272189",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Wir Minis – das Buch für junge Leute, die einer großen Sache dienen ; alles, was Ministranten und Ministrantinnen wissen müssen",
+  "authors": "Erich Schredl",
+  "kw": [
+   "Ministrant",
+   "Kindersachbuch"
+  ],
+  "touched": {},
+  "publisher": "Herder",
+  "year": "2000",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3451272180.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
