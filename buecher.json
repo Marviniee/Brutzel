@@ -4824,5 +4824,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3882073640.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796214957307q461",
+  "c": 1796214957307,
+  "u": 1796214977634,
+  "isbn": "9783451266553",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Du nervst, guter Gott! – ökumenische Wort-Gottesdienste für Jugendliche",
+  "authors": "Werner Kuchar",
+  "kw": [
+   "Jugendgottesdienst",
+   "Ökumenischer Gottesdienst",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "Herder",
+  "year": "1998",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3451266555.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
