@@ -778,5 +778,28 @@
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451284820.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796205310889fy05",
+  "c": 1796205310889,
+  "u": 1796205312728,
+  "isbn": "9783497019359",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Erlebnispädagogik und Spiritualität – 44 Anregungen für die Gruppenarbeit ; mit 11 Tabellen",
+  "authors": "Albin Muff, Horst Engelhardt",
+  "kw": [
+   "Erlebnispädagogik",
+   "Spiritualität",
+   "Beispielsammlung"
+  ],
+  "touched": {},
+  "publisher": "E. Reinhardt",
+  "year": "2007",
+  "pages": "",
+  "desc": "",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3497019356.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
