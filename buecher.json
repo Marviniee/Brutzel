@@ -5337,5 +5337,28 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796296915073gsn4m-1796296963530.jpg"
+ },
+ {
+  "id": "17962970627355wxe",
+  "c": 1796297062735,
+  "u": 1796297067081,
+  "isbn": "9783860723326",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "(nicht gefunden – bitte Titel eintragen)",
+  "authors": "",
+  "kw": [],
+  "touched": {},
+  "extent": "",
+  "printType": "",
+  "fmt": "",
+  "publisher": "",
+  "year": "",
+  "pages": "",
+  "desc": "",
+  "art": "Buch",
+  "cover": "https://images-na.ssl-images-amazon.com/images/P/3860723324.01.LZZZZZZZ.jpg",
+  "coverOther": false
  }
 ]
