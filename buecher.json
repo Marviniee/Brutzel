@@ -5445,7 +5445,7 @@
  {
   "id": "1796297498140k4d8m",
   "c": 1796297498140,
-  "u": 1796297498140,
+  "u": 1796297608659,
   "isbn": "",
   "qty": 28,
   "ort": "",
@@ -5464,7 +5464,9 @@
    "title": true,
    "authors": true,
    "art": true,
-   "kat": true
-  }
+   "kat": true,
+   "cover": true
+  },
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796297498140k4d8m-1796297606793.jpg"
  }
 ]
