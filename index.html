@@ -75,6 +75,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 td img{width:36px;height:54px;object-fit:cover;border-radius:3px;display:block}
 td input{min-height:36px;padding:4px 8px;width:100%}
 td input.qty{width:64px;text-align:right}
+td select{min-height:36px;padding:4px 6px;font-size:15px}
 tr.sel{background:var(--sel)}
 td .x{min-height:36px;padding:4px 10px}
 .note{color:var(--mute);font-size:14px}
@@ -117,6 +118,13 @@ header.band{padding-top:max(20px,env(safe-area-inset-top))}
   .top>div:first-child .controls>*{text-align:center;line-height:1.2}
   h1{font-size:30px}
 }
+.manualBtn{width:100%;margin-top:12px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+.fgrid label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.fgrid label.full{grid-column:1/-1}
+.fgrid input,.fgrid select,.fgrid textarea{width:100%;color:var(--ink)}
+.fgrid textarea{font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 12px;resize:vertical}
+.mfPhoto{width:100%;margin-top:8px}
 #toast{bottom:max(20px,calc(env(safe-area-inset-bottom) + 80px));z-index:30;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 </style>
@@ -156,10 +164,7 @@ header.band{padding-top:max(20px,env(safe-area-inset-top))}
     </form>
     <label class="small" for="ortIn">Standort für neue Scans (z.&nbsp;B. „Kiste 12“ oder „Regal Jugendtreff“)</label>
     <input id="ortIn" style="width:100%" placeholder="Standort">
-    <form class="manual" id="noIsbn">
-      <input id="titleIn" placeholder="Ohne ISBN: Titel des Hefts / Materials" aria-label="Titel ohne ISBN">
-      <button>Anlegen</button>
-    </form>
+    <button id="manualBtn" class="manualBtn">Ohne Code anlegen (Heft, Material …)</button>
   </div>
   <div class="card" id="card"><p class="empty">Noch nichts gescannt.</p></div>
 </section>
@@ -176,7 +181,7 @@ header.band{padding-top:max(20px,env(safe-area-inset-top))}
   </div>
   <div class="scroll">
     <table>
-      <thead><tr><th></th><th>Titel</th><th>Autor</th><th>ISBN</th><th>Standort</th><th>Anzahl</th><th></th></tr></thead>
+      <thead><tr><th></th><th>Art</th><th>Titel</th><th>Autor</th><th>ISBN/EAN</th><th>Standort</th><th>Anzahl</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -188,13 +193,32 @@ header.band{padding-top:max(20px,env(safe-area-inset-top))}
       <div class="controls"><button class="ok">Verbinden &amp; speichern</button><span class="note" id="ghState"></span></div>
     </form>
   </details>
-  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 13 · für iPhone Pro optimiert</p>
+  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 14 · für iPhone Pro optimiert</p>
 </section>
 <div id="sheet" class="sheet" hidden>
   <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Scan prüfen">
     <div id="sheetBody"></div>
     <div class="sheetBtns"><button id="noBtn">Nein, verwerfen</button><button class="ok" id="yesBtn">Ja, übernehmen</button></div>
   </div>
+</div>
+<div id="mform" class="sheet" hidden>
+  <form class="sheetIn" id="mformIn" role="dialog" aria-modal="true" aria-label="Eintrag ohne Code anlegen">
+    <p class="ask">Eintrag ohne Code anlegen</p>
+    <div class="fgrid">
+      <label>Art<select id="mf-art"></select></label>
+      <label>Anzahl<input id="mf-qty" type="number" min="1" value="1" inputmode="numeric"></label>
+      <label class="full">Titel *<input id="mf-title" required autocomplete="off"></label>
+      <label class="full">Autor / Herausgeber<input id="mf-authors" autocomplete="off"></label>
+      <label>Verlag<input id="mf-publisher" autocomplete="off"></label>
+      <label>Jahr<input id="mf-year" inputmode="numeric" maxlength="4"></label>
+      <label>Seiten<input id="mf-pages" inputmode="numeric"></label>
+      <label>Standort<input id="mf-ort" autocomplete="off"></label>
+      <label class="full">Stichwörter <small>(mit Komma trennen)</small><input id="mf-kw" autocomplete="off"></label>
+      <label class="full">Beschreibung<textarea id="mf-desc" rows="3"></textarea></label>
+    </div>
+    <div class="sheetBtns"><button type="button" id="mfCancel">Abbrechen</button><button type="submit" class="ok" id="mfSave">Speichern</button></div>
+    <button type="button" class="ok mfPhoto" id="mfPhoto">Speichern &amp; Cover fotografieren</button>
+  </form>
 </div>
 <div id="crop" class="sheet" hidden>
   <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Cover zuschneiden">
@@ -261,6 +285,7 @@ function mergeRemote(items) {
   const map = new Map(list.map(x => [x.id, x]));
   items.forEach(r => { const l = map.get(r.id); if (!l || (r.u || 0) > (l.u || 0)) map.set(r.id, l ? Object.assign(l, r) : r); });
   list = [...map.values()].sort((a, b) => (a.c || 0) - (b.c || 0));
+  list.forEach(x => { if (!x.deleted && !x.art) { x.art = guessArt(x); x.u = Date.now(); } });
 }
 async function uploadCover(x) {
   const name = 'covers/' + (x.isbn || x.id) + '-' + Date.now() + '.jpg';
@@ -352,7 +377,7 @@ async function fromGoogle(isbn, free) {
     title: [v.title, v.subtitle].filter(Boolean).join(' – '),
     authors: (v.authors || []).join(', '),
     publisher: v.publisher || '', year: (v.publishedDate || '').slice(0, 4),
-    pages: v.pageCount || '', desc: strip(v.description),
+    pages: v.pageCount || '', printType: v.printType || '', desc: strip(v.description),
     kw: (v.categories || []).flatMap(c => c.split('/').map(x => x.trim())),
     cover: img ? img.replace('http:', 'https:').replace('&edge=curl', '') : ''
   };
@@ -389,7 +414,7 @@ async function fromDNB(isbn) {
     authors: [...new Set(authors)].join(', '),
     publisher: sf('264', 'b')[0] || sf('260', 'b')[0] || '',
     year: ((sf('264', 'c')[0] || sf('260', 'c')[0] || '').match(/\d{4}/) || [''])[0],
-    pages: '', desc: sf('520', 'a').join('\n'),
+    pages: ((sf('300', 'a')[0] || '').match(/(\d+)\s*(?:Seiten|S\.|ungezählte Seiten)/i) || [])[1] || '', extent: sf('300', 'a').join(' '), desc: sf('520', 'a').join('\n'),
     kw: sf('689', 'a').concat(sf('650', 'a')),
     cover: 'https://portal.dnb.de/opac/mvb/cover?isbn=' + isbn
   };
@@ -423,6 +448,26 @@ const PRODUCT_SOURCES = [
   ['f', 'Open Food Facts', ean => fromOFF('https://world.openfoodfacts.org', ean, 'Lebensmittel')]
 ];
 const isBookCode = c => /^97[89]/.test(c || '');
+const ARTEN = ['Buch', 'Heft', 'Zeitschrift', 'Hörbuch', 'CD', 'DVD', 'Schallplatte', 'Kalender', 'Landkarte', 'Noten', 'Spiel', 'Material', 'Sonstiges'];
+// Was ist es? Aus Umfang, Format, Seitenzahl, Titel und Stichwörtern ableiten
+function guessArt(e) {
+  const t = ((e.title || '') + ' ' + (e.kw || []).join(' ')).toLowerCase(), ext = String(e.extent || '').toLowerCase(), fmt = String(e.fmt || '').toLowerCase();
+  const hasPages = /seite|\bs\./.test(ext) || +e.pages > 0;
+  if (/^9790/.test(e.isbn || '')) return 'Noten';
+  if (/dvd|blu-?ray/.test(fmt) || (/\bdvd\b|blu-?ray/.test(ext) && !hasPages)) return 'DVD';
+  if (/vinyl/.test(fmt) || /schallplatte/.test(t)) return 'Schallplatte';
+  if (/hörbuch|hörspiel/.test(t) || (/audio-?cd|\bcd\b/.test(ext) && !hasPages && isBookCode(e.isbn))) return 'Hörbuch';
+  if (/\bcd\b/.test(fmt) || e.kat === 'Musik / Medien') return 'CD';
+  if (/kalender/.test(t)) return 'Kalender';
+  if (/landkarte|wanderkarte|radwanderkarte|stadtplan|straßenkarte|\batlas\b/.test(t)) return 'Landkarte';
+  if (e.printType === 'MAGAZINE' || /zeitschrift|magazin\b/.test(t)) return 'Zeitschrift';
+  if (/\b(kartenspiel|brettspiel|gesellschaftsspiel|spiel)\b/.test(t) && !hasPages) return 'Spiel';
+  if (e.isbn && !isBookCode(e.isbn)) return 'Material';
+  if (e.kat === 'Druckmaterial' && !e.pages) return 'Heft';
+  const p = parseInt(e.pages, 10); if (p && p <= 64) return 'Heft';
+  return 'Buch';
+}
+const katFromArt = a => ({ CD: 'Musik / Medien', DVD: 'Musik / Medien', Schallplatte: 'Musik / Medien', Hörbuch: 'Musik / Medien', Spiel: 'Gegenstand', Material: 'Gegenstand', Sonstiges: 'Sonstiges' })[a] || 'Bücher';
 const srcsFor = e => isBookCode(e.isbn) ? SOURCES : PRODUCT_SOURCES;
 
 function merge(e) {
@@ -431,10 +476,12 @@ function merge(e) {
   if (!t.title) e.title = tidy(first('title') || e.title || '');
   if (!t.authors) e.authors = tidy(isBookCode(e.isbn) ? (R.g?.authors || R.d?.authors || R.o?.authors || '') : first('authors'));
   if (!t.kat && !isBookCode(e.isbn)) e.kat = first('kat') || 'Sonstiges';
+  e.extent = R.d?.extent || ''; e.printType = R.g?.printType || ''; e.fmt = ((R.m && R.m.kw) || []).join(' ');
   e.publisher = tidy(first('publisher')); e.year = first('year'); e.pages = first('pages');
   e.desc = tidy(isBookCode(e.isbn) ? (R.g?.desc || R.d?.desc || '') : first('desc'));
   const seen = new Set();
   e.kw = keys.flatMap(k => (R[k] && R[k].kw) || []).map(tidy).filter(k => { const l = k.toLowerCase(); if (!k || seen.has(l)) return false; seen.add(l); return true; }).slice(0, 12);
+  if (!t.art) e.art = guessArt(e);
 }
 
 function loadImg(src) {
@@ -543,7 +590,7 @@ function cardHTML(e, withPhotoBtn) {
     (withPhotoBtn ? '<button class="coverBtn' + (!src && !busy ? ' ok' : '') + '" data-cover="' + esc(e.id) + '">' + (src ? (isBookCode(e.isbn) || !e.isbn ? 'Cover ersetzen' : 'Bild ersetzen') : (isBookCode(e.isbn) || !e.isbn ? 'Cover fotografieren' : 'Foto machen')) + '</button>' : '') + '</div>' +
     '<div>' + (e.qty > 1 ? '<div class="stamp">' + esc(e.qty) + '×</div>' : '') +
     '<h2>' + esc(e.title || (busy ? 'Suche …' : '')) + '</h2>' +
-    '<div class="meta">' + esc([e.authors, e.publisher, e.year, e.pages && e.pages + ' S.'].filter(Boolean).join(' · ')) + '<br>' + esc(e.isbn ? (isBookCode(e.isbn) ? 'ISBN ' : 'EAN ') + e.isbn + (isBookCode(e.isbn) ? '' : ' · ' + e.kat) : e.kat) + (e.ort ? ' · ' + esc(e.ort) : '') + '</div>' +
+    '<div class="meta">' + esc([e.authors, e.publisher, e.year, e.pages && e.pages + ' S.'].filter(Boolean).join(' · ')) + '<br>' + (e.art ? '<b>' + esc(e.art) + '</b> · ' : '') + esc(e.isbn ? (isBookCode(e.isbn) ? 'ISBN ' : 'EAN ') + e.isbn + (isBookCode(e.isbn) ? '' : ' · ' + e.kat) : e.kat) + (e.ort ? ' · ' + esc(e.ort) : '') + '</div>' +
     '<div class="desc">' + esc(e.desc || (busy ? '' : (isBookCode(e.isbn) ? 'Keine Beschreibung gefunden.' : ''))) + '</div>' +
     '<div class="kw">' + (e.kw || []).map(k => '<span>' + esc(k) + '</span>').join('') + '</div>' +
     (e.isbn && e.state && Object.keys(e.state).length ? '<div class="src">' + srcsFor(e).map(([k, name]) => {
@@ -571,6 +618,7 @@ function render() {
   $('rows').innerHTML = vis().filter(x => !onlyNoCover || !coverSrc(x)).reverse().map(x =>
     '<tr data-id="' + esc(x.id) + '" class="' + (x.id === selected ? 'sel' : '') + '">' +
     '<td>' + (coverSrc(x) ? '<img alt="" src="' + esc(coverSrc(x)) + '">' : '') + '</td>' +
+    '<td><select data-f="art" aria-label="Art">' + ARTEN.map(a => '<option' + (a === (x.art || '') ? ' selected' : '') + '>' + a + '</option>').join('') + '</select></td>' +
     '<td><input data-f="title" value="' + esc(x.title) + '" aria-label="Titel"></td>' +
     '<td><input data-f="authors" value="' + esc(x.authors) + '" aria-label="Autor"></td>' +
     '<td style="white-space:nowrap">' + esc(x.isbn || '–') + '</td>' +
@@ -584,6 +632,7 @@ $('rows').addEventListener('input', ev => {
   const tr = ev.target.closest('tr'), f = ev.target.dataset.f; if (!tr || !f) return;
   const e = list.find(x => x.id === tr.dataset.id); if (!e) return;
   e[f] = f === 'qty' ? Math.max(1, +ev.target.value || 1) : ev.target.value;
+  if (f === 'art' && !isBookCode(e.isbn) && !(e.touched && e.touched.kat)) e.kat = katFromArt(e.art);
   e.touched = e.touched || {}; e.touched[f] = true; touch(e); save();
   $('sum').textContent = vis().reduce((a, b) => a + (+b.qty || 0), 0);
 });
@@ -595,7 +644,7 @@ $('rows').addEventListener('click', ev => {
 });
 
 /* ---------- Export ---------- */
-const COLS = [['Kategorie', 'kat'], ['Titel', 'title'], ['Autor', 'authors'], ['Verlag', 'publisher'], ['Jahr', 'year'], ['ISBN/EAN', 'isbn'], ['Anzahl', 'qty'], ['Standort', 'ort'], ['Stichwörter', x => (x.kw || []).join(', ')], ['Beschreibung', 'desc'], ['Cover-URL', 'cover']];
+const COLS = [['Art', 'art'], ['Kategorie', 'kat'], ['Titel', 'title'], ['Autor', 'authors'], ['Verlag', 'publisher'], ['Jahr', 'year'], ['Seiten', 'pages'], ['ISBN/EAN', 'isbn'], ['Anzahl', 'qty'], ['Standort', 'ort'], ['Stichwörter', x => (x.kw || []).join(', ')], ['Beschreibung', 'desc'], ['Cover-URL', 'cover']];
 const val = (x, c) => typeof c[1] === 'function' ? c[1](x) : (x[c[1]] ?? '');
 $('csvBtn').onclick = () => {
   const q = v => '"' + String(v).replace(/"/g, '""') + '"';
@@ -618,7 +667,27 @@ $('clearBtn').onclick = () => {
 };
 
 $('manual').onsubmit = ev => { ev.preventDefault(); const v = $('isbnIn').value.trim(); if (v) addIsbn(v); $('isbnIn').value = ''; };
-$('noIsbn').onsubmit = ev => { ev.preventDefault(); const v = $('titleIn').value.trim(); if (v) addManual(v); $('titleIn').value = ''; };
+$('mf-art').innerHTML = ARTEN.map(a => '<option>' + a + '</option>').join('');
+$('manualBtn').onclick = () => {
+  ['title', 'authors', 'publisher', 'year', 'pages', 'kw', 'desc'].forEach(k => { $('mf-' + k).value = ''; });
+  $('mf-art').value = 'Heft'; $('mf-qty').value = 1; $('mf-ort').value = $('ortIn').value.trim();
+  $('mform').hidden = false; document.body.classList.add('lock'); setTimeout(() => $('mf-title').focus(), 50);
+};
+function closeMform() { $('mform').hidden = true; if (!pending) document.body.classList.remove('lock'); }
+$('mfCancel').onclick = closeMform;
+function saveManual() {
+  const title = $('mf-title').value.trim();
+  if (!title) { $('mf-title').focus(); toast('Bitte einen Titel eintragen'); return null; }
+  const art = $('mf-art').value, v = k => tidy($('mf-' + k).value);
+  const e = { id: Date.now() + Math.random().toString(36).slice(2, 6) + 'm', c: Date.now(), u: Date.now(), isbn: '', qty: Math.max(1, +$('mf-qty').value || 1),
+    ort: v('ort'), art, kat: katFromArt(art) === 'Bücher' ? 'Druckmaterial' : katFromArt(art), title, authors: v('authors'), publisher: v('publisher'),
+    year: (v('year').match(/\d{4}/) || [''])[0], pages: (v('pages').match(/\d+/) || [''])[0], kw: v('kw').split(',').map(x => x.trim()).filter(Boolean), desc: $('mf-desc').value.trim(),
+    raw: {}, touched: { title: true, authors: true, art: true, kat: true }, state: {} };
+  list.push(e); selected = e.id; closeMform(); render(); save(); toast('Angelegt: ' + title);
+  return e;
+}
+$('mformIn').onsubmit = ev => { ev.preventDefault(); saveManual(); };
+$('mfPhoto').onclick = () => { const e = saveManual(); if (e) { coverTarget = e.id; $('coverIn').click(); } };
 try { $('ortIn').value = localStorage.getItem(KEY + '-ort') || ''; } catch (e) {}
 $('ortIn').oninput = () => { try { localStorage.setItem(KEY + '-ort', $('ortIn').value); } catch (e) {} };
 
@@ -1194,6 +1263,9 @@ $('cropOk').onclick = () => {
 
 // alte Titel mit Steuerzeichen reparieren (erst hier, wenn tidy() existiert)
 list.forEach(x => { if (x.title && /[\u0080-\u009F\uFFFD]/.test(x.title)) { x.title = tidy(x.title); x.u = Date.now(); } });
+// Art nachträglich für alle bisherigen Einträge bestimmen
+list.forEach(x => { if (!x.deleted && !x.art) { x.art = guessArt(x); x.u = Date.now(); } });
+if (list.some(x => x.u > Date.now() - 2000)) save();
 render();
 sync();
 }
