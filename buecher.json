@@ -5468,5 +5468,30 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796297498140k4d8m-1796297646902.jpg"
+ },
+ {
+  "id": "1796297742471jl1pm",
+  "c": 1796297742471,
+  "u": 1796297742471,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Noten",
+  "kat": "Druckmaterial",
+  "title": "Die Zeit färbe.",
+  "authors": "",
+  "publisher": "Strube Verlag",
+  "year": "1999",
+  "pages": "230",
+  "kw": [
+   "Lieder"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
