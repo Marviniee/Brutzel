@@ -5441,5 +5441,30 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796297349809awo7m-1796297366979.jpg"
+ },
+ {
+  "id": "1796297498140k4d8m",
+  "c": 1796297498140,
+  "u": 1796297498140,
+  "isbn": "",
+  "qty": 28,
+  "ort": "",
+  "art": "Noten",
+  "kat": "Druckmaterial",
+  "title": "Troubadour für Gott",
+  "authors": "Kolping Bildungswerk",
+  "publisher": "",
+  "year": "1991",
+  "pages": "752",
+  "kw": [
+   "Liederbuch"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
