@@ -5868,5 +5868,30 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/17962989932896xxjm-1796299025953.jpg"
+ },
+ {
+  "id": "1796299176517pqhwm",
+  "c": 1796299176517,
+  "u": 1796299176517,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Sonstiges",
+  "kat": "Sonstiges",
+  "title": "Schulung zum Schutz vor sexualisierter Gewalt",
+  "authors": "BDKJ",
+  "publisher": "",
+  "year": "",
+  "pages": "2015",
+  "kw": [
+   "Prävention"
+  ],
+  "desc": "Ordner",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
