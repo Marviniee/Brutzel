@@ -5312,5 +5312,28 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/17962967790852p2vm-1796296841721.jpg"
+ },
+ {
+  "id": "1796296915073gsn4m",
+  "c": 1796296915074,
+  "u": 1796296915074,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Karten",
+  "kat": "Druckmaterial",
+  "title": "Gebete für Zeltlager und Ferienfreizeiten",
+  "authors": "Melanie Jacobi",
+  "publisher": "Bin Bosco",
+  "year": "2016",
+  "pages": "30",
+  "kw": [],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
