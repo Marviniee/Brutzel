@@ -5472,7 +5472,7 @@
  {
   "id": "1796297742471jl1pm",
   "c": 1796297742471,
-  "u": 1796297742471,
+  "u": 1796297761131,
   "isbn": "",
   "qty": 1,
   "ort": "",
@@ -5491,7 +5491,9 @@
    "title": true,
    "authors": true,
    "art": true,
-   "kat": true
-  }
+   "kat": true,
+   "cover": true
+  },
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796297742471jl1pm-1796297758836.jpg"
  }
 ]
