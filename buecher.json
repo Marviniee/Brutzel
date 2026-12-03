@@ -5626,5 +5626,30 @@
   "art": "Buch",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783776100273-1796298173464.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796298178748fnet",
+  "c": 1796298178748,
+  "u": 1796298204117,
+  "isbn": "9783776100280",
+  "qty": 1,
+  "ort": "",
+  "kat": "Bücher",
+  "title": "Suchen und Finden",
+  "authors": "",
+  "kw": [],
+  "touched": {
+   "cover": true
+  },
+  "extent": "175 S.",
+  "printType": "",
+  "fmt": "",
+  "publisher": "Verl. Haus Altenberg",
+  "year": "1996",
+  "pages": "175",
+  "desc": "",
+  "art": "Buch",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783776100280-1796298202150.jpg",
+  "coverOther": true
  }
 ]
