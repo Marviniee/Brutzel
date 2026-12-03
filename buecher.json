@@ -263,7 +263,7 @@
  {
   "id": "1796204469496uzbv",
   "c": 1796204469496,
-  "u": 1796204478551,
+  "u": 1796295657468,
   "isbn": "9783761559406",
   "qty": 1,
   "ort": "",
@@ -282,12 +282,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3761559402.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796204501133xrpz",
   "c": 1796204501133,
-  "u": 1796204505037,
+  "u": 1796295657468,
   "isbn": "9783769815313",
   "qty": 1,
   "ort": "",
@@ -305,12 +306,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769815319.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796204563607b6zs",
   "c": 1796204563607,
-  "u": 1796204568062,
+  "u": 1796295657468,
   "isbn": "9783761557549",
   "qty": 1,
   "ort": "",
@@ -328,12 +330,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/376155754X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796204578892pwga",
   "c": 1796204578892,
-  "u": 1796204580877,
+  "u": 1796295657468,
   "isbn": "9783761554654",
   "qty": 1,
   "ort": "",
@@ -350,12 +353,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3761554656.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796204587944dh07",
   "c": 1796204587944,
-  "u": 1796204590082,
+  "u": 1796295657468,
   "isbn": "9783761560037",
   "qty": 1,
   "ort": "",
@@ -372,12 +376,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3761560036.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962047298538wwh",
   "c": 1796204729853,
-  "u": 1796204733830,
+  "u": 1796295657468,
   "isbn": "9783866872592",
   "qty": 1,
   "ort": "",
@@ -394,12 +399,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866872593.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796204739544fvve",
   "c": 1796204739544,
-  "u": 1796204741999,
+  "u": 1796295657468,
   "isbn": "9783866871793",
   "qty": 1,
   "ort": "",
@@ -418,12 +424,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866871791.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796204771296zdkl",
   "c": 1796204771296,
-  "u": 1796204777416,
+  "u": 1796295657468,
   "isbn": "9783866871014",
   "qty": 1,
   "ort": "",
@@ -441,12 +448,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866871015.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796204781130q8r0",
   "c": 1796204781130,
-  "u": 1796204786840,
+  "u": 1796295657468,
   "isbn": "9783776101317",
   "qty": 1,
   "ort": "",
@@ -460,12 +468,13 @@
   "pages": "",
   "desc": "Mit dem vierten Band \"Gruppenstunden\" der Reihe \"Suchen und Finden\" erscheint eine neue Zusammenstellung hilfreicher und wertvoller Anregungen für die Gruppenarbeit mit Ministrantinnen und Ministranten. 28 fix und fertige Gruppenstunden zu den Themen Bibel, Kirchenjahr, Liturgie, Identität und Freizeit sorgen für Abwechslung und setzen neue Impulse in der Arbeit mit Kindern und Jugendlichen.",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3776101318.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796204793819hs36",
   "c": 1796204793819,
-  "u": 1796204804157,
+  "u": 1796295657468,
   "isbn": "9783625176466",
   "qty": 1,
   "ort": "",
@@ -482,12 +491,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3625176467.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796204840044pt7a",
   "c": 1796204840044,
-  "u": 1796204847232,
+  "u": 1796295657468,
   "isbn": "9783772483899",
   "qty": 1,
   "ort": "",
@@ -501,12 +511,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3772483895.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962049476164o1x",
   "c": 1796204947616,
-  "u": 1796204950537,
+  "u": 1796295657468,
   "isbn": "9783776102789",
   "qty": 1,
   "ort": "",
@@ -530,12 +541,13 @@
   "pages": 363,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3776102780.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179620495478371ce",
   "c": 1796204954783,
-  "u": 1796204960301,
+  "u": 1796295657468,
   "isbn": "9783423050067",
   "qty": 1,
   "ort": "",
@@ -558,12 +570,13 @@
   "pages": 805,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3423050063.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796204964922bjeq",
   "c": 1796204964922,
-  "u": 1796205030607,
+  "u": 1796295657468,
   "isbn": "9783423050081",
   "qty": 1,
   "ort": "",
@@ -588,12 +601,13 @@
   "pages": 485,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/342305008X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205034455f4s1",
   "c": 1796205034455,
-  "u": 1796205043434,
+  "u": 1796295657468,
   "isbn": "9783429029760",
   "qty": 1,
   "ort": "",
@@ -612,12 +626,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3429029767.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205053420rzez",
   "c": 1796205053420,
-  "u": 1796205056900,
+  "u": 1796295657468,
   "isbn": "9783779902652",
   "qty": 1,
   "ort": "",
@@ -636,12 +651,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3779902656.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205080238a3fi",
   "c": 1796205080238,
-  "u": 1796205083613,
+  "u": 1796295657468,
   "isbn": "9783771811426",
   "qty": 1,
   "ort": "",
@@ -660,12 +676,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3771811422.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205089627mjuq",
   "c": 1796205089627,
-  "u": 1796205091897,
+  "u": 1796295657468,
   "isbn": "9783621276795",
   "qty": 1,
   "ort": "",
@@ -681,12 +698,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3621276793.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205095894z9xs",
   "c": 1796205095894,
-  "u": 1796205097615,
+  "u": 1796295657468,
   "isbn": "9783725208043",
   "qty": 1,
   "ort": "",
@@ -702,12 +720,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3725208042.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205250646xe71",
   "c": 1796205250646,
-  "u": 1796205289390,
+  "u": 1796295657468,
   "isbn": "9783796606137",
   "qty": 1,
   "ort": "",
@@ -726,12 +745,13 @@
   "pages": 239,
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783796606137-1796205287302.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205293419nsho",
   "c": 1796205293419,
-  "u": 1796205297273,
+  "u": 1796295657468,
   "isbn": "9783866870444",
   "qty": 1,
   "ort": "",
@@ -752,12 +772,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866870442.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205303004g6cg",
   "c": 1796205303004,
-  "u": 1796205306555,
+  "u": 1796295657468,
   "isbn": "9783451284823",
   "qty": 1,
   "ort": "",
@@ -777,12 +798,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451284820.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205310889fy05",
   "c": 1796205310889,
-  "u": 1796205312728,
+  "u": 1796295657468,
   "isbn": "9783497019359",
   "qty": 1,
   "ort": "",
@@ -800,12 +822,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3497019356.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962053160296r2o",
   "c": 1796205316029,
-  "u": 1796205318295,
+  "u": 1796295657468,
   "isbn": "9783725208067",
   "qty": 1,
   "ort": "",
@@ -822,12 +845,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3725208069.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205325191s194",
   "c": 1796205325191,
-  "u": 1796205328511,
+  "u": 1796295657468,
   "isbn": "9783725206568",
   "qty": 1,
   "ort": "",
@@ -845,12 +869,13 @@
   "pages": 141,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3725206562.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962053324623frh",
   "c": 1796205332462,
-  "u": 1796205335729,
+  "u": 1796295657468,
   "isbn": "9783870925840",
   "qty": 1,
   "ort": "",
@@ -868,12 +893,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3870925841.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205378649wggu",
   "c": 1796205378649,
-  "u": 1796205382686,
+  "u": 1796295657468,
   "isbn": "9783780058225",
   "qty": 1,
   "ort": "",
@@ -887,12 +913,13 @@
   "pages": 200,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3780058227.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205388651mz9f",
   "c": 1796205388651,
-  "u": 1796205393504,
+  "u": 1796295657468,
   "isbn": "9783780049605",
   "qty": 1,
   "ort": "",
@@ -906,12 +933,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3780049600.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962053973194ibt",
   "c": 1796205397319,
-  "u": 1796205399375,
+  "u": 1796295657468,
   "isbn": "9783779921257",
   "qty": 1,
   "ort": "",
@@ -929,12 +957,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3779921251.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205420994epdj",
   "c": 1796205420995,
-  "u": 1796205425355,
+  "u": 1796295657468,
   "isbn": "9783867020312",
   "qty": 1,
   "ort": "",
@@ -953,12 +982,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3867020310.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205430033lmxz",
   "c": 1796205430033,
-  "u": 1796205432417,
+  "u": 1796295657468,
   "isbn": "9783940562869",
   "qty": 1,
   "ort": "",
@@ -972,12 +1002,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3940562866.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205435234qz0p",
   "c": 1796205435234,
-  "u": 1796205437319,
+  "u": 1796295657468,
   "isbn": "9783451788888",
   "qty": 1,
   "ort": "",
@@ -991,12 +1022,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451788888.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205442518slvm",
   "c": 1796205442518,
-  "u": 1796205444872,
+  "u": 1796295657468,
   "isbn": "9783931902247",
   "qty": 1,
   "ort": "",
@@ -1015,12 +1047,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3931902242.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205451987u5yk",
   "c": 1796205451987,
-  "u": 1796205454424,
+  "u": 1796295657468,
   "isbn": "9783931902353",
   "qty": 1,
   "ort": "",
@@ -1039,12 +1072,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3931902358.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962054592544nm7",
   "c": 1796205459254,
-  "u": 1796205461426,
+  "u": 1796295657468,
   "isbn": "9783925169786",
   "qty": 1,
   "ort": "",
@@ -1068,12 +1102,13 @@
   "pages": 125,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3925169784.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962054659066km3",
   "c": 1796205465906,
-  "u": 1796205468591,
+  "u": 1796295657468,
   "isbn": "9783931902117",
   "qty": 1,
   "ort": "",
@@ -1087,12 +1122,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3931902110.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205473424muz7",
   "c": 1796205473424,
-  "u": 1796205475044,
+  "u": 1796295657468,
   "isbn": "9783925169434",
   "qty": 1,
   "ort": "",
@@ -1106,12 +1142,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3925169431.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205482742d51o",
   "c": 1796205482742,
-  "u": 1796205485130,
+  "u": 1796295657468,
   "isbn": "9783931902155",
   "qty": 1,
   "ort": "",
@@ -1129,12 +1166,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3931902153.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205539564xkjk",
   "c": 1796205539564,
-  "u": 1796205541735,
+  "u": 1796295657468,
   "isbn": "9783931902056",
   "qty": 1,
   "ort": "",
@@ -1153,12 +1191,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3931902056.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205604271zqwv",
   "c": 1796205604271,
-  "u": 1796205606671,
+  "u": 1796295657468,
   "isbn": "9783845832258",
   "qty": 1,
   "ort": "",
@@ -1172,12 +1211,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3845832258.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205645815qtge",
   "c": 1796205645815,
-  "u": 1796205649144,
+  "u": 1796295657468,
   "isbn": "9783451272189",
   "qty": 1,
   "ort": "",
@@ -1194,12 +1234,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451272180.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205654591uibl",
   "c": 1796205654591,
-  "u": 1796205658162,
+  "u": 1796295657468,
   "isbn": "9783766601179",
   "qty": 1,
   "ort": "",
@@ -1216,12 +1257,13 @@
   "pages": 135,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3766601172.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205664793qzia",
   "c": 1796205664793,
-  "u": 1796205669233,
+  "u": 1796295657468,
   "isbn": "9783786721192",
   "qty": 1,
   "ort": "",
@@ -1239,12 +1281,13 @@
   "pages": 136,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/378672119X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962056739797izk",
   "c": 1796205673979,
-  "u": 1796205676104,
+  "u": 1796295657468,
   "isbn": "9783766602015",
   "qty": 1,
   "ort": "",
@@ -1260,7 +1303,8 @@
   "pages": 383,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3766602012.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205699303vcqj",
@@ -1287,7 +1331,7 @@
  {
   "id": "1796205788567oa26",
   "c": 1796205788567,
-  "u": 1796205792123,
+  "u": 1796295657468,
   "isbn": "9783796617492",
   "qty": 1,
   "ort": "",
@@ -1306,12 +1350,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3796617492.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205813543j5k1",
   "c": 1796205813543,
-  "u": 1796205821397,
+  "u": 1796295657468,
   "isbn": "9783442311439",
   "qty": 1,
   "ort": "",
@@ -1335,12 +1380,13 @@
   "pages": 397,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3442311438.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205906812wv1m",
   "c": 1796205906812,
-  "u": 1796205909969,
+  "u": 1796295657468,
   "isbn": "9783866872028",
   "qty": 1,
   "ort": "",
@@ -1361,12 +1407,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/386687202X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205965510z50p",
   "c": 1796205965510,
-  "u": 1796205969373,
+  "u": 1796295657468,
   "isbn": "9783440119266",
   "qty": 1,
   "ort": "",
@@ -1385,12 +1432,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3440119262.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205973002q4ng",
   "c": 1796205973002,
-  "u": 1796205975224,
+  "u": 1796295657468,
   "isbn": "9783799515313",
   "qty": 1,
   "ort": "",
@@ -1404,12 +1452,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3799515313.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205987451knfv",
   "c": 1796205987451,
-  "u": 1796205989584,
+  "u": 1796295657468,
   "isbn": "9783866871489",
   "qty": 1,
   "ort": "",
@@ -1427,12 +1476,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866871481.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796205995981vefn",
   "c": 1796205995981,
-  "u": 1796205999119,
+  "u": 1796295657468,
   "isbn": "9783779909743",
   "qty": 1,
   "ort": "",
@@ -1450,12 +1500,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/377990974X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206019445dpnm",
   "c": 1796206019445,
-  "u": 1796206022306,
+  "u": 1796295657468,
   "isbn": "9783946658337",
   "qty": 1,
   "ort": "",
@@ -1469,12 +1520,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3946658334.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962060319378wqa",
   "c": 1796206031937,
-  "u": 1796206035958,
+  "u": 1796295657468,
   "isbn": "9783407831958",
   "qty": 1,
   "ort": "",
@@ -1488,12 +1540,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3407831951.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206039171fbco",
   "c": 1796206039171,
-  "u": 1796206042508,
+  "u": 1796295657468,
   "isbn": "9783845834474",
   "qty": 1,
   "ort": "",
@@ -1507,12 +1560,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3845834471.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206109237j3u5",
   "c": 1796206109237,
-  "u": 1796206113038,
+  "u": 1796295657468,
   "isbn": "9783742315281",
   "qty": 1,
   "ort": "",
@@ -1528,12 +1582,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3742315285.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206129595c5e5",
   "c": 1796206129595,
-  "u": 1796206132148,
+  "u": 1796295657468,
   "isbn": "9783407365682",
   "qty": 1,
   "ort": "",
@@ -1551,12 +1606,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3407365683.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206136708v7cs",
   "c": 1796206136708,
-  "u": 1796206140983,
+  "u": 1796295657468,
   "isbn": "9783769821819",
   "qty": 1,
   "ort": "",
@@ -1575,12 +1631,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769821815.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206149415tyyi",
   "c": 1796206149415,
-  "u": 1796206151833,
+  "u": 1796295657468,
   "isbn": "9783866870826",
   "qty": 1,
   "ort": "",
@@ -1594,12 +1651,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866870825.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179620617819391f7",
   "c": 1796206178193,
-  "u": 1796206207074,
+  "u": 1796295657468,
   "isbn": "9783929176124",
   "qty": 1,
   "ort": "",
@@ -1615,12 +1673,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783929176124-1796206204957.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206214558nwlj",
   "c": 1796206214558,
-  "u": 1796206219143,
+  "u": 1796295657468,
   "isbn": "9783725206902",
   "qty": 1,
   "ort": "",
@@ -1639,12 +1698,13 @@
   "pages": 128,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3725206902.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206230907uutn",
   "c": 1796206230907,
-  "u": 1796206234230,
+  "u": 1796295657468,
   "isbn": "9783466365098",
   "qty": 1,
   "ort": "",
@@ -1658,12 +1718,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466365090.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962062428278ip2",
   "c": 1796206242827,
-  "u": 1796206271907,
+  "u": 1796295657468,
   "isbn": "9783925169489",
   "qty": 1,
   "ort": "",
@@ -1683,12 +1744,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783925169489-1796206270062.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206271857iotw",
   "c": 1796206271857,
-  "u": 1796206275860,
+  "u": 1796295657468,
   "isbn": "9783466365050",
   "qty": 1,
   "ort": "",
@@ -1706,12 +1768,13 @@
   "pages": 189,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466365058.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179620628014187xg",
   "c": 1796206280141,
-  "u": 1796206283194,
+  "u": 1796295657468,
   "isbn": "9783769812886",
   "qty": 1,
   "ort": "",
@@ -1728,12 +1791,13 @@
   "pages": 192,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769812883.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206286725xh30",
   "c": 1796206286725,
-  "u": 1796206288564,
+  "u": 1796295657468,
   "isbn": "9783460325784",
   "qty": 1,
   "ort": "",
@@ -1750,12 +1814,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/346032578X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179620629219209vb",
   "c": 1796206292192,
-  "u": 1796206294779,
+  "u": 1796295657468,
   "isbn": "9783460325777",
   "qty": 1,
   "ort": "",
@@ -1774,12 +1839,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460325771.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206309737xbnv",
   "c": 1796206309737,
-  "u": 1796206312687,
+  "u": 1796295657468,
   "isbn": "9783780058096",
   "qty": 1,
   "ort": "",
@@ -1799,12 +1865,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/378005809X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206324936q376",
   "c": 1796206324936,
-  "u": 1796206328358,
+  "u": 1796295657468,
   "isbn": "9783766605283",
   "qty": 1,
   "ort": "",
@@ -1823,12 +1890,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3766605283.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206341735yuc5",
   "c": 1796206341735,
-  "u": 1796206343528,
+  "u": 1796295657468,
   "isbn": "9783893925315",
   "qty": 1,
   "ort": "",
@@ -1842,12 +1910,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3893925317.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206347852xv7b",
   "c": 1796206347852,
-  "u": 1796206352021,
+  "u": 1796295657468,
   "isbn": "9783466363834",
   "qty": 1,
   "ort": "",
@@ -1865,12 +1934,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466363837.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962063552493o6n",
   "c": 1796206355249,
-  "u": 1796206363867,
+  "u": 1796295657468,
   "isbn": "9783725205851",
   "qty": 1,
   "ort": "",
@@ -1887,12 +1957,13 @@
   "pages": 98,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/372520585X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179620640451690ka",
   "c": 1796206404516,
-  "u": 1796206408344,
+  "u": 1796295657468,
   "isbn": "9783769812107",
   "qty": 1,
   "ort": "",
@@ -1908,12 +1979,13 @@
   "pages": 152,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769812107.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179620645101536ym",
   "c": 1796206451015,
-  "u": 1796206455494,
+  "u": 1796295657468,
   "isbn": "9783866861978",
   "qty": 1,
   "ort": "",
@@ -1931,12 +2003,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866861974.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206483636fy87",
   "c": 1796206483636,
-  "u": 1796206487844,
+  "u": 1796295657468,
   "isbn": "9783702228248",
   "qty": 1,
   "ort": "",
@@ -1955,12 +2028,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3702228241.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206491334iqcx",
   "c": 1796206491334,
-  "u": 1796206494501,
+  "u": 1796295657468,
   "isbn": "9783874077262",
   "qty": 1,
   "ort": "",
@@ -1980,12 +2054,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3874077268.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206510285az57",
   "c": 1796206510286,
-  "u": 1796206512948,
+  "u": 1796295657468,
   "isbn": "9783769814514",
   "qty": 1,
   "ort": "",
@@ -2004,12 +2079,13 @@
   "pages": "",
   "desc": "Fantasiereisen beinhalten Elemente des autogenen Trainings und sind inzwischen eine anerkannte und beliebte Methode in der Gruppenarbeit. Mit diesen neuen, originellen Fantasiereisen werden die Teilnehmer auf zwanglose Weise zu Selbstreflexion angeregt, für bestimmte Themen sensibilisiert, in ihrer Kreativität gefördert oder einfach nur zu Entpannung oder Konzentration geführt. Ein unerschöpflicher Fundus für jeden Gruppenleiter in Jugend- und Erwachsenenbildung mit zahlreichen Tipps zur pädagogischen Weiterarbeit.",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769814517.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206589477epwu",
   "c": 1796206589477,
-  "u": 1796206592240,
+  "u": 1796295657468,
   "isbn": "9783466347629",
   "qty": 1,
   "ort": "",
@@ -2023,12 +2099,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466347629.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206627825dxbn",
   "c": 1796206627825,
-  "u": 1796206634497,
+  "u": 1796295657468,
   "isbn": "9783800659296",
   "qty": 1,
   "ort": "",
@@ -2042,12 +2119,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3800659298.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206638127miyd",
   "c": 1796206638127,
-  "u": 1796206640030,
+  "u": 1796295657468,
   "isbn": "9783725209804",
   "qty": 1,
   "ort": "",
@@ -2065,12 +2143,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3725209804.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206654349g4w5",
   "c": 1796206654349,
-  "u": 1796206658401,
+  "u": 1796295657468,
   "isbn": "9783949617010",
   "qty": 1,
   "ort": "",
@@ -2084,12 +2163,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3949617019.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206666499fq2m",
   "c": 1796206666499,
-  "u": 1796206669470,
+  "u": 1796295657468,
   "isbn": "9783451611117",
   "qty": 1,
   "ort": "",
@@ -2107,12 +2187,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451611112.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962066732162u4p",
   "c": 1796206673216,
-  "u": 1796206676020,
+  "u": 1796295657468,
   "isbn": "9783451055652",
   "qty": 1,
   "ort": "",
@@ -2131,12 +2212,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451055651.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962066798014d2k",
   "c": 1796206679801,
-  "u": 1796206682087,
+  "u": 1796295657468,
   "isbn": "9781726875790",
   "qty": 1,
   "ort": "",
@@ -2150,12 +2232,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/1726875792.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206756151lcu4",
   "c": 1796206756151,
-  "u": 1796206775855,
+  "u": 1796295657468,
   "isbn": "9783866872905",
   "qty": 1,
   "ort": "",
@@ -2169,12 +2252,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3866872909.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796206872981nu8i",
   "c": 1796206872981,
-  "u": 1796206942200,
+  "u": 1796295657468,
   "isbn": "4260193530074",
   "qty": 1,
   "ort": "",
@@ -2190,12 +2274,13 @@
   "year": "",
   "pages": "",
   "desc": "",
-  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/4260193530074-1796206909958.jpg"
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/4260193530074-1796206909958.jpg",
+  "art": "Material"
  },
  {
   "id": "1796207040803tzdf",
   "c": 1796207040803,
-  "u": 1796207044419,
+  "u": 1796295657468,
   "isbn": "9783922283300",
   "qty": 1,
   "ort": "",
@@ -2209,12 +2294,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3922283306.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962070485508wxb",
   "c": 1796207048550,
-  "u": 1796207053387,
+  "u": 1796295657468,
   "isbn": "9783776102758",
   "qty": 1,
   "ort": "",
@@ -2233,12 +2319,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3776102756.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962071085515ucn",
   "c": 1796207108551,
-  "u": 1796207206006,
+  "u": 1796295657468,
   "isbn": "9783869282053",
   "qty": 1,
   "ort": "",
@@ -2260,12 +2347,13 @@
   "pages": 71,
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783869282053-1796207203987.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796207228386jncn",
   "c": 1796207228386,
-  "u": 1796208069604,
+  "u": 1796295657468,
   "isbn": "9783865460417",
   "qty": 2,
   "ort": "",
@@ -2283,12 +2371,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3865460410.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796207240237chuo",
   "c": 1796207240237,
-  "u": 1796207244163,
+  "u": 1796295657468,
   "isbn": "9783925499982",
   "qty": 1,
   "ort": "",
@@ -2307,12 +2396,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3925499989.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962072726835kdj",
   "c": 1796207272683,
-  "u": 1796207549247,
+  "u": 1796295657468,
   "isbn": "9783869281506",
   "qty": 2,
   "ort": "",
@@ -2326,12 +2416,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3869281502.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796207433639trhd",
   "c": 1796207433639,
-  "u": 1796207436208,
+  "u": 1796295657468,
   "isbn": "9783579082400",
   "qty": 1,
   "ort": "",
@@ -2345,12 +2436,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/357908240X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796207537069ya1l",
   "c": 1796207537069,
-  "u": 1796207539361,
+  "u": 1796295657468,
   "isbn": "9783834603319",
   "qty": 1,
   "ort": "",
@@ -2371,12 +2463,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3834603317.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796207742483rmr8",
   "c": 1796207742483,
-  "u": 1796209340222,
+  "u": 1796295657468,
   "isbn": "9783796616136",
   "qty": 2,
   "ort": "",
@@ -2390,12 +2483,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3796616135.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962077702643g06",
   "c": 1796207770264,
-  "u": 1796207773626,
+  "u": 1796295657468,
   "isbn": "9783429055257",
   "qty": 1,
   "ort": "",
@@ -2413,12 +2507,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3429055253.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796207780091zdb1",
   "c": 1796207780091,
-  "u": 1796207783563,
+  "u": 1796295657468,
   "isbn": "9782850401855",
   "qty": 1,
   "ort": "",
@@ -2432,12 +2527,13 @@
   "pages": 208,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/2850401854.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796207804028sc4d",
   "c": 1796207804028,
-  "u": 1796207808497,
+  "u": 1796295657468,
   "isbn": "9783451276835",
   "qty": 1,
   "ort": "",
@@ -2451,12 +2547,13 @@
   "pages": 64,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451276836.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Heft"
  },
  {
   "id": "1796207904459d4c1",
   "c": 1796207904459,
-  "u": 1796207923209,
+  "u": 1796295657468,
   "isbn": "9783922283249",
   "qty": 1,
   "ort": "",
@@ -2472,12 +2569,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783922283249-1796207921008.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796207944633s4k4",
   "c": 1796207944633,
-  "u": 1796207977903,
+  "u": 1796295657468,
   "isbn": "9783922283232",
   "qty": 1,
   "ort": "",
@@ -2493,12 +2591,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783922283232-1796207975432.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962079812184u9s",
   "c": 1796207981218,
-  "u": 1796215035094,
+  "u": 1796295657468,
   "isbn": "9783929176506",
   "qty": 2,
   "ort": "",
@@ -2514,12 +2613,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783929176506-1796208011068.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208013462pv67",
   "c": 1796208013462,
-  "u": 1796208016613,
+  "u": 1796295657468,
   "isbn": "9783796610349",
   "qty": 1,
   "ort": "",
@@ -2533,12 +2633,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/379661034X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179620802286360my",
   "c": 1796208022863,
-  "u": 1796208043633,
+  "u": 1796295657468,
   "isbn": "9783784031675",
   "qty": 1,
   "ort": "",
@@ -2554,12 +2655,13 @@
   "pages": 112,
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783784031675-1796208041499.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962083243311puw",
   "c": 1796208324331,
-  "u": 1796208355949,
+  "u": 1796295657468,
   "isbn": "9783766699084",
   "qty": 1,
   "ort": "",
@@ -2575,12 +2677,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783766699084-1796208353951.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962083580939wut",
   "c": 1796208358093,
-  "u": 1796208360715,
+  "u": 1796295657468,
   "isbn": "9783460280410",
   "qty": 1,
   "ort": "",
@@ -2594,12 +2697,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460280417.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208379501cdd5",
   "c": 1796208379501,
-  "u": 1796208381869,
+  "u": 1796295657468,
   "isbn": "9783451713514",
   "qty": 1,
   "ort": "",
@@ -2613,12 +2717,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451713519.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208385602vv2x",
   "c": 1796208385602,
-  "u": 1796208414334,
+  "u": 1796295657468,
   "isbn": "9783629010803",
   "qty": 1,
   "ort": "",
@@ -2634,12 +2739,13 @@
   "pages": 144,
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783629010803-1796208412337.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962084152477ibe",
   "c": 1796208415247,
-  "u": 1796208450444,
+  "u": 1796295657468,
   "isbn": "9783927349315",
   "qty": 1,
   "ort": "",
@@ -2658,12 +2764,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783927349315-1796208448102.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208449308nx4q",
   "c": 1796208449308,
-  "u": 1796208454094,
+  "u": 1796295657468,
   "isbn": "9783522304436",
   "qty": 1,
   "ort": "",
@@ -2677,12 +2784,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3522304438.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208456625fmak",
   "c": 1796208456625,
-  "u": 1796208459463,
+  "u": 1796295657468,
   "isbn": "9783769810127",
   "qty": 1,
   "ort": "",
@@ -2701,12 +2809,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769810120.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208462908sqa4",
   "c": 1796208462908,
-  "u": 1796208465529,
+  "u": 1796295657468,
   "isbn": "9783957340467",
   "qty": 1,
   "ort": "",
@@ -2720,12 +2829,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3957340462.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208523766fji6",
   "c": 1796208523766,
-  "u": 1796208527299,
+  "u": 1796295657468,
   "isbn": "9783466364268",
   "qty": 1,
   "ort": "",
@@ -2739,12 +2849,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466364264.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208531513iuak",
   "c": 1796208531513,
-  "u": 1796208535073,
+  "u": 1796295657468,
   "isbn": "9783451260964",
   "qty": 1,
   "ort": "",
@@ -2763,12 +2874,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451260964.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208574563ikus",
   "c": 1796208574564,
-  "u": 1796208577697,
+  "u": 1796295657468,
   "isbn": "9783766603166",
   "qty": 1,
   "ort": "",
@@ -2787,12 +2899,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3766603167.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962085798315p6p",
   "c": 1796208579831,
-  "u": 1796208607451,
+  "u": 1796295657468,
   "isbn": "9783769807707",
   "qty": 1,
   "ort": "",
@@ -2813,12 +2926,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783769807707-1796208605256.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208607211vtdq",
   "c": 1796208607211,
-  "u": 1796208621716,
+  "u": 1796295657468,
   "isbn": "9783460280434",
   "qty": 1,
   "ort": "",
@@ -2836,12 +2950,13 @@
   "pages": "",
   "desc": "Im Umschlag eingearbeitete Drehscheibe",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460280433.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208647385bn7k",
   "c": 1796208647385,
-  "u": 1796208652286,
+  "u": 1796295657468,
   "isbn": "9783429037765",
   "qty": 1,
   "ort": "",
@@ -2859,12 +2974,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/342903776X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208660846i1tf",
   "c": 1796208660846,
-  "u": 1796208666851,
+  "u": 1796295657468,
   "isbn": "9783769821659",
   "qty": 1,
   "ort": "",
@@ -2884,12 +3000,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769821653.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208671731ogo1",
   "c": 1796208671731,
-  "u": 1796208676101,
+  "u": 1796295657468,
   "isbn": "9783451268649",
   "qty": 1,
   "ort": "",
@@ -2905,12 +3022,13 @@
   "pages": 94,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451268647.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208760488fg6p",
   "c": 1796208760488,
-  "u": 1796208764692,
+  "u": 1796295657468,
   "isbn": "9783451713859",
   "qty": 1,
   "ort": "",
@@ -2924,12 +3042,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451713853.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208777942bl1r",
   "c": 1796208777942,
-  "u": 1796208782896,
+  "u": 1796295657468,
   "isbn": "9783870925444",
   "qty": 1,
   "ort": "",
@@ -2948,12 +3067,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3870925442.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208787277s5nh",
   "c": 1796208787277,
-  "u": 1796208795333,
+  "u": 1796295657468,
   "isbn": "9783894454845",
   "qty": 1,
   "ort": "",
@@ -2980,12 +3100,13 @@
   "pages": 254,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3894454849.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179620882146734vx",
   "c": 1796208821467,
-  "u": 1796208865305,
+  "u": 1796295657468,
   "isbn": "9783894032531",
   "qty": 1,
   "ort": "",
@@ -3001,12 +3122,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783894032531-1796208863307.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208872830s1wg",
   "c": 1796208872830,
-  "u": 1796208876696,
+  "u": 1796295657468,
   "isbn": "9783769820188",
   "qty": 1,
   "ort": "",
@@ -3025,12 +3147,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769820185.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208880493w1ug",
   "c": 1796208880493,
-  "u": 1796208884914,
+  "u": 1796295657468,
   "isbn": "9783821835693",
   "qty": 1,
   "ort": "",
@@ -3044,12 +3167,13 @@
   "pages": 95,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3821835699.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Landkarte"
  },
  {
   "id": "17962089717074z9h",
   "c": 1796208971707,
-  "u": 1796208975861,
+  "u": 1796295657468,
   "isbn": "9783761559291",
   "qty": 1,
   "ort": "",
@@ -3068,12 +3192,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3761559291.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796208979774uwbm",
   "c": 1796208979774,
-  "u": 1796208982327,
+  "u": 1796295657468,
   "isbn": "9783451296352",
   "qty": 1,
   "ort": "",
@@ -3089,12 +3214,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451296357.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179620898615999jt",
   "c": 1796208986159,
-  "u": 1796209030736,
+  "u": 1796295657468,
   "isbn": "9783843613378",
   "qty": 2,
   "ort": "",
@@ -3108,12 +3234,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3843613370.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Kalender"
  },
  {
   "id": "1796209000512etnl",
   "c": 1796209000512,
-  "u": 1796209003581,
+  "u": 1796295657468,
   "isbn": "9783843612692",
   "qty": 1,
   "ort": "",
@@ -3127,12 +3254,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3843612692.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209007330vx5d",
   "c": 1796209007330,
-  "u": 1796209043742,
+  "u": 1796295657468,
   "isbn": "9783843611572",
   "qty": 2,
   "ort": "",
@@ -3146,12 +3274,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3843611572.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Kalender"
  },
  {
   "id": "1796209014214lmbm",
   "c": 1796209014214,
-  "u": 1796209018534,
+  "u": 1796295657468,
   "isbn": "9783843610810",
   "qty": 1,
   "ort": "",
@@ -3165,12 +3294,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3843610819.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Kalender"
  },
  {
   "id": "1796209055538qb03",
   "c": 1796209055538,
-  "u": 1796209059910,
+  "u": 1796295657468,
   "isbn": "9783761561324",
   "qty": 1,
   "ort": "",
@@ -3184,12 +3314,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3761561326.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209097537hoiz",
   "c": 1796209097537,
-  "u": 1796209101191,
+  "u": 1796295657468,
   "isbn": "9783460200135",
   "qty": 1,
   "ort": "",
@@ -3203,12 +3334,13 @@
   "pages": 144,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460200138.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209114357herc",
   "c": 1796209114357,
-  "u": 1796209117395,
+  "u": 1796295657468,
   "isbn": "9783784031996",
   "qty": 1,
   "ort": "",
@@ -3226,12 +3358,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3784031994.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209122442slch",
   "c": 1796209122442,
-  "u": 1796209127695,
+  "u": 1796295657468,
   "isbn": "9783451294983",
   "qty": 1,
   "ort": "",
@@ -3249,12 +3382,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451294982.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209141796q7er",
   "c": 1796209141796,
-  "u": 1796209170972,
+  "u": 1796295657468,
   "isbn": "9783725206100",
   "qty": 1,
   "ort": "",
@@ -3275,12 +3409,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783725206100-1796209168908.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209172519yy5r",
   "c": 1796209172519,
-  "u": 1796209201069,
+  "u": 1796295657468,
   "isbn": "9783722803197",
   "qty": 1,
   "ort": "",
@@ -3296,12 +3431,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783722803197-1796209199112.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209201569wgvc",
   "c": 1796209201569,
-  "u": 1796209207091,
+  "u": 1796295657468,
   "isbn": "9783460325852",
   "qty": 1,
   "ort": "",
@@ -3315,12 +3451,13 @@
   "pages": 256,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460325852.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209211086mn05",
   "c": 1796209211086,
-  "u": 1796209213574,
+  "u": 1796295657468,
   "isbn": "9783460325746",
   "qty": 1,
   "ort": "",
@@ -3339,12 +3476,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460325747.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209217221u4hj",
   "c": 1796209217221,
-  "u": 1796209219577,
+  "u": 1796295657468,
   "isbn": "9783466204328",
   "qty": 1,
   "ort": "",
@@ -3362,12 +3500,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466204321.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179620922369015wh",
   "c": 1796209223690,
-  "u": 1796209226062,
+  "u": 1796295657468,
   "isbn": "9783451285349",
   "qty": 1,
   "ort": "",
@@ -3384,12 +3523,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451285347.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962092320919pe1",
   "c": 1796209232092,
-  "u": 1796209257493,
+  "u": 1796295657468,
   "isbn": "9783766834133",
   "qty": 1,
   "ort": "",
@@ -3411,12 +3551,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783766834133-1796209255183.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209258188m9wu",
   "c": 1796209258188,
-  "u": 1796209261527,
+  "u": 1796295657468,
   "isbn": "9783772506734",
   "qty": 1,
   "ort": "",
@@ -3433,12 +3574,13 @@
   "pages": 171,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3772506739.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209364796y8cq",
   "c": 1796209364796,
-  "u": 1796209369473,
+  "u": 1796295657468,
   "isbn": "9783796616105",
   "qty": 1,
   "ort": "",
@@ -3452,12 +3594,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3796616100.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209380348o8sb",
   "c": 1796209380348,
-  "u": 1796209383502,
+  "u": 1796295657468,
   "isbn": "9783429039080",
   "qty": 1,
   "ort": "",
@@ -3471,12 +3614,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3429039088.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209408003arjd",
   "c": 1796209408003,
-  "u": 1796209410406,
+  "u": 1796295657468,
   "isbn": "9783769808339",
   "qty": 1,
   "ort": "",
@@ -3494,12 +3638,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769808339.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209441721wf7k",
   "c": 1796209441721,
-  "u": 1796209446303,
+  "u": 1796295657468,
   "isbn": "9783451280009",
   "qty": 1,
   "ort": "",
@@ -3513,12 +3658,13 @@
   "pages": 1459,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451280000.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209450956gj8n",
   "c": 1796209450956,
-  "u": 1796209454360,
+  "u": 1796295657468,
   "isbn": "9783460302341",
   "qty": 1,
   "ort": "",
@@ -3532,12 +3678,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460302348.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179620945817728wu",
   "c": 1796209458177,
-  "u": 1796209461650,
+  "u": 1796295657468,
   "isbn": "9783466367900",
   "qty": 1,
   "ort": "",
@@ -3555,12 +3702,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466367905.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209502865k8ew",
   "c": 1796209502865,
-  "u": 1796209505696,
+  "u": 1796295657468,
   "isbn": "9783629010858",
   "qty": 1,
   "ort": "",
@@ -3574,12 +3722,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3629010857.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209516043o9wt",
   "c": 1796209516043,
-  "u": 1796209518765,
+  "u": 1796295657468,
   "isbn": "9783702228217",
   "qty": 1,
   "ort": "",
@@ -3593,12 +3742,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3702228217.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962095838452xf1",
   "c": 1796209583845,
-  "u": 1796209588998,
+  "u": 1796295657468,
   "isbn": "9783629130600",
   "qty": 1,
   "ort": "",
@@ -3612,12 +3762,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3629130607.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209631733xnv4",
   "c": 1796209631733,
-  "u": 1796209658896,
+  "u": 1796295657468,
   "isbn": "9783981065602",
   "qty": 1,
   "ort": "",
@@ -3633,12 +3784,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783981065602-1796209656936.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962097490627m8s",
   "c": 1796209749062,
-  "u": 1796209753420,
+  "u": 1796295657468,
   "isbn": "9783790002270",
   "qty": 1,
   "ort": "",
@@ -3658,12 +3810,13 @@
   "pages": 353,
   "desc": "",
   "cover": "https://covers.openlibrary.org/b/isbn/9783790002270-L.jpg?default=false",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796209767702upkc",
   "c": 1796209767702,
-  "u": 1796209823749,
+  "u": 1796295657468,
   "isbn": "9783765536472",
   "qty": 1,
   "ort": "",
@@ -3682,12 +3835,13 @@
   "pages": 144,
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783765536472-1796209821796.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962136306031o79",
   "c": 1796213630603,
-  "u": 1796213632985,
+  "u": 1796295657468,
   "isbn": "9783761560310",
   "qty": 1,
   "ort": "",
@@ -3705,12 +3859,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3761560311.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796213637299j4e4",
   "c": 1796213637299,
-  "u": 1796213640937,
+  "u": 1796295657468,
   "isbn": "9783746217970",
   "qty": 1,
   "ort": "",
@@ -3724,12 +3879,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3746217970.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796213649652dt2k",
   "c": 1796213649652,
-  "u": 1796213652205,
+  "u": 1796295657468,
   "isbn": "9783742314741",
   "qty": 1,
   "ort": "",
@@ -3743,12 +3899,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3742314742.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Kalender"
  },
  {
   "id": "1796213656102fp5x",
   "c": 1796213656102,
-  "u": 1796213657872,
+  "u": 1796295657468,
   "isbn": "9783742313782",
   "qty": 1,
   "ort": "",
@@ -3766,12 +3923,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3742313789.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Kalender"
  },
  {
   "id": "1796213661020o0zk",
   "c": 1796213661020,
-  "u": 1796213665576,
+  "u": 1796295657468,
   "isbn": "9783746243658",
   "qty": 1,
   "ort": "",
@@ -3785,12 +3943,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3746243653.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962136683055gic",
   "c": 1796213668305,
-  "u": 1796213670874,
+  "u": 1796295657468,
   "isbn": "9783522303668",
   "qty": 1,
   "ort": "",
@@ -3804,12 +3963,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3522303660.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796213678790s60n",
   "c": 1796213678790,
-  "u": 1796213681043,
+  "u": 1796295657468,
   "isbn": "9783702231712",
   "qty": 1,
   "ort": "",
@@ -3823,12 +3983,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3702231714.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962136850599xgs",
   "c": 1796213685059,
-  "u": 1796213687444,
+  "u": 1796295657468,
   "isbn": "9783796609510",
   "qty": 1,
   "ort": "",
@@ -3846,12 +4007,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3796609511.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179621369075246of",
   "c": 1796213690752,
-  "u": 1796213742154,
+  "u": 1796295657468,
   "isbn": "9783766603050",
   "qty": 1,
   "ort": "",
@@ -3869,12 +4031,13 @@
   "pages": 112,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3766603051.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796213743651q1xm",
   "c": 1796213743651,
-  "u": 1796213748171,
+  "u": 1796295657468,
   "isbn": "9783451265525",
   "qty": 1,
   "ort": "",
@@ -3888,12 +4051,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451265524.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796213780823k3ez",
   "c": 1796213780823,
-  "u": 1796213815836,
+  "u": 1796295657468,
   "isbn": "9783419509166",
   "qty": 1,
   "ort": "",
@@ -3912,12 +4076,13 @@
   "pages": 48,
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783419509166-1796213813601.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Heft"
  },
  {
   "id": "1796213816009p93z",
   "c": 1796213816009,
-  "u": 1796213820493,
+  "u": 1796295657468,
   "isbn": "9783406373145",
   "qty": 1,
   "ort": "",
@@ -3942,12 +4107,13 @@
   "pages": 482,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3406373143.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796213828344coed",
   "c": 1796213828344,
-  "u": 1796213846486,
+  "u": 1796295657468,
   "isbn": "9783880347533",
   "qty": 1,
   "ort": "",
@@ -3964,12 +4130,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3880347530.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179621384984818mc",
   "c": 1796213849848,
-  "u": 1796213852766,
+  "u": 1796295657468,
   "isbn": "9783629008008",
   "qty": 1,
   "ort": "",
@@ -3987,12 +4154,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3629008003.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962139497172n2p",
   "c": 1796213949717,
-  "u": 1796213956003,
+  "u": 1796295657468,
   "isbn": "9783629021946",
   "qty": 1,
   "ort": "",
@@ -4010,12 +4178,13 @@
   "pages": 303,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3629021948.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214085571v7jy",
   "c": 1796214085571,
-  "u": 1796214091760,
+  "u": 1796295657468,
   "isbn": "9783786708896",
   "qty": 1,
   "ort": "",
@@ -4029,12 +4198,13 @@
   "pages": 149,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786708894.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179621409425641ts",
   "c": 1796214094256,
-  "u": 1796214098544,
+  "u": 1796295657468,
   "isbn": "9783786710639",
   "qty": 1,
   "ort": "",
@@ -4048,12 +4218,13 @@
   "pages": 160,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786710635.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962141014917pg8",
   "c": 1796214101491,
-  "u": 1796214105365,
+  "u": 1796295657468,
   "isbn": "9783786712985",
   "qty": 1,
   "ort": "",
@@ -4067,12 +4238,13 @@
   "pages": 166,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786712980.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214108559cfwr",
   "c": 1796214108559,
-  "u": 1796214112281,
+  "u": 1796295657468,
   "isbn": "9783786715665",
   "qty": 1,
   "ort": "",
@@ -4086,12 +4258,13 @@
   "pages": 204,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786715661.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179621411882720p0",
   "c": 1796214118827,
-  "u": 1796214121151,
+  "u": 1796295657468,
   "isbn": "9783786717751",
   "qty": 1,
   "ort": "",
@@ -4105,12 +4278,13 @@
   "pages": 157,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786717753.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214123745735d",
   "c": 1796214123745,
-  "u": 1796214125798,
+  "u": 1796295657468,
   "isbn": "9783786722625",
   "qty": 1,
   "ort": "",
@@ -4124,12 +4298,13 @@
   "pages": 170,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786722625.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214130213w91x",
   "c": 1796214130213,
-  "u": 1796214131601,
+  "u": 1796295657468,
   "isbn": "9783786724582",
   "qty": 1,
   "ort": "",
@@ -4143,12 +4318,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/378672458X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214136630ch8l",
   "c": 1796214136630,
-  "u": 1796214138251,
+  "u": 1796295657468,
   "isbn": "9783786726234",
   "qty": 1,
   "ort": "",
@@ -4162,12 +4338,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/378672623X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214144167r3i8",
   "c": 1796214144167,
-  "u": 1796214145735,
+  "u": 1796295657468,
   "isbn": "9783786728214",
   "qty": 1,
   "ort": "",
@@ -4181,12 +4358,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786728216.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214150883a4wg",
   "c": 1796214150883,
-  "u": 1796214154220,
+  "u": 1796295657468,
   "isbn": "9783786730187",
   "qty": 1,
   "ort": "",
@@ -4200,12 +4378,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786730180.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962141997241qwi",
   "c": 1796214199724,
-  "u": 1796214224994,
+  "u": 1796295657468,
   "isbn": "9783796607592",
   "qty": 2,
   "ort": "",
@@ -4227,12 +4406,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3796607594.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214232099mpy8",
   "c": 1796214232099,
-  "u": 1796214269860,
+  "u": 1796295657468,
   "isbn": "9783776103168",
   "qty": 1,
   "ort": "",
@@ -4253,12 +4433,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783776103168-1796214267901.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214395755oya5",
   "c": 1796214395755,
-  "u": 1796214399587,
+  "u": 1796295657468,
   "isbn": "9783522303194",
   "qty": 1,
   "ort": "",
@@ -4277,12 +4458,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3522303199.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214403473h7b2",
   "c": 1796214403473,
-  "u": 1796214405609,
+  "u": 1796295657468,
   "isbn": "9783786720812",
   "qty": 1,
   "ort": "",
@@ -4302,12 +4484,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786720819.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962144096247hm1",
   "c": 1796214409624,
-  "u": 1796214412455,
+  "u": 1796295657468,
   "isbn": "9783769820430",
   "qty": 1,
   "ort": "",
@@ -4325,12 +4508,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769820436.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214433295wl6a",
   "c": 1796214433295,
-  "u": 1796214435699,
+  "u": 1796295657468,
   "isbn": "9783466371013",
   "qty": 1,
   "ort": "",
@@ -4347,12 +4531,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3466371015.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214461566ek6u",
   "c": 1796214461566,
-  "u": 1796214463954,
+  "u": 1796295657468,
   "isbn": "9783922813231",
   "qty": 1,
   "ort": "",
@@ -4371,12 +4556,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3922813232.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214471785w2ed",
   "c": 1796214471785,
-  "u": 1796214498515,
+  "u": 1796295657468,
   "isbn": "9783886711260",
   "qty": 1,
   "ort": "",
@@ -4397,12 +4583,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783886711260-1796214496227.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214530553oepv",
   "c": 1796214530553,
-  "u": 1796214532956,
+  "u": 1796295657468,
   "isbn": "9783579030166",
   "qty": 1,
   "ort": "",
@@ -4416,12 +4603,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3579030167.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962145366543cqz",
   "c": 1796214536654,
-  "u": 1796214538627,
+  "u": 1796295657468,
   "isbn": "9783776103304",
   "qty": 1,
   "ort": "",
@@ -4440,12 +4628,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3776103302.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Spiel"
  },
  {
   "id": "179621454507236o5",
   "c": 1796214545072,
-  "u": 1796214547209,
+  "u": 1796295657468,
   "isbn": "9783922813422",
   "qty": 1,
   "ort": "",
@@ -4464,12 +4653,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3922813429.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962145519747e36",
   "c": 1796214551974,
-  "u": 1796214554595,
+  "u": 1796295657468,
   "isbn": "9783769823349",
   "qty": 1,
   "ort": "",
@@ -4483,12 +4673,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769823346.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214558108fx73",
   "c": 1796214558108,
-  "u": 1796214560710,
+  "u": 1796295657468,
   "isbn": "9783870925420",
   "qty": 1,
   "ort": "",
@@ -4509,12 +4700,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3870925426.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214573327yjv5",
   "c": 1796214573327,
-  "u": 1796214575581,
+  "u": 1796295657468,
   "isbn": "9783843604116",
   "qty": 1,
   "ort": "",
@@ -4528,12 +4720,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3843604118.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214580028ruds",
   "c": 1796214580028,
-  "u": 1796214582979,
+  "u": 1796295657468,
   "isbn": "9783843608121",
   "qty": 1,
   "ort": "",
@@ -4547,12 +4740,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3843608121.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Kalender"
  },
  {
   "id": "1796214587180mwqa",
   "c": 1796214587180,
-  "u": 1796214601365,
+  "u": 1796295657468,
   "isbn": "9783843609715",
   "qty": 2,
   "ort": "",
@@ -4566,12 +4760,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3843609713.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214606245114w",
   "c": 1796214606245,
-  "u": 1796214608200,
+  "u": 1796295657468,
   "isbn": "9783866870680",
   "qty": 1,
   "ort": "",
@@ -4585,12 +4780,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/386687068X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214669706kpr6",
   "c": 1796214669706,
-  "u": 1796214672442,
+  "u": 1796295657468,
   "isbn": "9783429044114",
   "qty": 1,
   "ort": "",
@@ -4604,12 +4800,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3429044111.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214674674t9os",
   "c": 1796214674674,
-  "u": 1796214683244,
+  "u": 1796295657469,
   "isbn": "9783765529467",
   "qty": 1,
   "ort": "",
@@ -4628,12 +4825,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/376552946X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Spiel"
  },
  {
   "id": "1796214707996wams",
   "c": 1796214707996,
-  "u": 1796214710249,
+  "u": 1796295657469,
   "isbn": "9783796614491",
   "qty": 1,
   "ort": "",
@@ -4654,12 +4852,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3796614493.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214714814lh76",
   "c": 1796214714814,
-  "u": 1796214718121,
+  "u": 1796295657469,
   "isbn": "9783769810523",
   "qty": 1,
   "ort": "",
@@ -4677,12 +4876,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/376981052X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214723282ksn9",
   "c": 1796214723282,
-  "u": 1796214729080,
+  "u": 1796295657469,
   "isbn": "9783769810615",
   "qty": 1,
   "ort": "",
@@ -4707,12 +4907,13 @@
   "pages": 147,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3769810619.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214732150pgiz",
   "c": 1796214732150,
-  "u": 1796214735235,
+  "u": 1796295657469,
   "isbn": "9783725207046",
   "qty": 1,
   "ort": "",
@@ -4731,12 +4932,13 @@
   "pages": 144,
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3725207046.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962147382859nvs",
   "c": 1796214738285,
-  "u": 1796214742456,
+  "u": 1796295657469,
   "isbn": "9783786716846",
   "qty": 1,
   "ort": "",
@@ -4757,12 +4959,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3786716846.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962147444023isi",
   "c": 1796214744402,
-  "u": 1796214748322,
+  "u": 1796295657469,
   "isbn": "9783460325753",
   "qty": 1,
   "ort": "",
@@ -4781,12 +4984,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3460325755.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214752154iz0f",
   "c": 1796214752154,
-  "u": 1796214754924,
+  "u": 1796295657469,
   "isbn": "9783491764538",
   "qty": 1,
   "ort": "",
@@ -4804,12 +5008,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/349176453X.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962147588227de6",
   "c": 1796214758822,
-  "u": 1796214765792,
+  "u": 1796295657469,
   "isbn": "9783882073645",
   "qty": 1,
   "ort": "",
@@ -4823,12 +5028,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3882073640.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214957307q461",
   "c": 1796214957307,
-  "u": 1796214977634,
+  "u": 1796295657469,
   "isbn": "9783451266553",
   "qty": 1,
   "ort": "",
@@ -4846,12 +5052,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3451266555.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796214982232k6cm",
   "c": 1796214982232,
-  "u": 1796214987047,
+  "u": 1796295657469,
   "isbn": "9783766601384",
   "qty": 1,
   "ort": "",
@@ -4870,12 +5077,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3766601385.01.LZZZZZZZ.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179621499014439oq",
   "c": 1796214990145,
-  "u": 1796215012287,
+  "u": 1796295657469,
   "isbn": "9783929176209",
   "qty": 1,
   "ort": "",
@@ -4891,12 +5099,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783929176209-1796215010230.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796215011979jokk",
   "c": 1796215011979,
-  "u": 1796215034046,
+  "u": 1796295657469,
   "isbn": "9783929176308",
   "qty": 1,
   "ort": "",
@@ -4912,12 +5121,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783929176308-1796215031913.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "179621520553224n4",
   "c": 1796215205532,
-  "u": 1796215251643,
+  "u": 1796295657469,
   "isbn": "9783929176100",
   "qty": 1,
   "ort": "",
@@ -4933,12 +5143,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783929176100-1796215249660.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "17962152545945n2q",
   "c": 1796215254594,
-  "u": 1796215276441,
+  "u": 1796295657469,
   "isbn": "9783929176407",
   "qty": 1,
   "ort": "",
@@ -4954,12 +5165,13 @@
   "pages": "",
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783929176407-1796215274283.jpg",
-  "coverOther": false
+  "coverOther": false,
+  "art": "Buch"
  },
  {
   "id": "1796295008107h9g3m",
   "c": 1796295008107,
-  "u": 1796295031487,
+  "u": 1796295657469,
   "isbn": "",
   "qty": 1,
   "ort": "",
@@ -4971,6 +5183,109 @@
    "title": true,
    "cover": true
   },
-  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796295008107h9g3m-1796295029366.jpg"
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796295008107h9g3m-1796295029366.jpg",
+  "art": "Heft"
+ },
+ {
+  "id": "1796295795637mvzzm",
+  "c": 1796295795640,
+  "u": 1796296560258,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "CD",
+  "kat": "Musik / Medien",
+  "title": "Heute ist morgen schon gestern",
+  "authors": "Marco Michalzik feat. Pala Friesen",
+  "publisher": "Gerth Medien",
+  "year": "2016",
+  "pages": "",
+  "kw": [
+   "Poetry Slam"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true,
+   "cover": true
+  },
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796295795637mvzzm-1796296558169.jpg"
+ },
+ {
+  "id": "17962959130532w90m",
+  "c": 1796295913053,
+  "u": 1796296562469,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Buch",
+  "kat": "Druckmaterial",
+  "title": "Kleines Konzils-kompendium",
+  "authors": "Karl Rahner",
+  "publisher": "Herder-Bücherrei",
+  "year": "1966",
+  "pages": "762",
+  "kw": [],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true,
+   "cover": true
+  },
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/17962959130532w90m-1796296560258.jpg"
+ },
+ {
+  "id": "1796296030680yomdm",
+  "c": 1796296030680,
+  "u": 1796296564346,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Buch",
+  "kat": "Druckmaterial",
+  "title": "Texte zur katholischen Soziallehre",
+  "authors": "Bundesverband der Katholischen Arbeitnehmer-Bewegung (KAB)",
+  "publisher": "",
+  "year": "1975",
+  "pages": "556",
+  "kw": [],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true,
+   "cover": true
+  },
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796296030680yomdm-1796296562469.jpg"
+ },
+ {
+  "id": "17962962411250lw4m",
+  "c": 1796296241125,
+  "u": 1796296566235,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Material",
+  "kat": "Druckmaterial",
+  "title": "Wernauer Adventskalender",
+  "authors": "",
+  "publisher": "Verlag katholisches Bibelwerk",
+  "year": "",
+  "pages": "",
+  "kw": [],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true,
+   "cover": true
+  },
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/17962962411250lw4m-1796296564346.jpg"
  }
 ]
