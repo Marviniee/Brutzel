@@ -5414,5 +5414,30 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796297261514ri8om-1796297283432.jpg"
+ },
+ {
+  "id": "1796297349809awo7m",
+  "c": 1796297349809,
+  "u": 1796297349809,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Buch",
+  "kat": "Druckmaterial",
+  "title": "Lieber Gott, da bin ich!",
+  "authors": "Thomas Morus",
+  "publisher": "Katholische Junge Gemeinde",
+  "year": "1989",
+  "pages": "111",
+  "kw": [
+   "Gebete für Kinder"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
