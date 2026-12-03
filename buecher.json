@@ -5655,7 +5655,7 @@
  {
   "id": "1796298263389nuc8m",
   "c": 1796298263389,
-  "u": 1796298263389,
+  "u": 1796298276823,
   "isbn": "",
   "qty": 1,
   "ort": "",
@@ -5672,7 +5672,9 @@
    "title": true,
    "authors": true,
    "art": true,
-   "kat": true
-  }
+   "kat": true,
+   "cover": true
+  },
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796298263389nuc8m-1796298274813.jpg"
  }
 ]
