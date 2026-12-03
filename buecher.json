@@ -5578,7 +5578,7 @@
  {
   "id": "17962981157521wqlm",
   "c": 1796298115752,
-  "u": 1796298115752,
+  "u": 1796298127422,
   "isbn": "",
   "qty": 1,
   "ort": "",
@@ -5597,7 +5597,9 @@
    "title": true,
    "authors": true,
    "art": true,
-   "kat": true
-  }
+   "kat": true,
+   "cover": true
+  },
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/17962981157521wqlm-1796298125133.jpg"
  }
 ]
