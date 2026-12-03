@@ -5988,5 +5988,36 @@
   "complete": "nein",
   "missing": "2x rote Straße, 1x weißte Straße, 1x blaue Straße, 2 verschiedene Würfel",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796308629525nwxbm-1796309393056.jpg"
+ },
+ {
+  "id": "1796309470890ctn5m",
+  "c": 1796309470890,
+  "u": 1796310044979,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Spiel",
+  "kat": "Gegenstand",
+  "title": "Die Siedler von Catan - Ergänzungsset für 5 und 6 Spieler",
+  "authors": "Klaus Teuber",
+  "kw": [],
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true,
+   "players": true,
+   "age": true,
+   "dur": true
+  },
+  "publisher": "Kosmos",
+  "year": "1995",
+  "pages": "",
+  "desc": "Straßen sind aus Holz, leicht zu basteln und zu bemalen",
+  "players": "5–6",
+  "age": "10",
+  "dur": "75",
+  "complete": "nein",
+  "missing": "1x Wüste und 1x Weideland-Sechsecke sind provisorisch und sollten noch bemalt werden, 2x braune Kirche, 2x grüne Kirche,"
  }
 ]
