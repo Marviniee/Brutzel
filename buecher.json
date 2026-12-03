@@ -5551,7 +5551,7 @@
  {
   "id": "1796298057207fbolm",
   "c": 1796298057208,
-  "u": 1796298057208,
+  "u": 1796298068546,
   "isbn": "",
   "qty": 1,
   "ort": "",
@@ -5570,7 +5570,9 @@
    "title": true,
    "authors": true,
    "art": true,
-   "kat": true
-  }
+   "kat": true,
+   "cover": true
+  },
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796298057207fbolm-1796298066322.jpg"
  }
 ]
