@@ -5522,5 +5522,28 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796297823389hfpom-1796297840813.jpg"
+ },
+ {
+  "id": "1796297932862mkvsm",
+  "c": 1796297932864,
+  "u": 1796297932864,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Buch",
+  "kat": "Druckmaterial",
+  "title": "Freizeitbuch - Spiele und Spielgeräte für den Garten",
+  "authors": "Susanne und Hubert Bruns",
+  "publisher": "Kusel-Verlag",
+  "year": "1986",
+  "pages": "125",
+  "kw": [],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
