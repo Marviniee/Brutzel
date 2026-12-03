@@ -5287,5 +5287,28 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/17962962411250lw4m-1796296564346.jpg"
+ },
+ {
+  "id": "17962967790852p2vm",
+  "c": 1796296779088,
+  "u": 1796296779088,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Karten",
+  "kat": "Druckmaterial",
+  "title": "Sag doch mal!",
+  "authors": "Dorothea Bronsema",
+  "publisher": "",
+  "year": "2014",
+  "pages": "67",
+  "kw": [],
+  "desc": "Einfach, kreativ und spielerisch ins Gespräch kommen",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
