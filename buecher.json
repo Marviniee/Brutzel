@@ -5897,7 +5897,7 @@
  {
   "id": "1796299211922ut7nm",
   "c": 1796299211922,
-  "u": 1796299211922,
+  "u": 1796299245226,
   "isbn": "",
   "qty": 1,
   "ort": "",
@@ -5916,7 +5916,9 @@
    "title": true,
    "authors": true,
    "art": true,
-   "kat": true
-  }
+   "kat": true,
+   "cover": true
+  },
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796299211922ut7nm-1796299243406.jpg"
  }
 ]
