@@ -5926,7 +5926,7 @@
  {
   "id": "17963070923736cxtm",
   "c": 1796307092373,
-  "u": 1796308377726,
+  "u": 1796308426189,
   "isbn": "",
   "qty": 1,
   "ort": "",
@@ -5942,7 +5942,8 @@
    "kat": true,
    "players": true,
    "age": true,
-   "dur": true
+   "dur": true,
+   "cover": true
   },
   "publisher": "Kosmos",
   "year": "2002",
@@ -5952,6 +5953,7 @@
   "age": "10",
   "dur": "75",
   "complete": "nein",
-  "missing": "1x weiße Stadt, 1x orangene Straße"
+  "missing": "1x weiße Stadt, 1x orangene Straße",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/17963070923736cxtm-1796308424021.jpg"
  }
 ]
