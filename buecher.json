@@ -5547,5 +5547,30 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796297932862mkvsm-1796297951000.jpg"
+ },
+ {
+  "id": "1796298057207fbolm",
+  "c": 1796298057208,
+  "u": 1796298057208,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Heft",
+  "kat": "Druckmaterial",
+  "title": "Wie ticken Jugendliche",
+  "authors": "Bundeszentrale für politische Bildung",
+  "publisher": "",
+  "year": "2020",
+  "pages": "622",
+  "kw": [
+   "Sinus-Studie"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
