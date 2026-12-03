@@ -5360,5 +5360,30 @@
   "art": "Buch",
   "cover": "https://images-na.ssl-images-amazon.com/images/P/3860723324.01.LZZZZZZZ.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796297160665u7gam",
+  "c": 1796297160665,
+  "u": 1796297160665,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Heft",
+  "kat": "Druckmaterial",
+  "title": "How to Gründen",
+  "authors": "BDKJ",
+  "publisher": "",
+  "year": "",
+  "pages": "",
+  "kw": [
+   "Arbeitshilfe"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
