@@ -6025,7 +6025,7 @@
  {
   "id": "1796310218708qlalm",
   "c": 1796310218708,
-  "u": 1796310929059,
+  "u": 1796310961912,
   "isbn": "",
   "qty": 1,
   "ort": "",
@@ -6044,7 +6044,8 @@
    "kat": true,
    "players": true,
    "age": true,
-   "dur": true
+   "dur": true,
+   "cover": true
   },
   "publisher": "Diehl Medien",
   "year": "2002",
@@ -6054,6 +6055,7 @@
   "age": "8",
   "dur": "75",
   "complete": "nein",
-  "missing": ""
+  "missing": "",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796310218708qlalm-1796310959313.jpg"
  }
 ]
