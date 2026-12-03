@@ -285,7 +285,7 @@ function mergeRemote(items) {
   const map = new Map(list.map(x => [x.id, x]));
   items.forEach(r => { const l = map.get(r.id); if (!l || (r.u || 0) > (l.u || 0)) map.set(r.id, l ? Object.assign(l, r) : r); });
   list = [...map.values()].sort((a, b) => (a.c || 0) - (b.c || 0));
-  list.forEach(x => { if (!x.deleted && !x.art) { x.art = guessArt(x); x.u = Date.now(); } });
+  list.forEach(x => { if (!x.deleted && (!x.art || (!(x.touched && x.touched.art) && x.art !== 'Karten' && guessArt(x) === 'Karten'))) { x.art = guessArt(x); x.u = Date.now(); } });
 }
 async function uploadCover(x) {
   const name = 'covers/' + (x.isbn || x.id) + '-' + Date.now() + '.jpg';
@@ -448,7 +448,10 @@ const PRODUCT_SOURCES = [
   ['f', 'Open Food Facts', ean => fromOFF('https://world.openfoodfacts.org', ean, 'Lebensmittel')]
 ];
 const isBookCode = c => /^97[89]/.test(c || '');
-const ARTEN = ['Buch', 'Heft', 'Zeitschrift', 'Hörbuch', 'CD', 'DVD', 'Schallplatte', 'Kalender', 'Landkarte', 'Noten', 'Spiel', 'Material', 'Sonstiges'];
+const ARTEN = ['Buch', 'Heft', 'Zeitschrift', 'Hörbuch', 'CD', 'DVD', 'Schallplatte', 'Kalender', 'Landkarte', 'Noten', 'Karten', 'Spiel', 'Material', 'Sonstiges'];
+// Kartensets: Reflexions-, Impuls-, Stimmungs-, Gefühls-, Bild-, Methodenkarten … (keine Spiel-, Land- oder Eintrittskarten)
+const isKarten = (t, ext) => !/spielkarten|kartenspiel|\bspiel\b|eintrittskarten|landkarten|wanderkarten/.test(t) &&
+  (/karten\b|kartenset|kartenbox|kartendeck|kartei\b/.test(t) || /\d+\s*(bild|foto|text)?karten/.test(ext));
 // Was ist es? Aus Umfang, Format, Seitenzahl, Titel und Stichwörtern ableiten
 function guessArt(e) {
   const t = ((e.title || '') + ' ' + (e.kw || []).join(' ')).toLowerCase(), ext = String(e.extent || '').toLowerCase(), fmt = String(e.fmt || '').toLowerCase();
@@ -460,6 +463,7 @@ function guessArt(e) {
   if (/\bcd\b/.test(fmt) || e.kat === 'Musik / Medien') return 'CD';
   if (/kalender/.test(t)) return 'Kalender';
   if (/landkarte|wanderkarte|radwanderkarte|stadtplan|straßenkarte|\batlas\b/.test(t)) return 'Landkarte';
+  if (isKarten(t, ext) && !(+e.pages > 0)) return 'Karten';
   if (e.printType === 'MAGAZINE' || /zeitschrift|magazin\b/.test(t)) return 'Zeitschrift';
   if (/\b(kartenspiel|brettspiel|gesellschaftsspiel|spiel)\b/.test(t) && !hasPages) return 'Spiel';
   if (e.isbn && !isBookCode(e.isbn)) return 'Material';
@@ -467,7 +471,7 @@ function guessArt(e) {
   const p = parseInt(e.pages, 10); if (p && p <= 64) return 'Heft';
   return 'Buch';
 }
-const katFromArt = a => ({ CD: 'Musik / Medien', DVD: 'Musik / Medien', Schallplatte: 'Musik / Medien', Hörbuch: 'Musik / Medien', Spiel: 'Gegenstand', Material: 'Gegenstand', Sonstiges: 'Sonstiges' })[a] || 'Bücher';
+const katFromArt = a => ({ Karten: 'Druckmaterial', CD: 'Musik / Medien', DVD: 'Musik / Medien', Schallplatte: 'Musik / Medien', Hörbuch: 'Musik / Medien', Spiel: 'Gegenstand', Material: 'Gegenstand', Sonstiges: 'Sonstiges' })[a] || 'Bücher';
 const srcsFor = e => isBookCode(e.isbn) ? SOURCES : PRODUCT_SOURCES;
 
 function merge(e) {
@@ -1264,7 +1268,7 @@ $('cropOk').onclick = () => {
 // alte Titel mit Steuerzeichen reparieren (erst hier, wenn tidy() existiert)
 list.forEach(x => { if (x.title && /[\u0080-\u009F\uFFFD]/.test(x.title)) { x.title = tidy(x.title); x.u = Date.now(); } });
 // Art nachträglich für alle bisherigen Einträge bestimmen
-list.forEach(x => { if (!x.deleted && !x.art) { x.art = guessArt(x); x.u = Date.now(); } });
+list.forEach(x => { if (!x.deleted && (!x.art || (!(x.touched && x.touched.art) && x.art !== 'Karten' && guessArt(x) === 'Karten'))) { x.art = guessArt(x); x.u = Date.now(); } });
 if (list.some(x => x.u > Date.now() - 2000)) save();
 render();
 sync();
