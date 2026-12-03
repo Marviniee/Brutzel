@@ -5841,5 +5841,30 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796298533483e6gnm-1796298735337.jpg"
+ },
+ {
+  "id": "17962989932896xxjm",
+  "c": 1796298993289,
+  "u": 1796298993289,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Sonstiges",
+  "kat": "Sonstiges",
+  "title": "Prävention - Schutz vor sexuellem Missbruach",
+  "authors": "Diözese Rottenburg-Stuttgart",
+  "publisher": "",
+  "year": "2018",
+  "pages": "",
+  "kw": [
+   "Prävention"
+  ],
+  "desc": "Ordner",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
