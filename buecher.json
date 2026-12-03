@@ -5387,5 +5387,30 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796297160665u7gam-1796297187469.jpg"
+ },
+ {
+  "id": "1796297261514ri8om",
+  "c": 1796297261514,
+  "u": 1796297261514,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Heft",
+  "kat": "Druckmaterial",
+  "title": "Fortiter in Fide - Tapfer im Glaube",
+  "authors": "Johannes Baptista Sproll",
+  "publisher": "Diözese Rottenburg Stuttgart",
+  "year": "2012",
+  "pages": "107",
+  "kw": [
+   "Dokumentation"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
