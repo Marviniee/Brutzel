@@ -5992,7 +5992,7 @@
  {
   "id": "1796309470890ctn5m",
   "c": 1796309470890,
-  "u": 1796310044979,
+  "u": 1796310081582,
   "isbn": "",
   "qty": 1,
   "ort": "",
@@ -6008,7 +6008,8 @@
    "kat": true,
    "players": true,
    "age": true,
-   "dur": true
+   "dur": true,
+   "cover": true
   },
   "publisher": "Kosmos",
   "year": "1995",
@@ -6018,6 +6019,7 @@
   "age": "10",
   "dur": "75",
   "complete": "nein",
-  "missing": "1x Wüste und 1x Weideland-Sechsecke sind provisorisch und sollten noch bemalt werden, 2x braune Kirche, 2x grüne Kirche,"
+  "missing": "1x Wüste und 1x Weideland-Sechsecke sind provisorisch und sollten noch bemalt werden, 2x braune Kirche, 2x grüne Kirche,",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796309470890ctn5m-1796310079313.jpg"
  }
 ]
