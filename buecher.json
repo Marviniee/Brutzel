@@ -6021,5 +6021,39 @@
   "complete": "nein",
   "missing": "1x Wüste und 1x Weideland-Sechsecke sind provisorisch und sollten noch bemalt werden, 2x braune Kirche, 2x grüne Kirche,",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796309470890ctn5m-1796310079313.jpg"
+ },
+ {
+  "id": "1796310218708qlalm",
+  "c": 1796310218708,
+  "u": 1796310929059,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Spiel",
+  "kat": "Gegenstand",
+  "title": "Die Siedler von Kanaan",
+  "authors": "uljo Hachenberurg",
+  "kw": [
+   "1x blaue Straße",
+   "4x orangene Straßen"
+  ],
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true,
+   "players": true,
+   "age": true,
+   "dur": true
+  },
+  "publisher": "Diehl Medien",
+  "year": "2002",
+  "pages": "",
+  "desc": "Straßen sind aus Holz, leicht zum Nachbasteln",
+  "players": "2–4",
+  "age": "8",
+  "dur": "75",
+  "complete": "nein",
+  "missing": ""
  }
 ]
