@@ -5341,15 +5341,18 @@
  {
   "id": "17962970627355wxe",
   "c": 1796297062735,
-  "u": 1796297067081,
+  "u": 1796297094101,
   "isbn": "9783860723326",
   "qty": 1,
   "ort": "",
   "kat": "Bücher",
-  "title": "(nicht gefunden – bitte Titel eintragen)",
-  "authors": "",
+  "title": "Mandalas für viele Anlässe",
+  "authors": "W. Hund",
   "kw": [],
-  "touched": {},
+  "touched": {
+   "title": true,
+   "authors": true
+  },
   "extent": "",
   "printType": "",
   "fmt": "",
@@ -5676,5 +5679,155 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796298263389nuc8m-1796298274813.jpg"
+ },
+ {
+  "id": "1796298399980sat8m",
+  "c": 1796298399980,
+  "u": 1796298399980,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Karten",
+  "kat": "Druckmaterial",
+  "title": "Sinnsucher 1. Vom Suchen und Finden",
+  "authors": "Diözese Rottenburg Suttgart",
+  "publisher": "",
+  "year": "",
+  "pages": "",
+  "kw": [
+   "Impulskarten"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
+ },
+ {
+  "id": "17962984232561mf8m",
+  "c": 1796298423256,
+  "u": 1796298423256,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Karten",
+  "kat": "Druckmaterial",
+  "title": "Sinnsucher 2. Von mir und anderen",
+  "authors": "Diözese Rottenburg Suttgart",
+  "publisher": "",
+  "year": "",
+  "pages": "",
+  "kw": [
+   "Impulskarten"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
+ },
+ {
+  "id": "1796298443617c9dkm",
+  "c": 1796298443617,
+  "u": 1796298496800,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Karten",
+  "kat": "Druckmaterial",
+  "title": "Sinnsucher 3. Vom Hin und Her",
+  "authors": "Diözese Rottenburg Suttgart",
+  "publisher": "",
+  "year": "",
+  "pages": "",
+  "kw": [
+   "Impulskarten"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
+ },
+ {
+  "id": "1796298470227hurbm",
+  "c": 1796298470227,
+  "u": 1796298502392,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Karten",
+  "kat": "Druckmaterial",
+  "title": "Sinnsucher 4. Von Mensch und Gott",
+  "authors": "Diözese Rottenburg Suttgart",
+  "publisher": "",
+  "year": "",
+  "pages": "",
+  "kw": [
+   "Impulskarten"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
+ },
+ {
+  "id": "1796298490335st45m",
+  "c": 1796298490335,
+  "u": 1796298506286,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Karten",
+  "kat": "Druckmaterial",
+  "title": "Sinnsucher 5. Vom Traum und Wirklichkeit",
+  "authors": "Diözese Rottenburg Suttgart",
+  "publisher": "",
+  "year": "",
+  "pages": "",
+  "kw": [
+   "Impulskarten"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
+ },
+ {
+  "id": "1796298533483e6gnm",
+  "c": 1796298533483,
+  "u": 1796298533483,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Karten",
+  "kat": "Druckmaterial",
+  "title": "Sinnsucher 6. Von gestern und morgen",
+  "authors": "Diözese Rottenburg Suttgart",
+  "publisher": "",
+  "year": "",
+  "pages": "",
+  "kw": [
+   "Impulskarten"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
