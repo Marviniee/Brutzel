@@ -5526,7 +5526,7 @@
  {
   "id": "1796297932862mkvsm",
   "c": 1796297932864,
-  "u": 1796297932864,
+  "u": 1796297953030,
   "isbn": "",
   "qty": 1,
   "ort": "",
@@ -5543,7 +5543,9 @@
    "title": true,
    "authors": true,
    "art": true,
-   "kat": true
-  }
+   "kat": true,
+   "cover": true
+  },
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796297932862mkvsm-1796297951000.jpg"
  }
 ]
