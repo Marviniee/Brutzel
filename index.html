@@ -125,6 +125,14 @@ header.band{padding-top:max(20px,env(safe-area-inset-top))}
 .fgrid input,.fgrid select,.fgrid textarea{width:100%;color:var(--ink)}
 .fgrid textarea{font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 12px;resize:vertical}
 .mfPhoto{width:100%;margin-top:8px}
+#mformIn:not(.isSpiel) .spiel{display:none}#mformIn.isSpiel .noSpiel{display:none}
+#mformIn:not(.fehlt) .fehltF{display:none}
+.mfHead{display:flex;gap:12px;align-items:center;margin:-4px 0 12px}.mfHead[hidden]{display:none}
+.mfHead img{width:64px;height:84px;object-fit:cover;border-radius:6px;display:block}
+.mfHead .ph{width:64px;height:84px;border-radius:6px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mute);text-align:center}
+.mfHead .info{flex:1;font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.mfGame{grid-column:1/-1}
+.editBtn{width:100%;margin-top:8px}
 #toast{bottom:max(20px,calc(env(safe-area-inset-bottom) + 80px));z-index:30;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 </style>
@@ -193,7 +201,7 @@ header.band{padding-top:max(20px,env(safe-area-inset-top))}
       <div class="controls"><button class="ok">Verbinden &amp; speichern</button><span class="note" id="ghState"></span></div>
     </form>
   </details>
-  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek. · Version 14 · für iPhone Pro optimiert</p>
+  <p class="note">Die Liste liegt öffentlich im Repo Brutzel (Branch „daten“, Datei buecher.json) und ist auf jedem Gerät sichtbar. Zum Speichern braucht jedes Gerät einmal den Token. Datenquellen: Google Books, Open Library, Deutsche Nationalbibliothek, Wikidata (Spiele). · Version 15 · für iPhone Pro optimiert</p>
 </section>
 <div id="sheet" class="sheet" hidden>
   <div class="sheetIn" role="dialog" aria-modal="true" aria-label="Scan prüfen">
@@ -203,7 +211,8 @@ header.band{padding-top:max(20px,env(safe-area-inset-top))}
 </div>
 <div id="mform" class="sheet" hidden>
   <form class="sheetIn" id="mformIn" role="dialog" aria-modal="true" aria-label="Eintrag ohne Code anlegen">
-    <p class="ask">Eintrag ohne Code anlegen</p>
+    <p class="ask" id="mfAsk">Eintrag ohne Code anlegen</p>
+    <div class="mfHead" id="mfHead" hidden></div>
     <div class="fgrid">
       <label>Art<select id="mf-art"></select></label>
       <label>Anzahl<input id="mf-qty" type="number" min="1" value="1" inputmode="numeric"></label>
@@ -211,8 +220,14 @@ header.band{padding-top:max(20px,env(safe-area-inset-top))}
       <label class="full">Autor / Herausgeber<input id="mf-authors" autocomplete="off"></label>
       <label>Verlag<input id="mf-publisher" autocomplete="off"></label>
       <label>Jahr<input id="mf-year" inputmode="numeric" maxlength="4"></label>
-      <label>Seiten<input id="mf-pages" inputmode="numeric"></label>
+      <label class="noSpiel">Seiten<input id="mf-pages" inputmode="numeric"></label>
       <label>Standort<input id="mf-ort" autocomplete="off"></label>
+      <button type="button" class="spiel mfGame" id="mfGame">Spieldaten suchen (Spieler, Alter, Dauer)</button>
+      <label class="spiel">Spieler<input id="mf-players" placeholder="z. B. 2–4" autocomplete="off"></label>
+      <label class="spiel">Alter ab<input id="mf-age" inputmode="numeric" placeholder="z. B. 8" autocomplete="off"></label>
+      <label class="spiel">Dauer (Min.)<input id="mf-dur" placeholder="z. B. 30–45" autocomplete="off"></label>
+      <label class="spiel">Vollständig?<select id="mf-complete"><option value="">noch nicht geprüft</option><option value="ja">Ja, alles da</option><option value="nein">Nein, es fehlt was</option></select></label>
+      <label class="full spiel fehltF">Was fehlt / ist kaputt?<input id="mf-missing" placeholder="z. B. 2 rote Figuren, Anleitung" autocomplete="off"></label>
       <label class="full">Stichwörter <small>(mit Komma trennen)</small><input id="mf-kw" autocomplete="off"></label>
       <label class="full">Beschreibung<textarea id="mf-desc" rows="3"></textarea></label>
     </div>
@@ -442,11 +457,56 @@ async function fromOFF(base, ean, kat) {
     kw: (p.categories || '').split(',').map(x => x.trim().replace(/^[a-z]{2}:/, '')).filter(Boolean).slice(0, 6), cover: p.image_front_url || p.image_url || '', kat };
 }
 const PRODUCT_SOURCES = [
+  ['w', 'Wikidata', ean => wdGame(null, ean)],
   ['m', 'MusicBrainz', fromMusicBrainz],
   ['p', 'Open Products Facts', ean => fromOFF('https://world.openproductsfacts.org', ean, 'Gegenstand')],
   ['g', 'Google Books', ean => fromGoogle(ean, true)],
   ['f', 'Open Food Facts', ean => fromOFF('https://world.openfoodfacts.org', ean, 'Lebensmittel')]
 ];
+/* ---------- Spieldaten aus Wikidata (Spieler, Alter, Dauer, Autor) ---------- */
+const WD = 'https://www.wikidata.org/w/api.php?format=json&origin=*&';
+const wdVals = (en, p) => (((en && en.claims) || {})[p] || []).map(c => c.mainsnak && c.mainsnak.datavalue && c.mainsnak.datavalue.value).filter(v => v != null);
+const wdNum = v => v && v.amount != null ? Math.round(Math.abs(parseFloat(v.amount))) : null;
+const wdLabel = en => en && en.labels ? ((en.labels.de || en.labels.en || {}).value || '') : '';
+async function wdEntities(ids) {
+  if (!ids.length) return {};
+  const r = await fetch(WD + 'action=wbgetentities&props=labels|claims&languages=de|en&ids=' + ids.slice(0, 40).join('|'));
+  if (!r.ok) throw new Error(r.status);
+  return (await r.json()).entities || {};
+}
+// q = Titel, ean = Barcode; liefert nur Treffer, die wirklich Spiele sind (Spielerzahl oder BoardGameGeek-ID)
+async function wdGame(q, ean) {
+  let ids = [];
+  if (ean) {
+    const r = await fetch(WD + 'action=query&list=search&srlimit=3&srsearch=' + encodeURIComponent('haswbstatement:P3962=' + ean));
+    if (!r.ok) throw new Error(r.status);
+    ids = ((await r.json()).query?.search || []).map(x => x.title);
+  } else {
+    q = String(q || '').replace(/\(.*?\)|\s[–:-]\s.*$/g, '').trim();
+    if (q.length < 2) return null;
+    const r = await fetch(WD + 'action=wbsearchentities&type=item&limit=10&language=de&uselang=de&search=' + encodeURIComponent(q));
+    if (!r.ok) throw new Error(r.status);
+    ids = ((await r.json()).search || []).map(x => x.id);
+  }
+  const ents = await wdEntities(ids);
+  const en = ids.map(i => ents[i]).find(x => x && x.claims && (x.claims.P1872 || x.claims.P1873 || x.claims.P2339));
+  if (!en) return null;
+  const mn = wdNum(wdVals(en, 'P1872')[0]), mx = wdNum(wdVals(en, 'P1873')[0]);
+  const mins = wdVals(en, 'P2047').map(v => {
+    const f = /Q25235$/.test(v.unit || '') ? 60 : 1, n = x => x != null ? Math.round(Math.abs(parseFloat(x)) * f) : null;
+    return [n(v.lowerBound) ?? n(v.amount), n(v.upperBound) ?? n(v.amount)];
+  }).flat().filter(x => x);
+  const pIds = [...wdVals(en, 'P287'), ...wdVals(en, 'P123')].map(v => v.id).filter(Boolean);
+  const names = pIds.length ? await wdEntities(pIds).catch(() => ({})) : {};
+  const lab = p => wdVals(en, p).map(v => wdLabel(names[v.id])).filter(Boolean).join(', ');
+  const time = (wdVals(en, 'P577')[0] || {}).time || '';
+  return {
+    title: wdLabel(en), authors: lab('P287'), publisher: lab('P123'), year: (time.match(/\d{4}/) || [''])[0],
+    players: mn && mx && mn !== mx ? mn + '–' + mx : String(mn || mx || ''), age: String(wdNum(wdVals(en, 'P2899')[0]) || ''),
+    dur: mins.length ? (Math.min(...mins) === Math.max(...mins) ? String(mins[0]) : Math.min(...mins) + '–' + Math.max(...mins)) : '',
+    pages: '', desc: '', kw: ['Spiel'], cover: '', kat: 'Gegenstand', wd: en.id
+  };
+}
 const isBookCode = c => /^97[89]/.test(c || '');
 const ARTEN = ['Buch', 'Heft', 'Zeitschrift', 'Hörbuch', 'CD', 'DVD', 'Schallplatte', 'Kalender', 'Landkarte', 'Noten', 'Karten', 'Spiel', 'Material', 'Sonstiges'];
 // Kartensets: Reflexions-, Impuls-, Stimmungs-, Gefühls-, Bild-, Methodenkarten … (keine Spiel-, Land- oder Eintrittskarten)
@@ -457,6 +517,7 @@ function guessArt(e) {
   const t = ((e.title || '') + ' ' + (e.kw || []).join(' ')).toLowerCase(), ext = String(e.extent || '').toLowerCase(), fmt = String(e.fmt || '').toLowerCase();
   const hasPages = /seite|\bs\./.test(ext) || +e.pages > 0;
   if (/^9790/.test(e.isbn || '')) return 'Noten';
+  if (e.players) return 'Spiel';
   if (/dvd|blu-?ray/.test(fmt) || (/\bdvd\b|blu-?ray/.test(ext) && !hasPages)) return 'DVD';
   if (/vinyl/.test(fmt) || /schallplatte/.test(t)) return 'Schallplatte';
   if (/hörbuch|hörspiel/.test(t) || (/audio-?cd|\bcd\b/.test(ext) && !hasPages && isBookCode(e.isbn))) return 'Hörbuch';
@@ -465,7 +526,7 @@ function guessArt(e) {
   if (/landkarte|wanderkarte|radwanderkarte|stadtplan|straßenkarte|\batlas\b/.test(t)) return 'Landkarte';
   if (isKarten(t, ext) && !(+e.pages > 0)) return 'Karten';
   if (e.printType === 'MAGAZINE' || /zeitschrift|magazin\b/.test(t)) return 'Zeitschrift';
-  if (/\b(kartenspiel|brettspiel|gesellschaftsspiel|spiel)\b/.test(t) && !hasPages) return 'Spiel';
+  if (/spiele?\b|board ?games?|card games?|jeux de société/.test(t) && !hasPages) return 'Spiel';
   if (e.isbn && !isBookCode(e.isbn)) return 'Material';
   if (e.kat === 'Druckmaterial' && !e.pages) return 'Heft';
   const p = parseInt(e.pages, 10); if (p && p <= 64) return 'Heft';
@@ -485,7 +546,15 @@ function merge(e) {
   e.desc = tidy(isBookCode(e.isbn) ? (R.g?.desc || R.d?.desc || '') : first('desc'));
   const seen = new Set();
   e.kw = keys.flatMap(k => (R[k] && R[k].kw) || []).map(tidy).filter(k => { const l = k.toLowerCase(); if (!k || seen.has(l)) return false; seen.add(l); return true; }).slice(0, 12);
+  ['players', 'age', 'dur'].forEach(f => { if (!t[f] && !e[f]) e[f] = first(f); });
   if (!t.art) e.art = guessArt(e);
+}
+// Spiel ohne Spieldaten: per Titel bei Wikidata nachschlagen und nur leere Felder füllen
+async function gameExtra(e) {
+  if (e.art !== 'Spiel' || e.players || !e.title || /nicht gefunden/.test(e.title)) return null;
+  const d = await wdGame(e.title).catch(() => null); if (!d) return null;
+  ['players', 'age', 'dur', 'authors', 'publisher', 'year'].forEach(f => { if (!e[f] && d[f]) e[f] = d[f]; });
+  e.raw.w2 = d; return d;
 }
 
 function loadImg(src) {
@@ -543,9 +612,13 @@ async function lookup(e) {
     merge(e); touch(e); render(); save();
   }));
   if (!e.coverData && !(e.touched && e.touched.cover)) { e.coverBusy = true; render(); await findCover(e); e.coverBusy = false; }
+  await gameExtra(e);
   if (!e.title) e.title = '(nicht gefunden – bitte Titel eintragen)';
   if (!isBookCode(e.isbn) && !e.cover && !e.coverData) toast('Kein Bild gefunden – einfach ein Foto machen');
-  touch(e); render(); save();
+  touch(e);
+  if (formEntry === e) fillForm(e, true);
+  else if (pending === e && !pendingDup) openForm(e, 'scan');
+  render(); save();
 }
 
 /* ---------- Einträge ---------- */
@@ -573,7 +646,7 @@ function closeSheet() { pending = null; $('sheet').hidden = true; document.body.
 function acceptPending() {
   const e = pending; if (!e) return;
   if (pendingDup) { e.qty++; touch(e); toast('Anzahl jetzt ' + e.qty); }
-  else { touch(e); list.push(e); toast('Übernommen: ' + (e.title || e.isbn)); }
+  else { openForm(e, 'scan'); return; }
   selected = e.id; closeSheet(); render(); save();
 }
 
@@ -595,22 +668,25 @@ function cardHTML(e, withPhotoBtn) {
     '<div>' + (e.qty > 1 ? '<div class="stamp">' + esc(e.qty) + '×</div>' : '') +
     '<h2>' + esc(e.title || (busy ? 'Suche …' : '')) + '</h2>' +
     '<div class="meta">' + esc([e.authors, e.publisher, e.year, e.pages && e.pages + ' S.'].filter(Boolean).join(' · ')) + '<br>' + (e.art ? '<b>' + esc(e.art) + '</b> · ' : '') + esc(e.isbn ? (isBookCode(e.isbn) ? 'ISBN ' : 'EAN ') + e.isbn + (isBookCode(e.isbn) ? '' : ' · ' + e.kat) : e.kat) + (e.ort ? ' · ' + esc(e.ort) : '') + '</div>' +
+    (e.art === 'Spiel' || e.players || e.complete ? '<div class="meta">' + esc([e.players && e.players + ' Spieler', e.age && 'ab ' + e.age, e.dur && e.dur + ' Min.'].filter(Boolean).join(' · ')) +
+      (e.complete === 'ja' ? (e.players || e.age || e.dur ? ' · ' : '') + '<b>vollständig ✓</b>' : e.complete === 'nein' ? (e.players || e.age || e.dur ? ' · ' : '') + '<b>fehlt: ' + esc(e.missing || 'etwas') + '</b>' : '') + '</div>' : '') +
     '<div class="desc">' + esc(e.desc || (busy ? '' : (isBookCode(e.isbn) ? 'Keine Beschreibung gefunden.' : ''))) + '</div>' +
     '<div class="kw">' + (e.kw || []).map(k => '<span>' + esc(k) + '</span>').join('') + '</div>' +
     (e.isbn && e.state && Object.keys(e.state).length ? '<div class="src">' + srcsFor(e).map(([k, name]) => {
       const s = st[k] || ''; const lbl = { wait: '…', ok: '✓', none: 'nichts', err: 'nicht erreichbar' }[s] || '';
       return '<span class="' + s + '">' + name + ' ' + lbl + '</span>';
     }).join('') + '</div>' : '') +
+    (withPhotoBtn && list.includes(e) ? '<button class="editBtn" data-edit="' + esc(e.id) + '">Bearbeiten</button>' : '') +
     '</div>';
 }
 function renderSheet() {
-  const e = pending; if (!e) return;
+  const e = pending; if (!e || formEntry) return;
   const busy = Object.values(e.state || {}).includes('wait');
   $('sheet').hidden = false; document.body.classList.add('lock');
   $('sheetBody').innerHTML =
     '<p class="ask">' + (pendingDup ? 'Schon erfasst (' + esc(e.qty) + '×). Noch ein Exemplar?' : (busy ? 'Suche Daten …' : (!coverSrc(e) ? 'Kein Bild gefunden – passt der Rest? Foto geht mit einem Tipp.' : (isBookCode(e.isbn) ? 'Ist das das richtige Buch?' : 'Ist das der richtige Gegenstand?')))) + '</p>' +
     '<div class="card sheetCard">' + cardHTML(e, true) + '</div>';
-  $('yesBtn').textContent = pendingDup ? 'Ja, +1 Exemplar' : 'Ja, übernehmen';
+  $('yesBtn').textContent = pendingDup ? 'Ja, +1 Exemplar' : 'Weiter zum Prüfen';
 }
 function render() {
   $('count').textContent = vis().length;
@@ -619,6 +695,7 @@ function render() {
   const e = vis().find(x => x.id === selected);
   $('card').innerHTML = e ? cardHTML(e, true) : '<p class="empty">Noch nichts gescannt.</p>';
   if (pending) renderSheet();
+  if (formEntry) formHead();
   $('rows').innerHTML = vis().filter(x => !onlyNoCover || !coverSrc(x)).reverse().map(x =>
     '<tr data-id="' + esc(x.id) + '" class="' + (x.id === selected ? 'sel' : '') + '">' +
     '<td>' + (coverSrc(x) ? '<img alt="" src="' + esc(coverSrc(x)) + '">' : '') + '</td>' +
@@ -648,7 +725,7 @@ $('rows').addEventListener('click', ev => {
 });
 
 /* ---------- Export ---------- */
-const COLS = [['Art', 'art'], ['Kategorie', 'kat'], ['Titel', 'title'], ['Autor', 'authors'], ['Verlag', 'publisher'], ['Jahr', 'year'], ['Seiten', 'pages'], ['ISBN/EAN', 'isbn'], ['Anzahl', 'qty'], ['Standort', 'ort'], ['Stichwörter', x => (x.kw || []).join(', ')], ['Beschreibung', 'desc'], ['Cover-URL', 'cover']];
+const COLS = [['Art', 'art'], ['Kategorie', 'kat'], ['Titel', 'title'], ['Autor', 'authors'], ['Verlag', 'publisher'], ['Jahr', 'year'], ['Seiten', 'pages'], ['Spieler', 'players'], ['Alter ab', 'age'], ['Dauer (Min.)', 'dur'], ['Vollständig', x => ({ ja: 'ja', nein: 'nein' })[x.complete] || ''], ['Fehlt / Zustand', 'missing'], ['ISBN/EAN', 'isbn'], ['Anzahl', 'qty'], ['Standort', 'ort'], ['Stichwörter', x => (x.kw || []).join(', ')], ['Beschreibung', 'desc'], ['Cover-URL', 'cover']];
 const val = (x, c) => typeof c[1] === 'function' ? c[1](x) : (x[c[1]] ?? '');
 $('csvBtn').onclick = () => {
   const q = v => '"' + String(v).replace(/"/g, '""') + '"';
@@ -671,27 +748,82 @@ $('clearBtn').onclick = () => {
 };
 
 $('manual').onsubmit = ev => { ev.preventDefault(); const v = $('isbnIn').value.trim(); if (v) addIsbn(v); $('isbnIn').value = ''; };
+/* ---------- Formular: ohne Code anlegen, nach dem Scan prüfen, bearbeiten ---------- */
 $('mf-art').innerHTML = ARTEN.map(a => '<option>' + a + '</option>').join('');
+let formEntry = null, formMode = null;
+const MF = ['title', 'authors', 'publisher', 'year', 'pages', 'ort', 'desc', 'players', 'age', 'dur', 'complete', 'missing'];
+function syncFormArt() {
+  $('mformIn').classList.toggle('isSpiel', $('mf-art').value === 'Spiel');
+  $('mformIn').classList.toggle('fehlt', $('mf-complete').value === 'nein');
+}
+function formHead() {
+  const e = formEntry; if (!e) return;
+  const h = $('mfHead'), busy = Object.values(e.state || {}).includes('wait') || e.coverBusy, src = coverSrc(e);
+  h.hidden = formMode === 'new';
+  if (h.hidden) return;
+  h.innerHTML = (src ? '<img alt="" src="' + esc(src) + '">' : '<div class="ph">' + (busy ? 'Suche …' : 'kein Bild') + '</div>') +
+    '<div class="info"><span>' + (e.isbn ? (isBookCode(e.isbn) ? 'ISBN ' : 'EAN ') + esc(e.isbn) : 'ohne Code') + (busy ? ' · suche Daten …' : '') + '</span>' +
+    '<button type="button" data-cover="' + esc(e.id) + '">' + (src ? 'Foto ersetzen' : 'Foto machen') + '</button></div>';
+}
+function fillForm(e, onlyClean) {
+  const set = (k, v) => { const el = $('mf-' + k); if (!onlyClean || !el.dataset.dirty) el.value = v ?? ''; };
+  set('art', e.art || 'Buch'); set('qty', e.qty || 1);
+  MF.forEach(k => set(k, e[k] || ''));
+  set('title', /nicht gefunden/.test(e.title || '') ? '' : e.title || '');
+  set('kw', (e.kw || []).join(', '));
+  syncFormArt(); formHead();
+}
+function openForm(e, mode) {
+  formEntry = e; formMode = mode;
+  if (mode !== 'edit') pending = e;
+  $('sheet').hidden = true;
+  document.querySelectorAll('#mformIn [id^="mf-"]').forEach(el => { delete el.dataset.dirty; });
+  $('mfAsk').textContent = { new: 'Eintrag ohne Code anlegen', scan: 'Neu gescannt – bitte prüfen und ergänzen', edit: 'Eintrag bearbeiten' }[mode];
+  fillForm(e);
+  $('mform').hidden = false; document.body.classList.add('lock');
+  if (mode === 'new') setTimeout(() => $('mf-title').focus(), 50);
+  else $('mformIn').scrollTop = 0;
+}
+$('mformIn').addEventListener('input', ev => { if (ev.target.id && ev.target.id.startsWith('mf-')) ev.target.dataset.dirty = 1; syncFormArt(); });
+$('mformIn').addEventListener('change', syncFormArt);
 $('manualBtn').onclick = () => {
-  ['title', 'authors', 'publisher', 'year', 'pages', 'kw', 'desc'].forEach(k => { $('mf-' + k).value = ''; });
-  $('mf-art').value = 'Heft'; $('mf-qty').value = 1; $('mf-ort').value = $('ortIn').value.trim();
-  $('mform').hidden = false; document.body.classList.add('lock'); setTimeout(() => $('mf-title').focus(), 50);
+  openForm({ id: Date.now() + Math.random().toString(36).slice(2, 6) + 'm', c: Date.now(), u: Date.now(), isbn: '', qty: 1, ort: $('ortIn').value.trim(),
+    art: 'Heft', kat: 'Druckmaterial', title: '', authors: '', kw: [], raw: {}, touched: {}, state: {} }, 'new');
 };
-function closeMform() { $('mform').hidden = true; if (!pending) document.body.classList.remove('lock'); }
-$('mfCancel').onclick = closeMform;
-function saveManual() {
+function closeMform() { $('mform').hidden = true; formEntry = null; formMode = null; pending = null; document.body.classList.remove('lock'); lastAt = Date.now(); }
+$('mfCancel').onclick = () => { const m = formMode; closeMform(); if (m === 'scan') toast('Verworfen'); render(); };
+$('mfGame').onclick = async () => {
+  const t = $('mf-title').value.trim(); if (!t) { $('mf-title').focus(); toast('Erst den Titel eintragen'); return; }
+  const b = $('mfGame'); b.disabled = true; b.textContent = 'Suche …';
+  const d = await wdGame(t).catch(() => null);
+  b.disabled = false; b.textContent = 'Spieldaten suchen (Spieler, Alter, Dauer)';
+  if (!d) { toast('Nichts gefunden – bitte von der Schachtel abschreiben'); return; }
+  let n = 0;
+  ['players', 'age', 'dur', 'authors', 'publisher', 'year'].forEach(k => { const el = $('mf-' + k); if (!el.value.trim() && d[k]) { el.value = d[k]; n++; } });
+  toast(n ? 'Gefunden: ' + d.title + ' – leere Felder ergänzt' : 'Gefunden: ' + d.title + ' – nichts Neues');
+};
+function saveForm() {
+  const e = formEntry; if (!e) return null;
   const title = $('mf-title').value.trim();
   if (!title) { $('mf-title').focus(); toast('Bitte einen Titel eintragen'); return null; }
-  const art = $('mf-art').value, v = k => tidy($('mf-' + k).value);
-  const e = { id: Date.now() + Math.random().toString(36).slice(2, 6) + 'm', c: Date.now(), u: Date.now(), isbn: '', qty: Math.max(1, +$('mf-qty').value || 1),
-    ort: v('ort'), art, kat: katFromArt(art) === 'Bücher' ? 'Druckmaterial' : katFromArt(art), title, authors: v('authors'), publisher: v('publisher'),
-    year: (v('year').match(/\d{4}/) || [''])[0], pages: (v('pages').match(/\d+/) || [''])[0], kw: v('kw').split(',').map(x => x.trim()).filter(Boolean), desc: $('mf-desc').value.trim(),
-    raw: {}, touched: { title: true, authors: true, art: true, kat: true }, state: {} };
-  list.push(e); selected = e.id; closeMform(); render(); save(); toast('Angelegt: ' + title);
+  const v = k => tidy($('mf-' + k).value), art = $('mf-art').value;
+  Object.assign(e, { art, title, qty: Math.max(1, +$('mf-qty').value || 1), authors: v('authors'), publisher: v('publisher'), ort: v('ort'),
+    year: (v('year').match(/\d{4}/) || [''])[0], pages: (v('pages').match(/\d+/) || [''])[0], desc: $('mf-desc').value.trim(),
+    kw: v('kw').split(',').map(x => x.trim()).filter(Boolean), players: v('players').replace(/\s*-\s*/, '–'), age: (v('age').match(/\d+/) || [''])[0],
+    dur: v('dur').replace(/\s*(min\.?|minuten)\s*$/i, '').replace(/\s*-\s*/, '–'), complete: $('mf-complete').value, missing: $('mf-complete').value === 'nein' ? v('missing') : '' });
+  if (!e.isbn) e.kat = katFromArt(art) === 'Bücher' ? 'Druckmaterial' : katFromArt(art);
+  else if (!isBookCode(e.isbn)) e.kat = katFromArt(art) === 'Bücher' ? (e.kat || 'Sonstiges') : katFromArt(art);
+  e.touched = Object.assign(e.touched || {}, { title: true, authors: true, art: true, kat: true, players: true, age: true, dur: true });
+  touch(e);
+  const isNew = !list.includes(e);
+  if (isNew) list.push(e);
+  selected = e.id; closeMform(); render(); save();
+  toast((isNew ? 'Übernommen: ' : 'Gespeichert: ') + title);
   return e;
 }
-$('mformIn').onsubmit = ev => { ev.preventDefault(); saveManual(); };
-$('mfPhoto').onclick = () => { const e = saveManual(); if (e) { coverTarget = e.id; $('coverIn').click(); } };
+$('mformIn').onsubmit = ev => { ev.preventDefault(); saveForm(); };
+$('mfPhoto').onclick = () => { const e = saveForm(); if (e) { coverTarget = e.id; $('coverIn').click(); } };
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-edit]'); if (!b) return; const e = list.find(x => x.id === b.dataset.edit); if (e) openForm(e, 'edit'); });
 try { $('ortIn').value = localStorage.getItem(KEY + '-ort') || ''; } catch (e) {}
 $('ortIn').oninput = () => { try { localStorage.setItem(KEY + '-ort', $('ortIn').value); } catch (e) {} };
 
@@ -1059,7 +1191,7 @@ $('rotBtn').onclick = () => {
   srcCanvas = c;
   openEditor(false).then(() => { quad = [q[3], q[0], q[1], q[2]]; drawQuad(); });
 };
-function closeCrop() { $('crop').hidden = true; if (!pending) document.body.classList.remove('lock'); }
+function closeCrop() { $('crop').hidden = true; if (!pending && !formEntry) document.body.classList.remove('lock'); }
 $('cropCancel').onclick = () => { glareBase = null; closeCrop(); };
 window.addEventListener('resize', () => { if (!$('crop').hidden && quad) drawQuad(); });
 
@@ -1260,7 +1392,7 @@ $('cropOk').onclick = () => {
   fin.width = Math.round(out.width * k); fin.height = Math.round(out.height * k);
   fin.getContext('2d').drawImage(out, 0, 0, fin.width, fin.height);
   const data = fin.toDataURL('image/jpeg', 0.86);
-  const e = (pending && pending.id === coverTarget) ? pending : list.find(x => x.id === coverTarget);
+  const e = (pending && pending.id === coverTarget) ? pending : (formEntry && formEntry.id === coverTarget) ? formEntry : list.find(x => x.id === coverTarget);
   if (e) { e.coverData = data; e.touched = e.touched || {}; e.touched.cover = true; touch(e); if (!pending || pending !== e) save(); }
   closeCrop(); render(); toast('Cover gespeichert');
 };
