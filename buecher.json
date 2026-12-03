@@ -5495,5 +5495,30 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796297742471jl1pm-1796297758836.jpg"
+ },
+ {
+  "id": "1796297823389hfpom",
+  "c": 1796297823389,
+  "u": 1796297823389,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Spiel",
+  "kat": "Gegenstand",
+  "title": "Verrat am Gutshof",
+  "authors": "Katholische Kirche in Oberösterreich",
+  "publisher": "Katholische Jugend",
+  "year": "",
+  "pages": "",
+  "kw": [
+   "Krimidinner"
+  ],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
