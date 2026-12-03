@@ -5955,5 +5955,36 @@
   "complete": "nein",
   "missing": "1x weiße Stadt, 1x orangene Straße",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/17963070923736cxtm-1796308424021.jpg"
+ },
+ {
+  "id": "1796308629525nwxbm",
+  "c": 1796308629525,
+  "u": 1796309307663,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Spiel",
+  "kat": "Gegenstand",
+  "title": "Die Siedler von Catan",
+  "authors": "Klaus Teuber",
+  "kw": [],
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true,
+   "players": true,
+   "age": true,
+   "dur": true
+  },
+  "publisher": "Kosmos",
+  "year": "1995",
+  "pages": "",
+  "desc": "Straßen Sind aus Holzstücke, evtl. kann man die Basteln?",
+  "players": "3–4",
+  "age": "10",
+  "dur": "75",
+  "complete": "nein",
+  "missing": "2x rote Straße, 1x weißte Straße, 1x blaue Straße, 2 verschiedene Würfel"
  }
 ]
