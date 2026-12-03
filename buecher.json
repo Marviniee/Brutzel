@@ -4955,5 +4955,20 @@
   "desc": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783929176407-1796215274283.jpg",
   "coverOther": false
+ },
+ {
+  "id": "1796295008107h9g3m",
+  "c": 1796295008107,
+  "u": 1796295008107,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "kat": "Druckmaterial",
+  "title": "Knackfrosch Kinderlieder",
+  "authors": "",
+  "kw": [],
+  "touched": {
+   "title": true
+  }
  }
 ]
