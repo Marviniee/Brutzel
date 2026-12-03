@@ -5959,7 +5959,7 @@
  {
   "id": "1796308629525nwxbm",
   "c": 1796308629525,
-  "u": 1796309307663,
+  "u": 1796309395092,
   "isbn": "",
   "qty": 1,
   "ort": "",
@@ -5975,7 +5975,8 @@
    "kat": true,
    "players": true,
    "age": true,
-   "dur": true
+   "dur": true,
+   "cover": true
   },
   "publisher": "Kosmos",
   "year": "1995",
@@ -5985,6 +5986,7 @@
   "age": "10",
   "dur": "75",
   "complete": "nein",
-  "missing": "2x rote Straße, 1x weißte Straße, 1x blaue Straße, 2 verschiedene Würfel"
+  "missing": "2x rote Straße, 1x weißte Straße, 1x blaue Straße, 2 verschiedene Würfel",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796308629525nwxbm-1796309393056.jpg"
  }
 ]
