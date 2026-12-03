@@ -5922,5 +5922,36 @@
    "cover": true
   },
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796299211922ut7nm-1796299243406.jpg"
+ },
+ {
+  "id": "17963070923736cxtm",
+  "c": 1796307092373,
+  "u": 1796308377726,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Spiel",
+  "kat": "Gegenstand",
+  "title": "Die Siedler von Catan",
+  "authors": "Klaus Teuber",
+  "kw": [],
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true,
+   "players": true,
+   "age": true,
+   "dur": true
+  },
+  "publisher": "Kosmos",
+  "year": "2002",
+  "pages": "",
+  "desc": "",
+  "players": "3–4",
+  "age": "10",
+  "dur": "75",
+  "complete": "nein",
+  "missing": "1x weiße Stadt, 1x orangene Straße"
  }
 ]
