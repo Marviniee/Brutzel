@@ -5499,7 +5499,7 @@
  {
   "id": "1796297823389hfpom",
   "c": 1796297823389,
-  "u": 1796297823389,
+  "u": 1796297842646,
   "isbn": "",
   "qty": 1,
   "ort": "",
@@ -5518,7 +5518,9 @@
    "title": true,
    "authors": true,
    "art": true,
-   "kat": true
-  }
+   "kat": true,
+   "cover": true
+  },
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796297823389hfpom-1796297840813.jpg"
  }
 ]
