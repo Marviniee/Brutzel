@@ -5893,5 +5893,30 @@
    "art": true,
    "kat": true
   }
+ },
+ {
+  "id": "1796299211922ut7nm",
+  "c": 1796299211922,
+  "u": 1796299211922,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "Sonstiges",
+  "kat": "Sonstiges",
+  "title": "Schulung zum Schutz vor sexualisierter Gewalt auf Freizeiten",
+  "authors": "BDKJ",
+  "publisher": "",
+  "year": "2015",
+  "pages": "",
+  "kw": [
+   "Prävention"
+  ],
+  "desc": "Ordner",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
