@@ -5651,5 +5651,28 @@
   "art": "Buch",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/9783776100280-1796298202150.jpg",
   "coverOther": true
+ },
+ {
+  "id": "1796298263389nuc8m",
+  "c": 1796298263389,
+  "u": 1796298263389,
+  "isbn": "",
+  "qty": 1,
+  "ort": "",
+  "art": "DVD",
+  "kat": "Musik / Medien",
+  "title": "Dead Man Walking - Ein letzter Gang",
+  "authors": "",
+  "publisher": "",
+  "year": "1995",
+  "pages": "",
+  "kw": [],
+  "desc": "",
+  "touched": {
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true
+  }
  }
 ]
