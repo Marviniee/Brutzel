@@ -6057,5 +6057,41 @@
   "complete": "nein",
   "missing": "",
   "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/1796310218708qlalm-1796310959313.jpg"
+ },
+ {
+  "id": "1796725658709gizz",
+  "c": 1796725658709,
+  "u": 1796725781753,
+  "isbn": "0746775021900",
+  "qty": 1,
+  "ort": "",
+  "kat": "Gegenstand",
+  "title": "Bezzerwizzer",
+  "authors": "",
+  "kw": [],
+  "touched": {
+   "cover": true,
+   "title": true,
+   "authors": true,
+   "art": true,
+   "kat": true,
+   "players": true,
+   "age": true,
+   "dur": true
+  },
+  "extent": "",
+  "printType": "",
+  "fmt": "",
+  "publisher": "Mattel",
+  "year": "2006",
+  "pages": "",
+  "desc": "",
+  "players": "2–4",
+  "age": "16",
+  "dur": "60",
+  "art": "Spiel",
+  "cover": "https://raw.githubusercontent.com/Marviniee/Brutzel/daten/covers/0746775021900-1796725778478.jpg",
+  "complete": "",
+  "missing": ""
  }
 ]
